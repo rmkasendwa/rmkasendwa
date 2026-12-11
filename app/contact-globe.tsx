@@ -17,5 +17,5 @@ export default function ContactGlobe(){
  cleanup=()=>{cancelAnimationFrame(frame);observer.disconnect();controls.dispose();scene.traverse((o:any)=>{o.geometry?.dispose();if(o.material){for(const m of Array.isArray(o.material)?o.material:[o.material]){for(const v of Object.values(m))if((v as any)?.isTexture)(v as any).dispose();m.dispose()}}});renderer.dispose();renderer.domElement.remove()};
  new GLTFLoader().load('/planet/scene.gltf',(g:any)=>{if(disposed)return;g.scene.scale.setScalar(2.5);scene.add(g.scene)},undefined,()=>{host.dataset.failed='true'});
  }catch{host.dataset.failed='true'}};void load();return()=>{disposed=true;cleanup()};},[]);
- return <div className="world-canvas"><div ref={ref} style={{width:'100%',aspectRatio:'1'}} aria-hidden="true"/><small style={{display:'block',textAlign:'center',fontSize:10,opacity:.7}}><a href="https://sketchfab.com/3d-models/stylized-planet-789725db86f547fc9163b00f302c3e70">Stylized planet by cmzw</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></div>;
+ return <div className="world-canvas"><div ref={ref} style={{width:'100%',aspectRatio:'1'}} aria-hidden="true"/></div>;
 }
