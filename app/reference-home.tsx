@@ -1,3 +1,5 @@
+'use client';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { contact, selectedWork, technologies, openSourceTools } from '@/content/profile';
@@ -26,6 +28,8 @@ const extraProjects = [
 ];
 
 export default function Home() {
+ const [message,setMessage]=useState(''); const [status,setStatus]=useState(''); const [busy,setBusy]=useState(false); const [copied,setCopied]=useState(false);
+
   return (
     <>
       <a className="skip-link" href="#home">Skip to content</a>
@@ -57,22 +61,7 @@ export default function Home() {
               <a href={contact.email}>Email ↗</a>
             </div>
           </div>
-          <div className="hero-art" aria-label="An illustration of software engineering">
-            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-            <div className="code-window">
-              <div className="window-dots"><span/><span/><span/></div>
-              <div className="window-caption">ronald / engineering</div>
-              <pre>{`const engineer = {
-  name: "Ronald",
-  focus: ["product", "systems"],
-  mindset: "build thoughtfully"
-};
-
-ship(engineer);`}</pre>
-            </div>
-            <span className="floating-tag tag-one">React · TypeScript</span>
-            <span className="floating-tag tag-two">AWS · PostgreSQL</span>
-          </div>
+          <div className="portrait-wrap"><img src="https://avatars.githubusercontent.com/u/11789085?v=4" alt="Ronald Kasendwa — GitHub profile photo" width="400" height="400" /></div>
         </section>
 
         <section className="reference-section section-wrap" id="about">
@@ -83,7 +72,7 @@ ship(engineer);`}</pre>
             <p>I care about clear communication, maintainable systems and making useful things that survive beyond their first release.</p>
             <div className="availability">Open to remote international roles and relocation to Canada or Europe.</div></div>
             <div className="about-highlight"><span>MY TECH CORE</span><div className="tech-orb">TS<span> / </span>React<span> / </span>Node</div><p>From interface to infrastructure.</p></div>
-          </div>
+          <div className="bento-extra"><h3>Passionate about building software</h3><p>Product engineering, open source and reliable systems.</p></div><div className="bento-extra"><h3>Have a project in mind?</h3><button className="outline-button" onClick={async()=>{try{await navigator.clipboard.writeText(contact.email.replace('mailto:',''));setCopied(true)}catch{setCopied(false)}}}>{copied?'Email copied':'Copy my email address'}</button></div></div>
           <h3 className="subheading">My tech skills</h3>
           <div className="skills-grid">{technologies.map(group => <article key={group.category}><h4>{group.category}</h4><div className="skill-tags">{group.items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div>
         </section>
@@ -100,13 +89,13 @@ ship(engineer);`}</pre>
 
         <section className="reference-section section-wrap" id="projects">
           <div className="section-heading"><span>04 / MY WORK</span><h2>Featured <em>projects</em></h2><p>Selected products, engineering contributions and experiments.</p></div>
-          <div className="reference-project-grid">{selectedWork.slice(0,8).map((project, index) => <article className="reference-project" key={project.name}>
+          <div className="reference-project-grid">{selectedWork.slice(0,5).map((project, index) => <article className="reference-project" key={project.name}>
             <div className="project-preview">{project.image && !project.image.includes('placeholder') ? <Image src={project.image} alt={project.imageAlt || project.name} fill sizes="(max-width: 800px) 100vw, 50vw" /> : <div className="project-monogram"><span>{String(index+1).padStart(2,'0')}</span><strong>{project.name}</strong><small>{project.category}</small></div>}</div>
             <div className="project-details"><div className="project-category-line">{project.category}</div><h3>{project.name}</h3><p>{project.description}</p><ul>{project.technologies.slice(0,4).map(tag=><li key={tag}>{tag}</li>)}</ul>
-            {project.href ? <Link className="project-action" href={project.href}>View details ↗</Link> : <span className="project-action muted-action">Selected work</span>}</div>
+            <Link className="project-action" href={project.href || `/projects/${project.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}>View details ↗</Link></div>
           </article>)}</div>
-          <h3 className="subheading">More projects &amp; tools</h3>
-          <div className="more-projects">{extraProjects.map(project=><a href={project.href} key={project.name} target="_blank" rel="noopener noreferrer"><strong>{project.name}</strong><span>{project.detail}</span><b>↗</b></a>)}{openSourceTools.map(tool=><div key={tool.name}><strong>{tool.name}</strong><span>{tool.description}</span></div>)}</div>
+          <h3 className="subheading">A small selection of recent projects</h3>
+          <div className="more-projects">{selectedWork.slice(5).map(p=><Link key={p.name} href={`/projects/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}><strong>{p.name}</strong><span>{p.description}</span></Link>)}{extraProjects.map(project=><a href={project.href} key={project.name} target="_blank" rel="noopener noreferrer"><strong>{project.name}</strong><span>{project.detail}</span><b>↗</b></a>)}{openSourceTools.map(tool=><div key={tool.name}><strong>{tool.name}</strong><span>{tool.description}</span></div>)}</div>
         </section>
 
         <section className="reference-section section-wrap" id="milestones">
@@ -114,7 +103,7 @@ ship(engineer);`}</pre>
           <div className="milestone-list">{milestones.map((item,i)=><article key={item.title}><div className="milestone-marker"><span>{String(i+1).padStart(2,'0')}</span></div><div><span className="milestone-year">{item.year}</span><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div>
         </section>
 
-        <section className="reference-contact" id="contact"><div className="section-wrap contact-layout"><div><span className="contact-kicker">06 / GET IN TOUCH</span><h2>Let&apos;s create<br />something <em>meaningful.</em></h2><p>Have a product to build, a problem to solve or an opportunity to explore? I&apos;d love to hear about it.</p></div><div className="contact-panel"><span>START A CONVERSATION</span><a className="contact-email" href={contact.email}>Send me an email ↗</a><a href={contact.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><a href={contact.github} target="_blank" rel="noopener noreferrer">See my GitHub ↗</a><small>Based in Kampala, Uganda · Working globally</small></div></div></section>
+        <section className="reference-contact" id="contact"><div className="section-wrap contact-layout"><div><span className="contact-kicker">06 / GET IN TOUCH</span><h2>Let&apos;s create<br />something <em>meaningful.</em></h2><p>Have a product to build, a problem to solve or an opportunity to explore? I&apos;d love to hear about it.</p></div><form className="contact-panel" onSubmit={async e=>{e.preventDefault();setBusy(true);setStatus('');const data=Object.fromEntries(new FormData(e.currentTarget));try{const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});setStatus(res.ok?'Message sent. Thank you!':'Unable to send. Please email me directly.');if(res.ok)setMessage('')}catch{setStatus('Unable to send. Please email me directly.')}finally{setBusy(false)}}}><label>Your name<input name="name" required maxLength={120} placeholder="Your name"/></label><label>Your email<input name="email" type="email" required maxLength={254} placeholder="Your email address"/></label><label>Your message<textarea name="message" required maxLength={5000} rows={6} value={message} onChange={e=>setMessage(e.target.value)}/></label><small>{message.length}/5000</small><input name="website" tabIndex={-1} autoComplete="off" hidden/><button className="primary-button" disabled={busy}>{busy?'Sending…':"Let's get in touch"}</button><p role="status">{status}</p><a href={contact.email}>Email me directly</a></form></div></section>
       </main>
       <footer className="reference-footer"><span>© {new Date().getFullYear()} Ronald M. Kasendwa</span><span>Designed with intention. Built with code.</span><a href="#home">Back to top ↑</a></footer>
     </>
