@@ -5,6 +5,7 @@ const siteUrl = 'https://rmkasendwa.com';
 const description = 'Ronald M. Kasendwa is a senior full-stack and product engineer based in Kampala, Uganda. Explore his experience, projects, and technical work.';
 
 export const metadata: Metadata = {
+  icons: { icon: 'https://avatars.githubusercontent.com/u/11789085?v=4&s=64', apple: 'https://avatars.githubusercontent.com/u/11789085?v=4&s=180' },
   metadataBase: new URL(siteUrl),
   title: 'Ronald M. Kasendwa | Senior Full-Stack & Product Engineer',
   description,
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: '#080b16' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning><body>{children}</body></html>;
 }
