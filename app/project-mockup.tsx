@@ -23,7 +23,7 @@ const specs:Record<string,[string,string,string[]]> = {
 'cropit contribution':['#b35f83','Image editor',['Upload image','Crop area','Export preview']]
 };
 export default function ProjectMockup({name}:{name:string}){
- const images: Record<string,string> = {'Sonavra':'sonavra','Skattebasserne':'skattebasserne','Market Intel':'market-intel','Traccar SaaS':'traccar'};
+ const images: Record<string,string> = {'Sonavra':'sonavra','Skattebasserne':'skattebasserne','Market Intel':'market-intel','Traccar SaaS':'traccar','Rumble Unified Payment Flow':'rumble','Locals':'locals','awamo360':'awamo360','Formula.Monks Topology':'topology','Sliding Tiles':'sliding-tiles','Airtable Client':'airtable-client','airtable-client':'airtable-client'};
  const image=images[name];
  if(image)return <div className="product-art" style={{padding:0,background:'transparent'}}><img src={'/projects/'+image+'.webp'} alt={name+' — illustrative product preview'} width={750} height={490} style={{width:'100%',height:'100%',objectFit:'contain',display:'block'}} /></div>;
  const [accent,title,rows]=specs[name]||['#6855ce',name,['Overview','Activity','Settings']];
