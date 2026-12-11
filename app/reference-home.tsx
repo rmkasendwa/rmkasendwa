@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import ProjectMockup from './project-mockup';
 import ContactGlobe from './contact-globe';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -96,12 +97,11 @@ export default function Home() {
         <section className="reference-section section-wrap" id="projects">
           <div className="section-heading"><span>04 / MY WORK</span><h2>Featured <em>projects</em></h2><p>{tr("Selected products, engineering contributions and experiments.","Produits, contributions techniques et expérimentations.","Ausgewählte Produkte, technische Beiträge und Experimente.","Productos, contribuciones técnicas y experimentos.")}</p></div>
           <div className="reference-project-grid">{selectedWork.slice(0,5).map((project, index) => <article className="reference-project" key={project.name}>
-            <div className="project-preview"><div className="mockup-stack"><div className="mock-browser"><div className="mock-toolbar"><i/><i/><i/><span>{project.name}</span></div><div className="mock-screen"><aside><b>{project.name}</b>{['Overview','Activity','Workspace','Settings'].map(x=><span key={x}>{x}</span>)}</aside><div className="mock-content"><strong>{project.name}</strong><div className="mock-metrics">{[0,1,2].map(n=><div key={n}><i/><span/></div>)}</div><div className="mock-chart">{[25,48,37,65,52,79,60,88,70,95,83,92].map((h,i)=><i key={i} style={{height:h+'%'}}/>)}</div><div className="mock-table">{[0,1,2].map(n=><div key={n}><i/><span/><span/></div>)}</div></div></div></div><div className="mock-phone"><div className="mock-notch"/><strong>{project.name}</strong><div className="mock-phone-card"/>{[0,1,2].map(n=><div className="mock-phone-row" key={n}><i/><span/></div>)}</div><small className="mock-caption">Illustrative product mockup</small></div></div>
-            <div className="project-details"><div className="project-category-line">{project.category}</div><h3>{project.name}</h3><p>{project.description}</p><ul>{project.technologies.slice(0,4).map(tag=><li key={tag}>{tag}</li>)}</ul>
+            <div className="project-preview"><ProjectMockup name={project.name}/></div><div className="project-details"><div className="project-category-line">{project.category}</div><h3>{project.name}</h3><p>{project.description}</p><ul>{project.technologies.slice(0,4).map(tag=><li key={tag}>{tag}</li>)}</ul>
             <Link className="project-action" href={project.href || `/projects/${project.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}>{tr("View details","Voir les détails","Details ansehen","Ver detalles")} ↗</Link></div>
           </article>)}</div>
           <h3 className="subheading">{tr("A small selection of recent projects","Une sélection de projets récents","Eine Auswahl aktueller Projekte","Una selección de proyectos recientes")}</h3>
-          <div className="more-projects">{selectedWork.slice(5).map(p=><Link key={p.name} href={`/projects/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}><div className="recent-visual"><div className="mock-toolbar"><i/><i/><i/></div><div className="recent-art"><span/><span/><span/></div></div><strong>{p.name}</strong><span>{p.description}</span></Link>)}{extraProjects.map(project=><a href={project.href} key={project.name} target="_blank" rel="noopener noreferrer"><strong>{project.name}</strong><span>{project.detail}</span><b>↗</b></a>)}{openSourceTools.map(tool=><div key={tool.name}><strong>{tool.name}</strong><span>{tool.description}</span></div>)}</div>
+          <div className="more-projects">{selectedWork.slice(5).map(p=><Link key={p.name} href={`/projects/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}><ProjectMockup name={p.name}/><strong>{p.name}</strong><span>{p.description}</span></Link>)}{extraProjects.map(project=><a href={project.href} key={project.name} target="_blank" rel="noopener noreferrer"><ProjectMockup name={project.name}/><strong>{project.name}</strong><span>{project.detail}</span><b>↗</b></a>)}{openSourceTools.map(tool=><div key={tool.name}><ProjectMockup name={tool.name}/><strong>{tool.name}</strong><span>{tool.description}</span></div>)}</div>
         </section>
 
         <section className="reference-section section-wrap" id="milestones">
