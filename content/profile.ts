@@ -324,11 +324,11 @@ export const technologies: TechnologyGroup[] = [
   },
   {
     category: 'Backend',
-    items: ['Node.js', 'NestJS', 'Express', 'TsED', 'REST APIs', 'GraphQL'],
+    items: ['Node.js', 'NestJS', 'Express', 'TsED', 'REST APIs', 'GraphQL', 'C# / .NET', 'Java'],
   },
   {
     category: 'Data',
-    items: ['PostgreSQL', 'MongoDB', 'ClickHouse'],
+    items: ['PostgreSQL', 'MongoDB', 'ClickHouse', 'SQL', 'Prisma', 'TypeORM'],
   },
   {
     category: 'Infrastructure',
@@ -342,6 +342,8 @@ export const technologies: TechnologyGroup[] = [
       'RDS',
       'ECR',
       'CloudWatch',
+      'AWS CDK',
+      'S3',
     ],
   },
   {
@@ -351,10 +353,14 @@ export const technologies: TechnologyGroup[] = [
       'GitHub Actions',
       'pnpm',
       'npm',
-      'Prisma',
       'React Query',
-      'Jest',
+      'OpenAPI',
+      'Swagger',
     ],
+  },
+  {
+    category: 'Testing & Quality',
+    items: ['Jest', 'Playwright', 'Unit Testing', 'Integration Testing', 'End-to-End Testing', 'Code Review'],
   },
 ];
 
