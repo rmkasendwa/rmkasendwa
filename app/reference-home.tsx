@@ -1,0 +1,122 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { contact, selectedWork, technologies, openSourceTools } from '@/content/profile';
+
+const resume = 'https://drive.google.com/file/d/1cLoltLQBoGfKqyHL9CoLE6y1Hg8_jTJZ/view?usp=sharing';
+
+const experience = [
+  { role: 'Frontend Engineer', company: 'Rumble / Locals', period: '2026', description: 'Built payment experiences and frontend features for a creator platform, including work on a unified checkout flow.' },
+  { role: 'Full-Stack Engineer', company: 'Formula Monks / TheoremOne', period: 'Previously', description: 'Developed full-stack product and enterprise software, contributing to application interfaces, services and integrations.' },
+  { role: 'Software Engineer', company: 'PayWay', period: '2025', description: 'Worked on payment platform integrations, backend automation, authorization flows and merchant-facing product features.' },
+  { role: 'Full-Stack Engineering Contracts', company: 'Independent and client projects', period: 'Ongoing', description: 'Design and delivery across AI-assisted platforms, developer tools, data applications and infrastructure.' },
+];
+
+const milestones = [
+  { year: '2016+', title: 'Building a career in software', copy: 'Developing production applications and broadening experience across frontend, backend and cloud engineering.' },
+  { year: '2024', title: 'Enterprise and product engineering', copy: 'Experience across cross-functional software teams and complex product delivery.' },
+  { year: '2025', title: 'Payments and independent products', copy: 'Worked on payments and continued expanding personal open-source and product work.' },
+  { year: '2026', title: 'Building across multiple domains', copy: 'Exploring AI-assisted products, transcription systems, real-time data tools and international engineering opportunities.' },
+];
+
+const extraProjects = [
+  { name: 'Market Intel', detail: 'Market data and trading intelligence experiments.', href: 'https://github.com/rmkasendwa/market-intel' },
+  { name: 'TickScope', detail: 'Real-time market tick capture and streaming.', href: 'https://github.com/rmkasendwa/tickscope' },
+  { name: 'GlobeShift', detail: 'Trading-session visualization.', href: 'https://github.com/rmkasendwa/globeshift' },
+  { name: 'Passmint', detail: 'Independent software product.', href: 'https://github.com/rmkasendwa/passmint' },
+];
+
+export default function Home() {
+  return (
+    <>
+      <a className="skip-link" href="#home">Skip to content</a>
+      <header className="reference-header">
+        <a className="reference-brand" href="#home">Ronald<span> Kasendwa.</span></a>
+        <nav aria-label="Main navigation">
+          {['Home', 'About', 'Experience', 'Education', 'Projects', 'Milestones', 'Contact'].map(item => (
+            <a href={'#' + item.toLowerCase()} key={item}>{item}</a>
+          ))}
+        </nav>
+        <a className="header-contact" href={contact.email}>Let&apos;s talk <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section className="reference-hero section-wrap" id="home">
+          <div className="hero-copy">
+            <div className="reference-eyebrow"><span className="live-dot" /> Available for international opportunities</div>
+            <p className="hello">Hi, it&apos;s me <span aria-hidden="true">👋</span></p>
+            <h1>Ronald M.<br /><strong>Kasendwa</strong><span className="title-dot">.</span></h1>
+            <p className="hero-title">And I&apos;m a <span>Senior Full-Stack &amp; Product Engineer</span></p>
+            <p className="hero-summary">I build thoughtful digital products, reliable systems, and the infrastructure behind them. From the first user interaction to production operations.</p>
+            <div className="hero-actions">
+              <a className="primary-button" href={resume} target="_blank" rel="noopener noreferrer">Show my resume <span>↗</span></a>
+              <a className="outline-button" href="#projects">Explore projects <span>↓</span></a>
+            </div>
+            <div className="hero-socials">
+              <a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href={contact.email}>Email ↗</a>
+            </div>
+          </div>
+          <div className="hero-art" aria-label="An illustration of software engineering">
+            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
+            <div className="code-window">
+              <div className="window-dots"><span/><span/><span/></div>
+              <div className="window-caption">ronald / engineering</div>
+              <pre>{`const engineer = {
+  name: "Ronald",
+  focus: ["product", "systems"],
+  mindset: "build thoughtfully"
+};
+
+ship(engineer);`}</pre>
+            </div>
+            <span className="floating-tag tag-one">React · TypeScript</span>
+            <span className="floating-tag tag-two">AWS · PostgreSQL</span>
+          </div>
+        </section>
+
+        <section className="reference-section section-wrap" id="about">
+          <div className="section-heading"><span>01 / INTRODUCTION</span><h2>About <em>me</em></h2></div>
+          <div className="about-layout">
+            <div className="about-copy"><p className="lead">I&apos;m a software engineer based in Kampala, Uganda, with nearly a decade of experience turning ideas into dependable products.</p>
+            <p>I work across interfaces, backend services, databases, cloud infrastructure and developer tooling. My experience spans payments, enterprise platforms, creator products and independent software ventures.</p>
+            <p>I care about clear communication, maintainable systems and making useful things that survive beyond their first release.</p>
+            <div className="availability">Open to remote international roles and relocation to Canada or Europe.</div></div>
+            <div className="about-highlight"><span>MY TECH CORE</span><div className="tech-orb">TS<span> / </span>React<span> / </span>Node</div><p>From interface to infrastructure.</p></div>
+          </div>
+          <h3 className="subheading">My tech skills</h3>
+          <div className="skills-grid">{technologies.map(group => <article key={group.category}><h4>{group.category}</h4><div className="skill-tags">{group.items.map(item => <span key={item}>{item}</span>)}</div></article>)}</div>
+        </section>
+
+        <section className="reference-section section-wrap" id="experience">
+          <div className="section-heading"><span>02 / CAREER</span><h2>My work <em>experience</em></h2></div>
+          <div className="experience-list">{experience.map(job => <article key={job.company} className="experience-entry"><span className="experience-period">{job.period}</span><div><h3>{job.role}</h3><h4>{job.company}</h4><p>{job.description}</p></div></article>)}</div>
+        </section>
+
+        <section className="reference-section section-wrap" id="education">
+          <div className="section-heading"><span>03 / LEARNING</span><h2>My <em>education</em></h2></div>
+          <article className="education-card"><div className="education-symbol">🎓</div><div><h3>Bachelor&apos;s degree in Computer Science</h3><p>Foundation in algorithms, software development, data structures, databases and computer systems.</p></div></article>
+        </section>
+
+        <section className="reference-section section-wrap" id="projects">
+          <div className="section-heading"><span>04 / MY WORK</span><h2>Featured <em>projects</em></h2><p>Selected products, engineering contributions and experiments.</p></div>
+          <div className="reference-project-grid">{selectedWork.slice(0,8).map((project, index) => <article className="reference-project" key={project.name}>
+            <div className="project-preview">{project.image && !project.image.includes('placeholder') ? <Image src={project.image} alt={project.imageAlt || project.name} fill sizes="(max-width: 800px) 100vw, 50vw" /> : <div className="project-monogram"><span>{String(index+1).padStart(2,'0')}</span><strong>{project.name}</strong><small>{project.category}</small></div>}</div>
+            <div className="project-details"><div className="project-category-line">{project.category}</div><h3>{project.name}</h3><p>{project.description}</p><ul>{project.technologies.slice(0,4).map(tag=><li key={tag}>{tag}</li>)}</ul>
+            {project.href ? <Link className="project-action" href={project.href}>View details ↗</Link> : <span className="project-action muted-action">Selected work</span>}</div>
+          </article>)}</div>
+          <h3 className="subheading">More projects &amp; tools</h3>
+          <div className="more-projects">{extraProjects.map(project=><a href={project.href} key={project.name} target="_blank" rel="noopener noreferrer"><strong>{project.name}</strong><span>{project.detail}</span><b>↗</b></a>)}{openSourceTools.map(tool=><div key={tool.name}><strong>{tool.name}</strong><span>{tool.description}</span></div>)}</div>
+        </section>
+
+        <section className="reference-section section-wrap" id="milestones">
+          <div className="section-heading"><span>05 / JOURNEY</span><h2>Milestones &amp; <em>activities</em></h2></div>
+          <div className="milestone-list">{milestones.map((item,i)=><article key={item.title}><div className="milestone-marker"><span>{String(i+1).padStart(2,'0')}</span></div><div><span className="milestone-year">{item.year}</span><h3>{item.title}</h3><p>{item.copy}</p></div></article>)}</div>
+        </section>
+
+        <section className="reference-contact" id="contact"><div className="section-wrap contact-layout"><div><span className="contact-kicker">06 / GET IN TOUCH</span><h2>Let&apos;s create<br />something <em>meaningful.</em></h2><p>Have a product to build, a problem to solve or an opportunity to explore? I&apos;d love to hear about it.</p></div><div className="contact-panel"><span>START A CONVERSATION</span><a className="contact-email" href={contact.email}>Send me an email ↗</a><a href={contact.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><a href={contact.github} target="_blank" rel="noopener noreferrer">See my GitHub ↗</a><small>Based in Kampala, Uganda · Working globally</small></div></div></section>
+      </main>
+      <footer className="reference-footer"><span>© {new Date().getFullYear()} Ronald M. Kasendwa</span><span>Designed with intention. Built with code.</span><a href="#home">Back to top ↑</a></footer>
+    </>
+  );
+}
