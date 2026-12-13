@@ -72,3 +72,9 @@ html[data-theme=light] #experience .experience-entry::before{opacity:.45}
 .reference-hero .portrait-wrap img{box-shadow:0 0 0 1px var(--rp-border),0 24px 70px #0004,0 0 65px #9175ff20}
 @media(max-width:900px){.reference-hero{grid-template-columns:1fr}.reference-hero h1{font-size:clamp(2rem,8.5cqi,4.4rem);white-space:normal}}
 
+
+.education-card .education-resources{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:18px}
+.education-resources a{display:inline-flex;align-items:center;gap:6px;color:var(--rp-purple);font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.education-resources a:hover{text-decoration-thickness:2px}
+.education-resources a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+.education-resources svg{flex:none}
