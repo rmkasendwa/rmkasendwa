@@ -167,7 +167,7 @@ export default function Home() {
           <div className="company-marquee">
             <div className="company-marquee-track">
               {[0,1].map(copy=><div className="company-marquee-group" key={copy} aria-hidden={copy===1?true:undefined}>
-                {['Rumble','Locals','Formula Monks / TheoremOne','PayWay','awamo','Infoclan','Webmania / KillerDesignz','Skattebasserne','Tensors / Patrol'].map(name=><span key={name}>{name}</span>)}
+                {['Rumble','Locals','Formula Monks / TheoremOne','PayWay','awamo','Infoclan','Webmania / KillerDesignz','Skattebasserne','Tensora / Patrol'].map(name=><span key={name}>{name}</span>)}
               </div>)}
             </div>
           </div>
