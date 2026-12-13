@@ -38,6 +38,29 @@ export default function Home() {
  const tr=(en:string,fr:string,de:string,es:string)=>({en,fr,de,es}[locale]||en);
  const [message,setMessage]=useState(''); const [status,setStatus]=useState(''); const [busy,setBusy]=useState(false); const [copied,setCopied]=useState(false);
 
+ const [activeSection,setActiveSection]=useState('home');
+ useEffect(()=>{
+   const ids=['home','about','experience','education','projects','milestones','contact'];
+   let frame=0;
+   const update=()=>{
+     frame=0;
+     const header=document.querySelector('.reference-header');
+     const offset=(header?.getBoundingClientRect().bottom ?? 0)+Math.min(120,window.innerHeight*.15);
+     let current='home';
+     for(const id of ids){const section=document.getElementById(id);if(section && section.getBoundingClientRect().top<=offset)current=id;}
+     if(window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)current='contact';
+     setActiveSection(current);
+   };
+   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+   window.addEventListener('scroll',schedule,{passive:true});
+   window.addEventListener('resize',schedule);
+   window.addEventListener('hashchange',schedule);
+   const observer=new ResizeObserver(schedule);
+   observer.observe(document.body);
+   update();
+   return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',schedule);observer.disconnect();if(frame)cancelAnimationFrame(frame)};
+ },[]);
+
   return (
     <>
       <a className="skip-link" href="#home">Skip to content</a>
@@ -45,7 +68,7 @@ export default function Home() {
         <a className="reference-brand" href="#home">Ronald<span> Kasendwa.</span></a>
         <nav aria-label="Main navigation">
           {['Home', 'About', 'Experience', 'Education', 'Projects', 'Milestones', 'Contact'].map(item => (
-            <a href={'#' + item.toLowerCase()} key={item}>{({Home:tr('Home','Accueil','Startseite','Inicio'),About:tr('About','À propos','Über mich','Acerca de'),Experience:tr('Experience','Expérience','Erfahrung','Experiencia'),Education:tr('Education','Formation','Ausbildung','Educación'),Projects:tr('Projects','Projets','Projekte','Proyectos'),Milestones:tr('Milestones','Parcours','Meilensteine','Hitos'),Contact:tr('Contact','Contact','Kontakt','Contacto')} as Record<string,string>)[item]}</a>
+            <a href={'#' + item.toLowerCase()} key={item} aria-current={activeSection===item.toLowerCase()?'location':undefined}>{({Home:tr('Home','Accueil','Startseite','Inicio'),About:tr('About','À propos','Über mich','Acerca de'),Experience:tr('Experience','Expérience','Erfahrung','Experiencia'),Education:tr('Education','Formation','Ausbildung','Educación'),Projects:tr('Projects','Projets','Projekte','Proyectos'),Milestones:tr('Milestones','Parcours','Meilensteine','Hitos'),Contact:tr('Contact','Contact','Kontakt','Contacto')} as Record<string,string>)[item]}</a>
           ))}
         </nav>
         <div className="header-controls"><button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>{theme==='dark'?'☀':'☾'}</button><div className="language-picker" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setLanguageOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setLanguageOpen(false);e.currentTarget.querySelector('button')?.focus()}}}><button type="button" className="language-trigger" aria-label="Choose language" aria-expanded={languageOpen} onClick={()=>setLanguageOpen(!languageOpen)}><span aria-hidden="true">🌐</span><span>{languages.find(l=>l.id===locale)?.flag}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{display:'block',flexShrink:0,transform:languageOpen?'rotate(180deg)':'rotate(0deg)',transition:'transform 180ms ease'}}><path d="m6 9 6 6 6-6"/></svg></button>{languageOpen&&<div className="language-options">{languages.map(l=><button type="button" key={l.id} aria-pressed={locale===l.id} onClick={()=>{changeLocale(l.id);setLanguageOpen(false)}}><span className="language-flag">{l.flag}</span><span>{l.name}</span><span className="language-check">{locale===l.id?'✓':''}</span></button>)}</div>}</div><a className="header-contact" href="#contact">{tr("Let's talk","Discutons","Kontakt","Hablemos")}</a></div>
