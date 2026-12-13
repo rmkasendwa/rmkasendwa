@@ -71,3 +71,15 @@ html[data-theme=light] #experience .experience-entry::before{opacity:.45}
 .reference-hero .hero-summary{max-width:600px}
 .reference-hero .portrait-wrap img{box-shadow:0 0 0 1px var(--rp-border),0 24px 70px #0004,0 0 65px #9175ff20}
 @media(max-width:900px){.reference-hero{grid-template-columns:1fr}.reference-hero h1{font-size:clamp(2rem,8.5cqi,4.4rem);white-space:normal}}
+
+/* Final hero credibility and navigation polish. */
+.reference-header nav a{font-size:.875rem}
+.hero-socials{font-size:.9rem;gap:24px}
+.hero-socials a{display:inline-flex;align-items:center;gap:8px;min-height:32px}
+.hero-socials svg{width:18px;height:18px;flex:none}
+.hero-credibility{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:0 36px;gap:24px}
+.hero-credibility>div{display:grid;gap:7px;padding:8px 24px;border-left:1px solid var(--rp-border)}
+.hero-credibility>div:first-child{padding-left:0;border-left:0}
+.hero-credibility strong{font-size:clamp(1.2rem,2.2vw,1.65rem);font-weight:700;letter-spacing:-.025em;color:var(--rp-purple)}
+.hero-credibility span{font-size:.9rem;color:var(--rp-muted);line-height:1.5}
+@media(max-width:600px){.hero-credibility{grid-template-columns:1fr;gap:12px}.hero-credibility>div,.hero-credibility>div:first-child{padding:12px 0;border-left:0;border-bottom:1px solid var(--rp-border)}}
