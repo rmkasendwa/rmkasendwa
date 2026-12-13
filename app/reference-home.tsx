@@ -87,7 +87,7 @@ const experience: ExperienceEntry[] = [
   },
   {
     "role": "Technical Screener",
-    "company": "Theorem",
+    "company": "TheoremOne",
     "period": "Oct 2021 – 2024",
     "type": "Concurrent engagement",
     "description": "Evaluated engineering candidates through practical technical assessments.",
