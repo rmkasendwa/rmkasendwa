@@ -50,3 +50,13 @@ html[data-theme=light] .reference-header nav a[aria-current="location"]{color:va
 html[data-theme=dark] .company-wordmark{color-scheme:dark}
 html[data-theme=light] .company-wordmark{color-scheme:light}
 html[data-theme=dark] .company-wordmark[src*="monks.svg"],html[data-theme=dark] .company-wordmark[src*="awamo.svg"],html[data-theme=dark] .company-wordmark[src*="tensora.svg"],html[data-theme=dark] .company-wordmark[src*="theoremone.svg"]{filter:brightness(0) invert(.94)}
+
+/* Career entries: readable dates, branded headings and concise contributions. */
+.experience-intro{color:var(--rp-muted);margin:0 0 32px;max-width:65ch}
+#experience .experience-entry{align-items:start;gap:28px;padding-block:28px}
+.experience-meta{display:grid;gap:8px;align-content:start}.experience-meta small{font-size:.75rem;color:var(--rp-muted)}
+.experience-body{min-width:0}.experience-role-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.experience-logo{max-width:150px;max-height:28px;object-fit:contain}
+.experience-contributions{padding-left:1.15rem;margin:14px 0;color:var(--rp-muted);line-height:1.65}.experience-contributions li+li{margin-top:5px}.experience-contributions li::marker{color:var(--rp-purple)}
+.experience-tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:16px 0 0}.experience-tags li{font-size:.75rem;padding:5px 10px;border:1px solid var(--rp-border);border-radius:6px;color:var(--rp-muted)}
+.experience-consulting{margin-top:32px;padding:24px;border:1px solid var(--rp-border);border-radius:12px}.experience-consulting p{color:var(--rp-muted);line-height:1.65}.experience-consulting a{color:var(--rp-purple);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){#experience .experience-entry{gap:12px}.experience-role-heading{gap:12px}.experience-logo{max-width:120px}}
