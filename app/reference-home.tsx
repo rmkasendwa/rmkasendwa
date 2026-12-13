@@ -35,7 +35,7 @@ const milestones = [
   {
     "year": "2014",
     "title": "Entering the creative technology industry",
-    "copy": "My journey took me to Killa Designs, where I began exploring the intersection of graphic design, web technology and client needs."
+    "copy": "I joined KillerDesignz and its web development wing, Webmania, bringing together graphic design, web technology and client needs. This marked my transition from computer maintenance into creative digital work."
   },
   {
     "year": "2015",
