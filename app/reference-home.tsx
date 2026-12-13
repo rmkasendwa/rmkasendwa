@@ -17,10 +17,71 @@ const experience = [
 ];
 
 const milestones = [
-  { year: '2016+', title: 'Building a career in software', copy: 'Developing production applications and broadening experience across frontend, backend and cloud engineering.' },
-  { year: '2024', title: 'Enterprise and product engineering', copy: 'Experience across cross-functional software teams and complex product delivery.' },
-  { year: '2025', title: 'Payments and independent products', copy: 'Worked on payments and continued expanding personal open-source and product work.' },
-  { year: '2026', title: 'Building across multiple domains', copy: 'Exploring AI-assisted products, transcription systems, real-time data tools and international engineering opportunities.' },
+  {
+    "year": "c. 2010–2011",
+    "title": "Learning the value of hard work",
+    "copy": "While still in secondary school, I worked in a T-shirt printing workshop, contributing to large campaign and Electoral Commission print orders and later producing caps for a Nile Delta programme."
+  },
+  {
+    "year": "After secondary school",
+    "title": "Starting my first business",
+    "copy": "I spent my school holiday running a computer care and maintenance business, turning practical troubleshooting skills into a service for customers."
+  },
+  {
+    "year": "University",
+    "title": "Building a business while studying",
+    "copy": "I continued providing computer maintenance services while pursuing a degree in Computer Science, balancing academic commitments with customer responsibilities."
+  },
+  {
+    "year": "2014",
+    "title": "Entering the creative technology industry",
+    "copy": "My journey took me to Killa Designs, where I began exploring the intersection of graphic design, web technology and client needs."
+  },
+  {
+    "year": "2015",
+    "title": "Teaching the next generation",
+    "copy": "Worked as a graphic and web design instructor at Kampala International University, developing the ability to explain technical ideas clearly."
+  },
+  {
+    "year": "2015–2017",
+    "title": "Taking on technical leadership",
+    "copy": "Served as CTO at Infoclan Uganda, expanding my responsibilities from implementation to technical decision-making."
+  },
+  {
+    "year": "2017–2022",
+    "title": "Growing into a senior engineer",
+    "copy": "Worked as a senior web developer at awamo, deepening my experience with software products and long-term engineering ownership."
+  },
+  {
+    "year": "2021–2024",
+    "title": "Helping assess engineering talent",
+    "copy": "Contributed as a technical screener for Theorem, bringing practical engineering judgment to candidate assessment."
+  },
+  {
+    "year": "2023–2024",
+    "title": "Engineering with international teams",
+    "copy": "Joined Formula Monks / TheoremOne, contributing to complex software products in cross-functional international teams."
+  },
+  {
+    "year": "2025",
+    "title": "Building financial technology",
+    "copy": "Worked on payment integrations, authorization and merchant-facing software at PayWay."
+  },
+  {
+    "year": "2024–2026",
+    "title": "Engineering for the creator economy",
+    "copy": "Contributed to Locals and Rumble, including frontend payment experiences and unified checkout work."
+  },
+  {
+    "year": "2026",
+    "title": "Applying AI to practical problems",
+    "copy": "Worked on AI-assisted document workflows and developed Sonavra, a self-hosted transcription project."
+  },
+  {
+    "year": "2026",
+    "title": "Building independent products",
+    "copy": "Continued developing open-source tooling and independent projects including Passmint, Market Intel, TickScope and GlobeShift."
+  }
 ];
 
 const extraProjects = [
@@ -144,7 +205,7 @@ export default function Home() {
         </section>
 
         <section className="reference-section section-wrap" id="milestones">
-          <div className="section-heading milestone-heading"><h2>{tr("Milestones & Activities","Étapes et activités","Meilensteine und Aktivitäten","Hitos y actividades")}</h2></div>
+          <div className="section-heading milestone-heading"><h2>{tr("My Journey","Mon parcours","Mein Werdegang","Mi trayectoria")}</h2></div>
           <div className="milestone-list">{milestones.map(item=><article key={item.title}><div className="milestone-marker" aria-hidden="true"><span/></div><div className="milestone-card"><div className="milestone-card-heading"><h3>{item.title}</h3><span className="milestone-year">{item.year}</span></div><p>{item.copy}</p></div></article>)}</div>
         </section>
 
