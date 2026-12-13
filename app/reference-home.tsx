@@ -54,12 +54,11 @@ export default function Home() {
         <section className="reference-hero section-wrap" id="home">
           <div className="hero-copy">
             <div className="reference-eyebrow"><span className="live-dot" /> {tr("Available for international opportunities","Disponible pour des opportunités internationales","Offen für internationale Möglichkeiten","Disponible para oportunidades internacionales")}</div>
-            <p className="hello">{tr("Hi, it's me","Salut, c’est moi","Hallo, ich bin","Hola, soy yo")} <span aria-hidden="true">👋</span></p>
-            <h1>Ronald M.<br /><strong>Kasendwa</strong><span className="title-dot">.</span></h1>
-            <p className="hero-title">{tr("And I'm a","Et je suis","Und ich bin","Y soy")} <span>{tr("Senior Full-Stack & Product Engineer","Ingénieur senior full-stack et produit","Senior Full-Stack- und Produktingenieur","Ingeniero sénior full-stack y de producto")}</span></p>
-            <p className="hero-summary">{tr("I build thoughtful digital products, reliable systems, and the infrastructure behind them. From the first user interaction to production operations.","Je crée des produits numériques réfléchis, des systèmes fiables et leur infrastructure, de la première interaction à la production.","Ich entwickle durchdachte digitale Produkte, zuverlässige Systeme und deren Infrastruktur – von der ersten Interaktion bis zum Betrieb.","Construyo productos digitales, sistemas fiables y su infraestructura, desde la primera interacción hasta la producción.")}</p>
+            <h1>Ronald M. <strong>Kasendwa</strong><span className="title-dot">.</span></h1>
+            <p className="hero-title"><span>{tr("Senior Full-Stack & Product Engineer","Ingénieur senior full-stack et produit","Senior Full-Stack- und Produktingenieur","Ingeniero sénior full-stack y de producto")}</span></p>
+            <p className="hero-summary">{tr("I bring nearly a decade of engineering experience to building reliable digital products, scalable systems and the infrastructure that powers them.","Fort de près de dix ans d’expérience, je développe des produits numériques fiables, des systèmes évolutifs et leur infrastructure.","Mit fast zehn Jahren Erfahrung entwickle ich zuverlässige digitale Produkte, skalierbare Systeme und die dazugehörige Infrastruktur.","Con casi diez años de experiencia, desarrollo productos digitales fiables, sistemas escalables y la infraestructura que los sustenta.")}</p>
             <div className="hero-actions">
-              <a className="primary-button" href={resume} target="_blank" rel="noopener noreferrer">{tr("Show my resume","Voir mon CV","Lebenslauf ansehen","Ver mi CV")} </a>
+              <a className="primary-button" href={resume} target="_blank" rel="noopener noreferrer">{tr("View résumé","Voir mon CV","Lebenslauf ansehen","Ver mi CV")} </a>
               <a className="outline-button" href="#projects">{tr("Explore projects","Découvrir les projets","Projekte entdecken","Explorar proyectos")} </a>
             </div>
             <div className="hero-socials">
