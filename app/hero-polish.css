@@ -43,3 +43,5 @@ html[data-theme=light] .reference-header nav a[aria-current="location"]{color:va
 .company-marquee-control:focus-visible{outline:2px solid var(--rp-purple);outline-offset:4px}
 @media(max-width:600px){.company-marquee-group{gap:40px;padding-right:40px}}
 @media(prefers-reduced-motion:reduce){.company-marquee{mask-image:none}.company-marquee-track{width:100%;animation:none}.company-marquee-group{width:100%;flex-wrap:wrap;justify-content:center;padding:0;gap:18px 30px}.company-marquee-group[aria-hidden=true],.company-marquee-control{display:none}}
+
+.company-marquee-group span{display:inline-flex;align-items:center;min-height:28px}.company-wordmark{display:block;height:28px;width:auto;object-fit:contain;filter:brightness(0) invert(.68);opacity:.9}
