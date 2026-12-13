@@ -17,10 +17,72 @@ const experience = [
 ];
 
 const milestones = [
-  { year: '2016+', title: 'Building a career in software', copy: 'Developing production applications and broadening experience across frontend, backend and cloud engineering.' },
-  { year: '2024', title: 'Enterprise and product engineering', copy: 'Experience across cross-functional software teams and complex product delivery.' },
-  { year: '2025', title: 'Payments and independent products', copy: 'Worked on payments and continued expanding personal open-source and product work.' },
-  { year: '2026', title: 'Building across multiple domains', copy: 'Exploring AI-assisted products, transcription systems, real-time data tools and international engineering opportunities.' },
+  {
+    "year": "c. 2010–2011",
+    "title": "Learning the value of hard work",
+    "copy": "While still in secondary school, I worked in a T-shirt printing workshop, contributing to large campaign and Electoral Commission print orders and later producing caps for a Nile Delta programme."
+  },
+  {
+    "year": "After secondary school",
+    "title": "Starting my first business",
+    "copy": "I spent my school holiday running a computer care and maintenance business, turning practical troubleshooting skills into a service for customers."
+  },
+  {
+    "year": "University",
+    "title": "Building a business while studying",
+    "copy": "I continued providing computer maintenance services while pursuing a degree in Computer Science, balancing academic commitments with customer responsibilities."
+  },
+  {"year":"Early career & ongoing","title":"Taking ownership of my education","copy":"Alongside formal education, I built much of my technical foundation through MIT OpenCourseWare, publicly available Harvard course materials, tutorials and hands-on experimentation."},
+  {
+    "year": "2014",
+    "title": "Entering the creative technology industry",
+    "copy": "I joined KillerDesignz and its web development wing, Webmania, bringing together graphic design, web technology and client needs. This marked my transition from computer maintenance into creative digital work."
+  },
+  {
+    "year": "2015",
+    "title": "Teaching the next generation",
+    "copy": "Worked as a graphic and web design instructor at Kampala International University, developing the ability to explain technical ideas clearly."
+  },
+  {
+    "year": "2015–2017",
+    "title": "Taking on technical leadership",
+    "copy": "Served as CTO at Infoclan Uganda, expanding my responsibilities from implementation to technical decision-making."
+  },
+  {
+    "year": "2017–2022",
+    "title": "Growing into a senior engineer",
+    "copy": "Worked as a senior web developer at awamo, deepening my experience with software products and long-term engineering ownership."
+  },
+  {
+    "year": "2021–2024",
+    "title": "Helping assess engineering talent",
+    "copy": "Contributed as a technical screener for Theorem, bringing practical engineering judgment to candidate assessment."
+  },
+  {
+    "year": "2023–2024",
+    "title": "Engineering with international teams",
+    "copy": "Joined Formula Monks / TheoremOne, contributing to complex software products in cross-functional international teams."
+  },
+  {
+    "year": "2025",
+    "title": "Building financial technology",
+    "copy": "Worked on payment integrations, authorization and merchant-facing software at PayWay."
+  },
+  {
+    "year": "2024–2026",
+    "title": "Engineering for the creator economy",
+    "copy": "Contributed to Locals and Rumble, including frontend payment experiences and unified checkout work."
+  },
+  {
+    "year": "2026",
+    "title": "Applying AI to practical problems",
+    "copy": "Worked on AI-assisted document workflows and developed Sonavra, a self-hosted transcription project."
+  },
+  {
+    "year": "2026",
+    "title": "Building independent products",
+    "copy": "Continued developing open-source tooling and independent projects including Passmint, Market Intel, TickScope and GlobeShift."
+  }
 ];
 
 const extraProjects = [
@@ -38,6 +100,29 @@ export default function Home() {
  const tr=(en:string,fr:string,de:string,es:string)=>({en,fr,de,es}[locale]||en);
  const [message,setMessage]=useState(''); const [status,setStatus]=useState(''); const [busy,setBusy]=useState(false); const [copied,setCopied]=useState(false);
 
+ const [activeSection,setActiveSection]=useState('home');
+ useEffect(()=>{
+   const ids=['home','about','experience','education','projects','milestones','contact'];
+   let frame=0;
+   const update=()=>{
+     frame=0;
+     const header=document.querySelector('.reference-header');
+     const offset=(header?.getBoundingClientRect().bottom ?? 0)+Math.min(120,window.innerHeight*.15);
+     let current='home';
+     for(const id of ids){const section=document.getElementById(id);if(section && section.getBoundingClientRect().top<=offset)current=id;}
+     if(window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)current='contact';
+     setActiveSection(current);
+   };
+   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+   window.addEventListener('scroll',schedule,{passive:true});
+   window.addEventListener('resize',schedule);
+   window.addEventListener('hashchange',schedule);
+   const observer=new ResizeObserver(schedule);
+   observer.observe(document.body);
+   update();
+   return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',schedule);observer.disconnect();if(frame)cancelAnimationFrame(frame)};
+ },[]);
+
   return (
     <>
       <a className="skip-link" href="#home">Skip to content</a>
@@ -45,7 +130,7 @@ export default function Home() {
         <a className="reference-brand" href="#home">Ronald<span> Kasendwa.</span></a>
         <nav aria-label="Main navigation">
           {['Home', 'About', 'Experience', 'Education', 'Projects', 'Milestones', 'Contact'].map(item => (
-            <a href={'#' + item.toLowerCase()} key={item}>{({Home:tr('Home','Accueil','Startseite','Inicio'),About:tr('About','À propos','Über mich','Acerca de'),Experience:tr('Experience','Expérience','Erfahrung','Experiencia'),Education:tr('Education','Formation','Ausbildung','Educación'),Projects:tr('Projects','Projets','Projekte','Proyectos'),Milestones:tr('Milestones','Parcours','Meilensteine','Hitos'),Contact:tr('Contact','Contact','Kontakt','Contacto')} as Record<string,string>)[item]}</a>
+            <a href={'#' + item.toLowerCase()} key={item} aria-current={activeSection===item.toLowerCase()?'location':undefined}>{({Home:tr('Home','Accueil','Startseite','Inicio'),About:tr('About','À propos','Über mich','Acerca de'),Experience:tr('Experience','Expérience','Erfahrung','Experiencia'),Education:tr('Education','Formation','Ausbildung','Educación'),Projects:tr('Projects','Projets','Projekte','Proyectos'),Milestones:tr('Milestones','Parcours','Meilensteine','Hitos'),Contact:tr('Contact','Contact','Kontakt','Contacto')} as Record<string,string>)[item]}</a>
           ))}
         </nav>
         <div className="header-controls"><button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>{theme==='dark'?'☀':'☾'}</button><div className="language-picker" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setLanguageOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setLanguageOpen(false);e.currentTarget.querySelector('button')?.focus()}}}><button type="button" className="language-trigger" aria-label="Choose language" aria-expanded={languageOpen} onClick={()=>setLanguageOpen(!languageOpen)}><span aria-hidden="true">🌐</span><span>{languages.find(l=>l.id===locale)?.flag}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{display:'block',flexShrink:0,transform:languageOpen?'rotate(180deg)':'rotate(0deg)',transition:'transform 180ms ease'}}><path d="m6 9 6 6 6-6"/></svg></button>{languageOpen&&<div className="language-options">{languages.map(l=><button type="button" key={l.id} aria-pressed={locale===l.id} onClick={()=>{changeLocale(l.id);setLanguageOpen(false)}}><span className="language-flag">{l.flag}</span><span>{l.name}</span><span className="language-check">{locale===l.id?'✓':''}</span></button>)}</div>}</div><a className="header-contact" href="#contact">{tr("Let's talk","Discutons","Kontakt","Hablemos")}</a></div>
@@ -54,7 +139,7 @@ export default function Home() {
       <main>
         <section className="reference-hero section-wrap" id="home">
           <div className="hero-copy">
-            <div className="reference-eyebrow"><span className="live-dot" /> {tr("Available for international opportunities","Disponible pour des opportunités internationales","Offen für internationale Möglichkeiten","Disponible para oportunidades internacionales")}</div>
+            <div className="reference-eyebrow"><span className="live-dot" /> {tr("Open to global opportunities","Ouvert aux opportunités internationales","Offen für globale Möglichkeiten","Abierto a oportunidades globales")}</div>
             <h1>Ronald M. <strong>Kasendwa</strong><span className="title-dot">.</span></h1>
             <p className="hero-title"><span>{tr("Senior Full-Stack & Product Engineer","Ingénieur senior full-stack et produit","Senior Full-Stack- und Produktingenieur","Ingeniero sénior full-stack y de producto")}</span></p>
             <p className="hero-summary">{tr("I build digital products that solve real problems. With nearly a decade of experience across international teams, I bring together product thinking, technical depth and end-to-end ownership.","Je crée des produits numériques qui répondent à des problèmes concrets. Avec près de dix ans d’expérience au sein d’équipes internationales, j’allie vision produit, expertise technique et responsabilité de bout en bout.","Ich entwickle digitale Produkte, die echte Probleme lösen. Mit fast zehn Jahren Erfahrung in internationalen Teams verbinde ich Produktdenken, technische Expertise und ganzheitliche Verantwortung.","Creo productos digitales que resuelven problemas reales. Con casi diez años de experiencia en equipos internacionales, combino visión de producto, profundidad técnica y responsabilidad de principio a fin.")}</p>
@@ -68,7 +153,7 @@ export default function Home() {
               <a href={contact.email}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>{tr("Email","E-mail","E-Mail","Correo")}</a>
             </div>
           </div>
-          <div className="portrait-wrap"><img src="https://avatars.githubusercontent.com/u/11789085?v=4" alt="Ronald Kasendwa — GitHub profile photo" width="400" height="400" /></div>
+          <div className="hero-portrait-group"><div className="portrait-wrap"><img src="https://avatars.githubusercontent.com/u/11789085?v=4" alt="Ronald Kasendwa — GitHub profile photo" width="400" height="400" /></div><div className="hero-location"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kampala, Uganda</span><small>{tr("Working globally · Open to relocation","Travail international · Mobilité géographique","International tätig · Umzugsbereit","Trabajo global · Disponible para reubicación")}</small></div></div>
         </section>
 
         <div className="hero-credibility section-wrap" aria-label={tr("Professional experience","Expérience professionnelle","Berufserfahrung","Experiencia profesional")}>
@@ -77,13 +162,24 @@ export default function Home() {
           <div><strong>{tr("End-to-end","De bout en bout","Ganzheitlich","De principio a fin")}</strong><span>{tr("Product engineering","Ingénierie produit","Produktentwicklung","Ingeniería de producto")}</span></div>
         </div>
 
+        <div className="hero-companies section-wrap">
+          <p>{tr("Professional experience across","Expérience professionnelle chez","Berufserfahrung bei","Experiencia profesional en")}</p>
+          <div className="company-marquee">
+            <div className="company-marquee-track">
+              {[0,1].map(copy=><div className="company-marquee-group" key={copy} aria-hidden={copy===1?true:undefined}>
+                {['Rumble','Locals','Formula Monks / TheoremOne','PayWay','awamo','Infoclan','Webmania / KillerDesignz','Skattebasserne','Tensora / Patrol'].map(name=><span key={name}>{name==="Rumble"?<Image className="company-wordmark" src="/logos/rumble.svg" alt="Rumble" width={111} height={28}/>:name==="Locals"?<Image className="company-wordmark" src="/logos/locals.svg" alt="Locals" width={133} height={28}/>:name==="awamo"?<Image className="company-wordmark" src="/logos/awamo.svg" alt="awamo" width={84} height={28}/>:name==="Formula Monks / TheoremOne"?<Image className="company-wordmark" src="/logos/monks.svg" alt="Formula Monks / TheoremOne" width={132} height={28}/>:name==="PayWay"?<Image className="company-wordmark" src="/logos/payway.png" alt="PayWay" width={125} height={28}/>:name==="Tensora / Patrol"?<Image className="company-wordmark" src="/logos/tensora.svg" alt="Tensora / Patrol" width={183} height={28}/>:name}</span>)}
+              </div>)}
+            </div>
+          </div>
+        </div>
+
         <section className="reference-section section-wrap" id="about">
           <div className="section-heading"><span>01 / INTRODUCTION</span><h2>About <em>me</em></h2></div>
           <div className="about-layout">
             <div className="about-copy"><p className="lead">{tr("I'm a software engineer based in Kampala, Uganda, with nearly a decade of experience turning ideas into dependable products.","Je suis ingénieur logiciel à Kampala, en Ouganda, avec près de dix ans d’expérience dans la création de produits fiables.","Ich bin Softwareentwickler in Kampala, Uganda, mit fast zehn Jahren Erfahrung in der Entwicklung zuverlässiger Produkte.","Soy ingeniero de software en Kampala, Uganda, con casi diez años de experiencia creando productos fiables.")}</p>
             <p>{tr("I work across interfaces, backend services, databases, cloud infrastructure and developer tooling. My experience spans payments, enterprise platforms, creator products and independent software ventures.","Je travaille sur les interfaces, services backend, bases de données, infrastructure cloud et outils de développement, notamment dans les paiements et les plateformes d’entreprise et de créateurs.","Ich arbeite an Oberflächen, Backend-Diensten, Datenbanken, Cloud-Infrastruktur und Entwicklerwerkzeugen, unter anderem für Zahlungs-, Unternehmens- und Creator-Plattformen.","Trabajo con interfaces, servicios backend, bases de datos, infraestructura cloud y herramientas de desarrollo, en pagos, plataformas empresariales y productos para creadores.")}</p>
             <p>{tr("I care about clear communication, maintainable systems and making useful things that survive beyond their first release.","Je privilégie la communication claire, les systèmes maintenables et les produits utiles et durables.","Mir sind klare Kommunikation, wartbare Systeme und langlebige, nützliche Produkte wichtig.","Valoro la comunicación clara, los sistemas mantenibles y los productos útiles y duraderos.")}</p>
-            <div className="availability">{tr("Open to remote international roles and relocation to Canada or Europe.","Ouvert au télétravail international et à une mobilité vers le Canada ou l’Europe.","Offen für internationale Remote-Stellen und einen Umzug nach Kanada oder Europa.","Abierto a puestos remotos internacionales y a trasladarme a Canadá o Europa.")}</div></div>
+            <p>{tr("Independent learning has shaped much of my technical education. Alongside my university studies, I built my skills through MIT OpenCourseWare, publicly available Harvard course materials, technical tutorials and hands-on projects. That habit of learning independently continues to shape how I approach engineering today.","L’apprentissage autonome a façonné une grande partie de ma formation technique. En parallèle de mes études universitaires, j’ai développé mes compétences grâce à MIT OpenCourseWare, aux ressources pédagogiques publiques de Harvard, aux tutoriels techniques et aux projets pratiques. Cette habitude guide encore mon approche de l’ingénierie.","Selbstständiges Lernen hat einen großen Teil meiner technischen Ausbildung geprägt. Neben meinem Studium habe ich meine Fähigkeiten mit MIT OpenCourseWare, öffentlich zugänglichen Harvard-Kursmaterialien, technischen Tutorials und praktischen Projekten aufgebaut. Diese Gewohnheit prägt bis heute meine Arbeit.","El aprendizaje autónomo ha marcado gran parte de mi formación técnica. Junto con mis estudios universitarios, desarrollé mis habilidades mediante MIT OpenCourseWare, materiales públicos de Harvard, tutoriales técnicos y proyectos prácticos. Este hábito sigue guiando mi trabajo.")}</p><div className="availability">{tr("Open to remote international roles and relocation to Canada or Europe.","Ouvert au télétravail international et à une mobilité vers le Canada ou l’Europe.","Offen für internationale Remote-Stellen und einen Umzug nach Kanada oder Europa.","Abierto a puestos remotos internacionales y a trasladarme a Canadá o Europa.")}</div></div>
             <div className="about-highlight"><span>{tr("MY TECH CORE","MON SOCLE TECHNIQUE","MEIN TECHNISCHER KERN","MI BASE TECNOLÓGICA")}</span><div className="code-card"><div className="mock-toolbar"><i/><i/><i/><span>engineer.ts</span></div><pre><code><span>const</span>{' engineer = {\n  name: "Ronald",\n  stack: ["TypeScript", "React", "Node.js"],\n  passion: "Building useful products",\n  available: true\n};'}</code></pre></div><p>{tr("From interface to infrastructure.","De l’interface à l’infrastructure.","Von der Oberfläche bis zur Infrastruktur.","De la interfaz a la infraestructura.")}</p></div>
           <div className="bento-extra bento-tech"><div className="tech-cloud">{['TypeScript','React','Next.js','Node.js','AWS','Docker','PostgreSQL','GraphQL','Terraform','GitHub'].map(t=><span key={t}>{t}</span>)}</div><h3>{tr("Passionate about building software","Passionné par le développement logiciel","Leidenschaft für Softwareentwicklung","Apasionado por crear software")}</h3><p>{tr("Product engineering, open source and reliable systems.","Ingénierie produit, open source et systèmes fiables.","Produktentwicklung, Open Source und zuverlässige Systeme.","Ingeniería de producto, código abierto y sistemas fiables.")}</p></div><div className="bento-extra"><h3>{tr("Have a project in mind?","Un projet en tête ?","Ein Projekt im Sinn?","¿Tienes un proyecto en mente?")}</h3><button className="outline-button copy-email" onClick={async()=>{try{await navigator.clipboard.writeText(contact.email.replace('mailto:',''));setCopied(true)}catch{setCopied(false)}}}>{copied?tr('Email copied','E-mail copié','E-Mail kopiert','Correo copiado'):tr('Copy my email address','Copier mon adresse e-mail','E-Mail-Adresse kopieren','Copiar mi correo electrónico')}</button></div></div>
           <h3 className="subheading">{tr("My tech skills","Mes compétences techniques","Meine technischen Fähigkeiten","Mis habilidades técnicas")}</h3>
@@ -98,6 +194,7 @@ export default function Home() {
         <section className="reference-section section-wrap" id="education">
           <div className="section-heading"><span>03 / LEARNING</span><h2>My <em>education</em></h2></div>
           <article className="education-card"><div className="education-symbol">🎓</div><div><h3>{tr("Bachelor's degree in Computer Science","Licence en informatique","Bachelor in Informatik","Grado en informática")}</h3><p>{tr("Foundation in algorithms, software development, data structures, databases and computer systems.","Bases en algorithmique, développement logiciel, structures de données, bases de données et systèmes informatiques.","Grundlagen in Algorithmen, Softwareentwicklung, Datenstrukturen, Datenbanken und Computersystemen.","Fundamentos de algoritmos, desarrollo de software, estructuras de datos, bases de datos y sistemas informáticos.")}</p></div></article>
+          <article className="education-card" style={{marginTop:16}}><div className="education-symbol" aria-hidden="true">📚</div><div><h3>{tr("Independent study & lifelong learning","Études autonomes et formation continue","Selbststudium und lebenslanges Lernen","Estudio independiente y aprendizaje continuo")}</h3><p>{tr("A substantial part of my technical education comes from self-directed study, open university course materials, technical tutorials and practical experimentation.","Une grande partie de ma formation technique repose sur l’étude autonome, les cours universitaires ouverts, les tutoriels et l’expérimentation pratique.","Ein wesentlicher Teil meiner technischen Ausbildung beruht auf Selbststudium, offenen Hochschulkursen, Tutorials und praktischen Experimenten.","Gran parte de mi formación técnica procede del estudio autónomo, cursos universitarios abiertos, tutoriales y experimentación práctica.")}</p><p className="education-resources"><a href="https://ocw.mit.edu/" target="_blank" rel="noopener noreferrer">MIT OpenCourseWare<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg></a><a href="https://pll.harvard.edu/" target="_blank" rel="noopener noreferrer">{tr("Harvard open learning resources","Ressources ouvertes de Harvard","Offene Lernressourcen von Harvard","Recursos abiertos de Harvard")}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg></a></p></div></article>
         </section>
 
         <section className="reference-section section-wrap" id="projects">
@@ -111,7 +208,7 @@ export default function Home() {
         </section>
 
         <section className="reference-section section-wrap" id="milestones">
-          <div className="section-heading milestone-heading"><h2>{tr("Milestones & Activities","Étapes et activités","Meilensteine und Aktivitäten","Hitos y actividades")}</h2></div>
+          <div className="section-heading milestone-heading"><h2>{tr("My Journey","Mon parcours","Mein Werdegang","Mi trayectoria")}</h2></div>
           <div className="milestone-list">{milestones.map(item=><article key={item.title}><div className="milestone-marker" aria-hidden="true"><span/></div><div className="milestone-card"><div className="milestone-card-heading"><h3>{item.title}</h3><span className="milestone-year">{item.year}</span></div><p>{item.copy}</p></div></article>)}</div>
         </section>
 
