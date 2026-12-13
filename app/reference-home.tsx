@@ -88,6 +88,8 @@ const experience: ExperienceEntry[] = [
   {
     "role": "Technical Screener",
     "company": "TheoremOne",
+    "logo": "theoremone.svg",
+    "logoWidth": 184,
     "period": "Oct 2021 – 2024",
     "type": "Concurrent engagement",
     "description": "Evaluated engineering candidates through practical technical assessments.",
@@ -198,7 +200,7 @@ const milestones = [
   {
     "year": "2021–2024",
     "title": "Helping assess engineering talent",
-    "copy": "Contributed as a technical screener for Theorem, bringing practical engineering judgment to candidate assessment."
+    "copy": "Contributed as a technical screener for TheoremOne, bringing practical engineering judgment to candidate assessment."
   },
   {
     "year": "2023–2024",
@@ -309,7 +311,7 @@ export default function Home() {
           <div className="company-marquee">
             <div className="company-marquee-track">
               {[0,1].map(copy=><div className="company-marquee-group" key={copy} aria-hidden={copy===1?true:undefined}>
-                {['Rumble','Locals','Formula Monks / TheoremOne','PayWay','awamo','Infoclan','Webmania / KillerDesignz','Skattebasserne','Tensora / Patrol'].map(name=><span key={name}>{name==="Rumble"?<Image className="company-wordmark" src="/logos/rumble.svg" alt="Rumble" width={111} height={28}/>:name==="Locals"?<Image className="company-wordmark" src="/logos/locals.svg" alt="Locals" width={133} height={28}/>:name==="awamo"?<Image className="company-wordmark" src="/logos/awamo.svg" alt="awamo" width={84} height={28}/>:name==="Formula Monks / TheoremOne"?<Image className="company-wordmark" src="/logos/monks.svg" alt="Formula Monks / TheoremOne" width={132} height={28}/>:name==="PayWay"?<Image className="company-wordmark" src="/logos/payway.png" alt="PayWay" width={125} height={28}/>:name==="Tensora / Patrol"?<Image className="company-wordmark" src="/logos/tensora.svg" alt="Tensora / Patrol" width={183} height={28}/>:name}</span>)}
+                {['Rumble','Locals','Formula Monks','TheoremOne','PayWay','awamo','Infoclan','Webmania / KillerDesignz','Skattebasserne','Tensora / Patrol'].map(name=><span key={name}>{name==="Rumble"?<Image className="company-wordmark" src="/logos/rumble.svg" alt="Rumble" width={111} height={28}/>:name==="Locals"?<Image className="company-wordmark" src="/logos/locals.svg" alt="Locals" width={133} height={28}/>:name==="awamo"?<Image className="company-wordmark" src="/logos/awamo.svg" alt="awamo" width={84} height={28}/>:name==="TheoremOne"?<Image className="company-wordmark" src="/logos/theoremone.svg" alt="TheoremOne" width={184} height={22}/>:name==="Formula Monks"?<Image className="company-wordmark" src="/logos/monks.svg" alt="Formula Monks" width={132} height={28}/>:name==="PayWay"?<Image className="company-wordmark" src="/logos/payway.png" alt="PayWay" width={125} height={28}/>:name==="Tensora / Patrol"?<Image className="company-wordmark" src="/logos/tensora.svg" alt="Tensora / Patrol" width={183} height={28}/>:name}</span>)}
               </div>)}
             </div>
           </div>
@@ -331,7 +333,7 @@ export default function Home() {
         <section className="reference-section section-wrap" id="experience">
           <div className="section-heading"><span>02 / CAREER</span><h2>My work <em>experience</em></h2></div>
           <p className="experience-intro">{tr("Selected professional roles across product engineering, financial technology and technical leadership.","Parcours professionnel en ingénierie produit, technologie financière et direction technique.","Berufserfahrung in Produktentwicklung, Finanztechnologie und technischer Leitung.","Experiencia profesional en ingeniería de producto, tecnología financiera y liderazgo técnico.")}</p>
-          <div className="experience-list">{experience.map(job => <article key={job.company} className="experience-entry"><div className="experience-meta"><span className="experience-period">{job.period}</span>{job.type&&<small>{job.type}</small>}</div><div className="experience-body"><div className="experience-role-heading"><div><h3>{job.role}</h3><h4>{job.company}</h4></div>{job.logo&&<Image className="company-wordmark experience-logo" src={'/logos/'+job.logo} alt="" width={job.logoWidth??120} height={28}/>}</div><p>{job.description}</p>{job.contributions.length>0&&<ul className="experience-contributions">{job.contributions.map(item=><li key={item}>{item}</li>)}</ul>}{job.tags.length>0&&<ul className="experience-tags" aria-label="Technologies and skills">{job.tags.map(tag=><li key={tag}>{tag}</li>)}</ul>}</div></article>)}</div>
+          <div className="experience-list">{experience.map(job => <article key={job.company} className="experience-entry"><div className="experience-meta"><span className="experience-period">{job.period}</span>{job.type&&<small>{job.type}</small>}</div><div className="experience-body"><div className="experience-role-heading"><div><h3>{job.role}</h3><h4>{job.company}</h4></div>{job.logo&&<div style={{display:"flex",flexWrap:"wrap",justifyContent:"flex-end",alignItems:"center",gap:12}}><Image className="company-wordmark experience-logo" src={'/logos/'+job.logo} alt="" width={job.logoWidth??120} height={job.logo==="theoremone.svg"?22:28}/>{job.company==="Formula Monks / TheoremOne"&&<Image className="company-wordmark experience-logo" src="/logos/theoremone.svg" alt="TheoremOne" width={184} height={22}/>}</div>}</div><p>{job.description}</p>{job.contributions.length>0&&<ul className="experience-contributions">{job.contributions.map(item=><li key={item}>{item}</li>)}</ul>}{job.tags.length>0&&<ul className="experience-tags" aria-label="Technologies and skills">{job.tags.map(tag=><li key={tag}>{tag}</li>)}</ul>}</div></article>)}</div>
           <div className="experience-consulting"><h3>Independent engineering &amp; consulting</h3><p>Alongside my professional roles, I develop independent products and client solutions, including AI-assisted document workflows for Skattebasserne, developer tooling and self-hosted applications.</p><a href="#projects">Explore selected projects</a></div>
         </section>
 
