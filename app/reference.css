@@ -61,3 +61,13 @@ html[data-theme=light]{color-scheme:light;--rp-bg:#f8f9fc;--rp-panel:#fff;--rp-p
 html[data-theme=light] #experience .experience-entry::before{opacity:.45}
 @media(max-width:680px){#experience .experience-entry{padding:24px 20px;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){#experience .experience-entry{animation:none;transition:none;--experience-angle:180deg}}
+
+/* Executive hero: one-line name on desktop, natural wrapping on smaller screens. */
+.reference-hero{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px)}
+.reference-hero .hero-copy{min-width:0;container-type:inline-size}
+.reference-hero .reference-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid var(--rp-border);border-radius:999px;letter-spacing:.045em;font-size:.72rem;margin-bottom:28px}
+.reference-hero h1{font-size:clamp(2rem,8.5cqi,4.4rem);line-height:1.12;letter-spacing:-.045em;white-space:nowrap}
+.reference-hero .hero-title{margin:18px 0 16px;font-size:clamp(1.1rem,3.5cqi,1.65rem)}
+.reference-hero .hero-summary{max-width:600px}
+.reference-hero .portrait-wrap img{box-shadow:0 0 0 1px var(--rp-border),0 24px 70px #0004,0 0 65px #9175ff20}
+@media(max-width:900px){.reference-hero{grid-template-columns:1fr}.reference-hero h1{font-size:clamp(2rem,8.5cqi,4.4rem);white-space:normal}}
