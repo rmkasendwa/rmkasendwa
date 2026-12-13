@@ -56,19 +56,25 @@ export default function Home() {
             <div className="reference-eyebrow"><span className="live-dot" /> {tr("Available for international opportunities","Disponible pour des opportunités internationales","Offen für internationale Möglichkeiten","Disponible para oportunidades internacionales")}</div>
             <h1>Ronald M. <strong>Kasendwa</strong><span className="title-dot">.</span></h1>
             <p className="hero-title"><span>{tr("Senior Full-Stack & Product Engineer","Ingénieur senior full-stack et produit","Senior Full-Stack- und Produktingenieur","Ingeniero sénior full-stack y de producto")}</span></p>
-            <p className="hero-summary">{tr("I bring nearly a decade of engineering experience to building reliable digital products, scalable systems and the infrastructure that powers them.","Fort de près de dix ans d’expérience, je développe des produits numériques fiables, des systèmes évolutifs et leur infrastructure.","Mit fast zehn Jahren Erfahrung entwickle ich zuverlässige digitale Produkte, skalierbare Systeme und die dazugehörige Infrastruktur.","Con casi diez años de experiencia, desarrollo productos digitales fiables, sistemas escalables y la infraestructura que los sustenta.")}</p>
+            <p className="hero-summary">{tr("I build digital products that solve real problems. With nearly a decade of experience across international teams, I bring together product thinking, technical depth and end-to-end ownership.","Je crée des produits numériques qui répondent à des problèmes concrets. Avec près de dix ans d’expérience au sein d’équipes internationales, j’allie vision produit, expertise technique et responsabilité de bout en bout.","Ich entwickle digitale Produkte, die echte Probleme lösen. Mit fast zehn Jahren Erfahrung in internationalen Teams verbinde ich Produktdenken, technische Expertise und ganzheitliche Verantwortung.","Creo productos digitales que resuelven problemas reales. Con casi diez años de experiencia en equipos internacionales, combino visión de producto, profundidad técnica y responsabilidad de principio a fin.")}</p>
             <div className="hero-actions">
               <a className="primary-button" href={resume} target="_blank" rel="noopener noreferrer">{tr("View résumé","Voir mon CV","Lebenslauf ansehen","Ver mi CV")} </a>
               <a className="outline-button" href="#projects">{tr("Explore projects","Découvrir les projets","Projekte entdecken","Explorar proyectos")} </a>
             </div>
             <div className="hero-socials">
-              <a href={contact.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href={contact.email}>Email</a>
+              <a href={contact.github} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.16a10.8 10.8 0 0 1 5.62 0c2.14-1.46 3.08-1.16 3.08-1.16.62 1.55.23 2.7.12 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>GitHub</a>
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3 9h4v12H3zm6 0h4v1.7c.8-1.2 2-2 3.7-2 3.7 0 4.3 2.5 4.3 5.7V21h-4v-6c0-1.5-.3-2.8-2-2.8s-2 1.4-2 2.8v6H9z"/></svg>LinkedIn</a>
+              <a href={contact.email}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>{tr("Email","E-mail","E-Mail","Correo")}</a>
             </div>
           </div>
           <div className="portrait-wrap"><img src="https://avatars.githubusercontent.com/u/11789085?v=4" alt="Ronald Kasendwa — GitHub profile photo" width="400" height="400" /></div>
         </section>
+
+        <div className="hero-credibility section-wrap" aria-label={tr("Professional experience","Expérience professionnelle","Berufserfahrung","Experiencia profesional")}>
+          <div><strong>{tr("~10 years","~10 ans","~10 Jahre","~10 años")}</strong><span>{tr("Engineering experience","Expérience en ingénierie","Engineering-Erfahrung","Experiencia en ingeniería")}</span></div>
+          <div><strong>{tr("Global","International","Global","Global")}</strong><span>{tr("International teams","Équipes internationales","Internationale Teams","Equipos internacionales")}</span></div>
+          <div><strong>{tr("End-to-end","De bout en bout","Ganzheitlich","De principio a fin")}</strong><span>{tr("Product engineering","Ingénierie produit","Produktentwicklung","Ingeniería de producto")}</span></div>
+        </div>
 
         <section className="reference-section section-wrap" id="about">
           <div className="section-heading"><span>01 / INTRODUCTION</span><h2>About <em>me</em></h2></div>
