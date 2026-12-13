@@ -100,6 +100,7 @@ export default function Home() {
  const tr=(en:string,fr:string,de:string,es:string)=>({en,fr,de,es}[locale]||en);
  const [message,setMessage]=useState(''); const [status,setStatus]=useState(''); const [busy,setBusy]=useState(false); const [copied,setCopied]=useState(false);
 
+ const [marqueePaused,setMarqueePaused]=useState(false);
  const [activeSection,setActiveSection]=useState('home');
  useEffect(()=>{
    const ids=['home','about','experience','education','projects','milestones','contact'];
@@ -164,12 +165,14 @@ export default function Home() {
 
         <div className="hero-companies section-wrap">
           <p>{tr("Professional experience across","Expérience professionnelle chez","Berufserfahrung bei","Experiencia profesional en")}</p>
-          <div className="hero-company-list">
-            <a href="https://rumble.com/" target="_blank" rel="noopener noreferrer" className="company-rumble">Rumble</a>
-            <a href="https://locals.com/" target="_blank" rel="noopener noreferrer" className="company-locals">Locals</a>
-            <span className="company-formula">Formula Monks</span>
-            <span className="company-payway">PayWay</span>
+          <div className="company-marquee" data-paused={marqueePaused}>
+            <div className="company-marquee-track">
+              {[0,1].map(copy=><div className="company-marquee-group" key={copy} aria-hidden={copy===1?true:undefined}>
+                {['Rumble','Locals','Formula Monks / TheoremOne','PayWay','awamo','Infoclan','Webmania / KillerDesignz','Skattebasserne','Tensors / Patrol'].map(name=><span key={name}>{name}</span>)}
+              </div>)}
+            </div>
           </div>
+          <button className="company-marquee-control" type="button" aria-pressed={marqueePaused} onClick={()=>setMarqueePaused(v=>!v)}>{marqueePaused?tr("Resume motion","Reprendre le défilement","Bewegung fortsetzen","Reanudar movimiento"):tr("Pause motion","Suspendre le défilement","Bewegung pausieren","Pausar movimiento")}</button>
         </div>
 
         <section className="reference-section section-wrap" id="about">
