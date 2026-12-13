@@ -54,7 +54,7 @@ export default function Home() {
       <main>
         <section className="reference-hero section-wrap" id="home">
           <div className="hero-copy">
-            <div className="reference-eyebrow"><span className="live-dot" /> {tr("Available for international opportunities","Disponible pour des opportunités internationales","Offen für internationale Möglichkeiten","Disponible para oportunidades internacionales")}</div>
+            <div className="reference-eyebrow"><span className="live-dot" /> {tr("Open to global opportunities","Ouvert aux opportunités internationales","Offen für globale Möglichkeiten","Abierto a oportunidades globales")}</div>
             <h1>Ronald M. <strong>Kasendwa</strong><span className="title-dot">.</span></h1>
             <p className="hero-title"><span>{tr("Senior Full-Stack & Product Engineer","Ingénieur senior full-stack et produit","Senior Full-Stack- und Produktingenieur","Ingeniero sénior full-stack y de producto")}</span></p>
             <p className="hero-summary">{tr("I build digital products that solve real problems. With nearly a decade of experience across international teams, I bring together product thinking, technical depth and end-to-end ownership.","Je crée des produits numériques qui répondent à des problèmes concrets. Avec près de dix ans d’expérience au sein d’équipes internationales, j’allie vision produit, expertise technique et responsabilité de bout en bout.","Ich entwickle digitale Produkte, die echte Probleme lösen. Mit fast zehn Jahren Erfahrung in internationalen Teams verbinde ich Produktdenken, technische Expertise und ganzheitliche Verantwortung.","Creo productos digitales que resuelven problemas reales. Con casi diez años de experiencia en equipos internacionales, combino visión de producto, profundidad técnica y responsabilidad de principio a fin.")}</p>
@@ -68,13 +68,23 @@ export default function Home() {
               <a href={contact.email}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>{tr("Email","E-mail","E-Mail","Correo")}</a>
             </div>
           </div>
-          <div className="portrait-wrap"><img src="https://avatars.githubusercontent.com/u/11789085?v=4" alt="Ronald Kasendwa — GitHub profile photo" width="400" height="400" /></div>
+          <div className="hero-portrait-group"><div className="portrait-wrap"><img src="https://avatars.githubusercontent.com/u/11789085?v=4" alt="Ronald Kasendwa — GitHub profile photo" width="400" height="400" /></div><div className="hero-location"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Kampala, Uganda</span><small>{tr("Working globally · Open to relocation","Travail international · Mobilité géographique","International tätig · Umzugsbereit","Trabajo global · Disponible para reubicación")}</small></div></div>
         </section>
 
         <div className="hero-credibility section-wrap" aria-label={tr("Professional experience","Expérience professionnelle","Berufserfahrung","Experiencia profesional")}>
           <div><strong>{tr("~10 years","~10 ans","~10 Jahre","~10 años")}</strong><span>{tr("Engineering experience","Expérience en ingénierie","Engineering-Erfahrung","Experiencia en ingeniería")}</span></div>
           <div><strong>{tr("Global","International","Global","Global")}</strong><span>{tr("International teams","Équipes internationales","Internationale Teams","Equipos internacionales")}</span></div>
           <div><strong>{tr("End-to-end","De bout en bout","Ganzheitlich","De principio a fin")}</strong><span>{tr("Product engineering","Ingénierie produit","Produktentwicklung","Ingeniería de producto")}</span></div>
+        </div>
+
+        <div className="hero-companies section-wrap">
+          <p>{tr("Professional experience across","Expérience professionnelle chez","Berufserfahrung bei","Experiencia profesional en")}</p>
+          <div className="hero-company-list">
+            <a href="https://rumble.com/" target="_blank" rel="noopener noreferrer" className="company-rumble">Rumble</a>
+            <a href="https://locals.com/" target="_blank" rel="noopener noreferrer" className="company-locals">Locals</a>
+            <span className="company-formula">Formula Monks</span>
+            <span className="company-payway">PayWay</span>
+          </div>
         </div>
 
         <section className="reference-section section-wrap" id="about">
