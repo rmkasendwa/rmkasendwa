@@ -30,3 +30,16 @@
 .reference-header nav a[aria-current="location"]::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:currentColor}
 html[data-theme=light] .reference-header nav a[aria-current="location"]{color:var(--rp-purple)}
 @media(prefers-reduced-motion:reduce){.reference-header nav a{transition:none}}
+
+/* Seamless, low-key professional affiliation marquee. */
+.company-marquee{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);padding:10px 0}
+.company-marquee-track{display:flex;width:max-content;animation:company-scroll 48s linear infinite}
+.company-marquee-group{display:flex;align-items:center;gap:64px;padding-right:64px;flex:none}
+.company-marquee-group span{white-space:nowrap;color:var(--rp-muted);font-size:clamp(1rem,1.6vw,1.35rem);font-weight:650;letter-spacing:-.02em;transition:color .2s}
+.company-marquee-group span:hover{color:var(--rp-purple)}
+@keyframes company-scroll{to{transform:translateX(-50%)}}
+.company-marquee:hover .company-marquee-track,.company-marquee[data-paused=true] .company-marquee-track{animation-play-state:paused}
+.company-marquee-control{display:block;margin:12px auto 0;background:none;border:0;color:var(--rp-muted);font:inherit;font-size:.72rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.company-marquee-control:focus-visible{outline:2px solid var(--rp-purple);outline-offset:4px}
+@media(max-width:600px){.company-marquee-group{gap:40px;padding-right:40px}}
+@media(prefers-reduced-motion:reduce){.company-marquee{mask-image:none}.company-marquee-track{width:100%;animation:none}.company-marquee-group{width:100%;flex-wrap:wrap;justify-content:center;padding:0;gap:18px 30px}.company-marquee-group[aria-hidden=true],.company-marquee-control{display:none}}
