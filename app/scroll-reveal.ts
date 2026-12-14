@@ -15,15 +15,15 @@ export function useScrollReveal() {
         observer.unobserve(entry.target);
         if (seen.has(entry.target)) continue;
         seen.add(entry.target);
-        if (preference.matches || entry.target.contains(document.activeElement)) continue;
+        if (preference.matches || (document.activeElement !== document.body && entry.target.contains(document.activeElement))) continue;
         const animation = entry.target.animate(
-          [{ opacity: 0.25, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
-          { duration: 480, delay: Math.min(index++, 3) * 65, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }
+          [{ opacity: 0, translate: '0 32px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 720, delay: Math.min(index++, 3) * 100, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }
         );
         animations.add(animation);
         animation.onfinish = animation.oncancel = () => animations.delete(animation);
       }
-    }, { threshold: 0.01 });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
     document.querySelectorAll(selector).forEach(element => observer.observe(element));
     const cancel = () => { animations.forEach(animation => animation.cancel()); };
     const onFocus = () => cancel();
