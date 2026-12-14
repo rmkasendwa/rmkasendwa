@@ -195,3 +195,5 @@ html{background-color:var(--rp-bg)}
 .project-case .case-preview{max-width:100%}
 .project-case .case-preview img,.project-case .case-preview svg{max-width:100%;height:auto}
 @media(max-width:640px){.case-study.page-shell,.project-case.section-wrap{width:calc(100% - 32px)}.case-study-meta,.case-study-decisions{grid-template-columns:1fr}.case-study-section,.project-case section{padding:28px 0}}
+
+.detail-nav-link svg,.case-study-back svg{display:block;width:20px;height:20px;flex-shrink:0}
