@@ -50,7 +50,7 @@ export default function PaymentCaseStudy() {
       </section>
       <footer className="case-study-footer">
         <Link href="/#work">← All selected work</Link>
-        <a href="mailto:kasendwaronald@gmail.com">Discuss a project ↗</a>
+        <a href="mailto:kasendwaronald@gmail.com">Discuss a project</a>
       </footer>
     </main>
   );

@@ -72,12 +72,12 @@ export default function SonavraCaseStudy() {
           engineering project, not a claim of production scale or commercial adoption.
         </p>
         <a className="case-study-link" href="https://github.com/Infinite-Debugger/sonavra" target="_blank" rel="noopener noreferrer">
-          Explore the source on GitHub ↗
+          Explore the source on GitHub
         </a>
       </section>
       <footer className="case-study-footer">
         <Link href="/#work">← All selected work</Link>
-        <a href="mailto:kasendwaronald@gmail.com">Discuss a project ↗</a>
+        <a href="mailto:kasendwaronald@gmail.com">Discuss a project</a>
       </footer>
     </main>
   );
