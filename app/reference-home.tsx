@@ -240,6 +240,15 @@ export default function Home() {
  const [theme,setTheme]=useState('dark'); const [locale,setLocale]=useState('en'); const [languageOpen,setLanguageOpen]=useState(false); const languages=[{id:'en',name:'English'},{id:'fr',name:'Français'},{id:'de',name:'Deutsch'},{id:'es',name:'Español'}];
  useEffect(()=>{const saved=localStorage.getItem('portfolio-theme');const initial=saved==='light'||saved==='dark'?saved:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';setTheme(initial);document.documentElement.dataset.theme=initial;const lang=localStorage.getItem('portfolio-language');if(lang==='fr'||lang==='de'||lang==='es'){setLocale(lang);document.documentElement.lang=lang}},[]);
  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('portfolio-theme',next)};
+ useEffect(()=>{
+   const titles: Record<string,string> = {
+     en: 'Senior Full-Stack & Product Engineer',
+     fr: 'Ingénieur senior full-stack et produit',
+     de: 'Senior Full-Stack- und Produktingenieur',
+     es: 'Ingeniero sénior full-stack y de producto',
+   };
+   document.title = 'Ronald M. Kasendwa | ' + (titles[locale] ?? titles.en);
+ },[locale]);
  const changeLocale=(next:string)=>{setLocale(next);document.documentElement.lang=next;localStorage.setItem('portfolio-language',next)};
  const tr=(en:string,fr:string,de:string,es:string)=>({en,fr,de,es}[locale]||en);
  const [message,setMessage]=useState(''); const [status,setStatus]=useState(''); const [busy,setBusy]=useState(false); const [copied,setCopied]=useState(false);
