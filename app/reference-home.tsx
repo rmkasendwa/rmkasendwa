@@ -258,6 +258,24 @@ export default function Home() {
  const tr=(en:string,fr:string,de:string,es:string,da:string,sv:string)=>(({en,fr,de,es,da,sv} as Record<string,string>)[locale]||en);
  const [message,setMessage]=useState(''); const [status,setStatus]=useState(''); const [busy,setBusy]=useState(false); const [copied,setCopied]=useState(false);
 
+ useEffect(()=>{
+   let frame=0;
+   const restoreFragment=()=>{
+     const hash=window.location.hash;
+     if(!hash)return;
+     const fragment=hash.split('#').filter(Boolean).pop();
+     const id=fragment==='work'?'projects':fragment;
+     if(!id)return;
+     const target=document.getElementById(id);
+     if(!target)return;
+     if(hash!=='#'+id)window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search+'#'+id);
+     if(frame)cancelAnimationFrame(frame);
+     frame=requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+   };
+   restoreFragment();
+   window.addEventListener('hashchange',restoreFragment);
+   return ()=>{window.removeEventListener('hashchange',restoreFragment);if(frame)cancelAnimationFrame(frame)};
+ },[]);
  const [activeSection,setActiveSection]=useState('home');
  useEffect(()=>{
    const ids=['home','about','experience','education','projects','milestones','contact'];
