@@ -82,5 +82,9 @@ html[data-theme=light] #experience .experience-entry::before{opacity:.45}
 /* Keep full-bleed decoration within the available viewport, excluding the scrollbar. */
 body{container-type:inline-size}
 html{overflow-x:clip}
-.section-wrap,.company-marquee{min-width:0;max-inline-size:100%}
+.section-wrap{min-width:0;max-inline-size:1220px}
+.contact-layout.section-wrap{max-inline-size:1260px}
+.company-marquee{min-width:0;max-inline-size:100%}
 .reference-hero>* , .contact-layout>* , .about-layout>*{min-width:0}
+
+.language-flag-icon{display:block;width:22px;height:15px;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--rp-border)}
