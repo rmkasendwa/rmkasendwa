@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import './hero-polish.css';
 import ProjectMockup from './project-mockup';
 import ContactGlobe from './contact-globe';
+import GithubActivity from './github-activity';
 import Image from 'next/image';
 import Link from 'next/link';
 import { contact, selectedWork, technologies, openSourceTools } from '@/content/profile';
@@ -364,6 +365,8 @@ export default function Home() {
           <h3 className="subheading">{tr("A small selection of recent projects","Une sélection de projets récents","Eine Auswahl aktueller Projekte","Una selección de proyectos recientes","Et lille udvalg af nyere projekter","Ett litet urval av aktuella projekt")}</h3>
           <div className="more-projects">{selectedWork.slice(5).map(p=><Link key={p.name} href={`/projects/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}><ProjectMockup name={p.name}/><strong>{p.name}</strong><span>{p.description}</span></Link>)}{extraProjects.map(project=><a href={project.href} key={project.name} target="_blank" rel="noopener noreferrer"><ProjectMockup name={project.name}/><strong>{project.name}</strong><span>{project.detail}</span></a>)}{openSourceTools.map(tool=><div key={tool.name}><ProjectMockup name={tool.name}/><strong>{tool.name}</strong><span>{tool.description}</span></div>)}</div>
         </section>
+
+        <GithubActivity tr={tr}/>
 
         <section className="reference-section section-wrap" id="milestones">
           <div className="section-heading milestone-heading"><h2>{tr("A Decade In. Just Getting Started.","Dix ans déjà. Et ce n’est que le début.","Zehn Jahre dabei. Und das ist erst der Anfang.","Una década. Y esto apenas comienza.","Ti år inde. Og det er kun begyndelsen.","Tio år in. Och det är bara början.")}</h2></div>
