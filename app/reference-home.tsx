@@ -366,7 +366,7 @@ export default function Home() {
         </section>
 
         <section className="reference-section section-wrap" id="milestones">
-          <div className="section-heading milestone-heading"><h2>{tr("A Decade of Building","Une décennie de création","Ein Jahrzehnt des Schaffens","Una década creando","Et årti med udvikling","Ett decennium av skapande")}</h2></div>
+          <div className="section-heading milestone-heading"><h2>{tr("A Decade In. Just Getting Started.","Dix ans déjà. Et ce n’est que le début.","Zehn Jahre dabei. Und das ist erst der Anfang.","Una década. Y esto apenas comienza.","Ti år inde. Og det er kun begyndelsen.","Tio år in. Och det är bara början.")}</h2></div>
           <div className="milestone-list">{[...milestones].reverse().map(item=><article key={item.title}><div className="milestone-marker" aria-hidden="true"><span/></div><div className="milestone-card"><div className="milestone-card-heading"><h3>{item.title}</h3><span className="milestone-year">{item.year}</span></div><p>{item.copy}</p></div></article>)}</div>
         </section>
 
