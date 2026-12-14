@@ -108,3 +108,12 @@ html{background-color:var(--rp-bg)}
  #milestones article:nth-child(odd):hover .milestone-card{transform:translateX(-3px)}
 }
 @media(min-width:900px) and (prefers-reduced-motion:reduce){#milestones article:nth-child(odd):hover .milestone-card{transform:none}}
+
+/* More regular zigzag rhythm, with natural card heights and no overlapping content. */
+@media(min-width:900px){
+ #milestones .milestone-list{row-gap:32px;grid-auto-rows:1fr;align-items:start}
+ #milestones .milestone-list article:nth-child(even) .milestone-card{margin-top:128px}
+ #milestones .milestone-list article:nth-child(even) .milestone-marker{top:144px}
+ #milestones .milestone-list article:nth-child(odd) .milestone-card{flex:none}
+ #milestones .milestone-list::before{bottom:0}
+}
