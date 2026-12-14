@@ -94,7 +94,7 @@ html{background-color:var(--rp-bg)}
 
 /* Journey: alternating cards on a shared chronological spine. */
 @media(min-width:900px){
- #milestones .milestone-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:76px;row-gap:24px;max-width:1100px;margin:0 auto;padding:0;border:0;position:relative;align-items:stretch}
+ #milestones .milestone-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:76px;row-gap:52px;max-width:1100px;margin:0 auto;padding:0;border:0;position:relative;align-items:start}
  #milestones .milestone-list::before{content:"";position:absolute;left:50%;top:31px;bottom:31px;width:1px;background:var(--rp-border);transform:translateX(-50%)}
  #milestones .milestone-list article{margin:0;min-width:0;display:flex;flex-direction:column}
  #milestones .milestone-list article:nth-child(odd) .milestone-marker{left:auto;right:-53px}
