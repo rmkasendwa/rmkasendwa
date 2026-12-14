@@ -162,7 +162,7 @@ export default function OpenGraphImage() {
           Product thinking · Software engineering · Cloud infrastructure
         </span>
         <span style={{ color: '#f4f2ec', fontWeight: 600 }}>
-          rmkasendwa.com ↗
+          rmkasendwa.com
         </span>
       </div>
     </div>,
