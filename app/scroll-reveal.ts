@@ -18,7 +18,7 @@ export function useScrollReveal() {
         if (preference.matches || (document.activeElement !== document.body && entry.target.contains(document.activeElement))) continue;
         const animation = entry.target.animate(
           [{ opacity: 0, translate: '0 32px' }, { opacity: 1, translate: '0 0' }],
-          { duration: 720, delay: Math.min(index++, 3) * 100, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }
+          { duration: 1400, delay: Math.min(index++, 3) * 150, easing: 'cubic-bezier(.37,0,.25,1)', fill: 'backwards' }
         );
         animations.add(animation);
         animation.onfinish = animation.oncancel = () => animations.delete(animation);
