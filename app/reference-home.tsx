@@ -258,6 +258,24 @@ export default function Home() {
  const tr=(en:string,fr:string,de:string,es:string,da:string,sv:string)=>(({en,fr,de,es,da,sv} as Record<string,string>)[locale]||en);
  const [message,setMessage]=useState(''); const [status,setStatus]=useState(''); const [busy,setBusy]=useState(false); const [copied,setCopied]=useState(false);
 
+ useEffect(()=>{
+   let frame=0;
+   const restoreFragment=()=>{
+     const hash=window.location.hash;
+     if(!hash)return;
+     const fragment=hash.split('#').filter(Boolean).pop();
+     const id=fragment==='work'?'projects':fragment;
+     if(!id)return;
+     const target=document.getElementById(id);
+     if(!target)return;
+     if(hash!=='#'+id)window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search+'#'+id);
+     if(frame)cancelAnimationFrame(frame);
+     frame=requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+   };
+   restoreFragment();
+   window.addEventListener('hashchange',restoreFragment);
+   return ()=>{window.removeEventListener('hashchange',restoreFragment);if(frame)cancelAnimationFrame(frame)};
+ },[]);
  const [activeSection,setActiveSection]=useState('home');
  useEffect(()=>{
    const ids=['home','about','experience','education','projects','milestones','contact'];
@@ -375,7 +393,7 @@ export default function Home() {
           <div className="milestone-list">{[...milestones].reverse().map(item=><article key={item.title}><div className="milestone-marker" aria-hidden="true"><span/></div><div className="milestone-card"><div className="milestone-card-heading"><h3>{item.title}</h3><span className="milestone-year">{item.year}</span></div><p>{item.copy}</p></div></article>)}</div>
         </section>
 
-        <section className="reference-section section-wrap" id="engineering-notes"><div className="section-heading"><h2>{tr("Engineering notes","Notes techniques","Engineering-Notizen","Notas de ingeniería","Tekniske noter","Tekniska anteckningar")}</h2><p>{tr("Practical perspectives on building and operating software.","Perspectives pratiques sur le développement logiciel.","Praktische Perspektiven auf Softwareentwicklung.","Perspectivas prácticas sobre desarrollo de software.","Praktiske perspektiver på softwareudvikling.","Praktiska perspektiv på mjukvaruutveckling.")}</p></div><div className="portfolio-engagements">{["Long-running work deserves its own lifecycle","Checkout is a workflow, not just a form","Automation should make operational work easier to reason about"].map((title,i)=><article key={title}><h3>{title}</h3><p>{["Architecture","Payments","Product engineering"][i]}</p><Link href={"/notes#note-"+(i+1)}>{tr("Read note","Lire","Lesen","Leer","Læs","Läs")}</Link></article>)}</div></section>
+        <section className="reference-section section-wrap" id="engineering-notes"><div className="section-heading"><h2>{tr("Engineering notes","Notes techniques","Engineering-Notizen","Notas de ingeniería","Tekniske noter","Tekniska anteckningar")}</h2><p>{tr("Practical perspectives on building and operating software.","Perspectives pratiques sur le développement logiciel.","Praktische Perspektiven auf Softwareentwicklung.","Perspectivas prácticas sobre desarrollo de software.","Praktiske perspektiver på softwareudvikling.","Praktiska perspektiv på mjukvaruutveckling.")}</p></div><div className="portfolio-engagements">{["Background Job Design","Beyond Checkout","Workflow Automation"].map((title,i)=><article key={title}><h3>{title}</h3><p>{["Architecture","Payments","Product engineering"][i]}</p><Link href={"/notes#note-"+(i+1)}>{tr("Read note","Lire","Lesen","Leer","Læs","Läs")}</Link></article>)}</div></section>
 
         <section className="reference-contact" id="contact"><div className="section-wrap contact-layout"><div className="contact-heading"><h2>{tr("Ready to take your digital presence to the next level?","Prêt à faire passer votre présence numérique au niveau supérieur ?","Bereit, Ihre digitale Präsenz auf die nächste Stufe zu bringen?","¿Listo para llevar tu presencia digital al siguiente nivel?","Klar til at løfte din digitale tilstedeværelse?","Redo att ta din digitala närvaro till nästa nivå?")}</h2><p>{tr("Reach out to me today and let’s discuss how I can help you achieve your goals.","Contactez-moi et discutons de vos objectifs.","Kontaktieren Sie mich und lassen Sie uns über Ihre Ziele sprechen.","Contáctame y hablemos de cómo alcanzar tus objetivos.","Kontakt mig, så vi kan tale om, hvordan jeg kan hjælpe dig med at nå dine mål.","Kontakta mig så pratar vi om hur jag kan hjälpa dig att nå dina mål.")}</p></div><form className="contact-panel" onSubmit={async e=>{e.preventDefault();setBusy(true);setStatus('');const data=Object.fromEntries(new FormData(e.currentTarget));try{const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});setStatus(res.ok?'Message sent. Thank you!':'Unable to send. Please email me directly.');if(res.ok)setMessage('')}catch{setStatus('Unable to send. Please email me directly.')}finally{setBusy(false)}}}><label>{tr("Your name","Votre nom","Ihr Name","Tu nombre","Dit navn","Ditt namn")}<input name="name" required maxLength={120} placeholder="Your name"/></label><label>{tr("Your email","Votre e-mail","Ihre E-Mail","Tu correo","Din e-mail","Din e-post")}<input name="email" type="email" required maxLength={254} placeholder="Your email address"/></label><label>{tr("Your message","Votre message","Ihre Nachricht","Tu mensaje","Din besked","Ditt meddelande")}<textarea name="message" required maxLength={5000} rows={6} placeholder={tr("What would you like to say?","Votre message","Ihre Nachricht","Tu mensaje","Hvad vil du gerne sige?","Vad vill du säga?")} value={message} onChange={e=>setMessage(e.target.value)}/></label><small className="message-count">{message.length}/5000</small><input name="website" tabIndex={-1} autoComplete="off" hidden/><button className="primary-button" disabled={busy}>{busy?tr("Sending…","Envoi…","Senden…","Enviando…","Sender…","Skickar…"):tr("Let’s get in touch","Contactez-moi","Kontakt aufnehmen","Contactemos","Lad os komme i kontakt","Låt oss höras")} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 2.3a1 1 0 0 0-1.1-.2L2.7 9.5a1 1 0 0 0 .1 1.9l7.1 2.1 2.1 7.1a1 1 0 0 0 1.9.1l7.9-17.3a1 1 0 0 0-.1-1.1ZM11 12l6-5-4.8 6.2-.8 4-1.3-4.3L6 11.6l5 .4Z"/></svg></button>{status&&<p role="status">{status}</p>}</form><div className="contact-globe"><ContactGlobe/></div></div></section>
       </main>

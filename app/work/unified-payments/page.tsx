@@ -1,3 +1,4 @@
+import NavigationArrow from '../../navigation-arrow';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -16,7 +17,7 @@ const areas = [
 export default function PaymentCaseStudy() {
   return (
     <main className="case-study page-shell">
-      <Link className="case-study-back" href="/#work">← Back to selected work</Link>
+      <Link className="case-study-back" href="/#projects"><NavigationArrow/> Back to selected work</Link>
       <p className="eyebrow">Professional work · Frontend engineering</p>
       <h1>Unified<span className="case-study-period">.</span></h1>
       <p className="case-study-lead">Bringing fragmented payment interactions into a coherent checkout experience.</p>
@@ -49,7 +50,7 @@ export default function PaymentCaseStudy() {
         <p>Successful payment interfaces depend on more than component polish. Integration contracts, clear loading and error states, reusable patterns, and close coordination with QA are essential. This case study describes my engineering contributions, not a claim that every planned payment integration shipped.</p>
       </section>
       <footer className="case-study-footer">
-        <Link href="/#work">← All selected work</Link>
+        <Link className="detail-nav-link" href="/#projects"><NavigationArrow/> All selected work</Link>
         <a href="mailto:kasendwaronald@gmail.com">Discuss a project</a>
       </footer>
     </main>
