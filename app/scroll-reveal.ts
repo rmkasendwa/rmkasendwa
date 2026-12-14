@@ -1,7 +1,30 @@
 'use client';
 import { useEffect } from 'react';
 
-const selector = '.hero-copy > *, .hero-portrait-group, .hero-credibility > *, .reference-section .section-heading, .about-copy, .about-highlight, .code-card, .bento-extra, .skills-grid > *, .experience-consulting, .experience-entry, .education-card, .reference-project, .more-projects > *, .portfolio-spotlight > article, .portfolio-engagements > article, .milestone-card, .contact-heading, .contact-panel, .contact-globe, .github-activity-panel';
+const selector = '.hero-copy > *, .hero-portrait-group, .hero-credibility > *, .hero-companies, .reference-section .section-heading, .about-copy, .about-highlight, .code-card, .bento-extra, .skills-grid > *, .experience-consulting, .experience-entry, .education-card, .reference-project, .more-projects > *, .portfolio-spotlight > article, .portfolio-engagements > article, .milestone-card, .contact-heading, .contact-panel, .contact-globe, .github-activity-panel';
+
+function choreography(element: Element): { frames: Keyframe[]; duration: number; delay: number } {
+  const fade = (translate: string, scale = '1'): Keyframe[] => [
+    { opacity: 0, translate, scale },
+    { opacity: 1, translate: 'none', scale: 'none' },
+  ];
+  const mobile = window.innerWidth < 700;
+  if (element.matches('.hero-credibility > *')) {
+    const index = Array.from(element.parentElement!.children).indexOf(element);
+    return { frames: fade('0 18px', '.97'), duration: 1500, delay: index * 180 };
+  }
+  if (element.matches('.hero-portrait-group, .contact-globe')) return { frames: fade('0 12px', '.96'), duration: 1700, delay: 100 };
+  if (element.matches('.reference-project, .portfolio-spotlight > article')) return { frames: fade('0 28px', '.985'), duration: 1550, delay: 0 };
+  if (element.matches('.milestone-card')) {
+    const row = element.closest('article');
+    const index = row?.parentElement && row ? Array.from(row.parentElement.children).indexOf(row) : 0;
+    return { frames: fade(mobile ? '0 20px' : (index % 2 ? '18px 0' : '-18px 0')), duration: 1400, delay: 0 };
+  }
+  if (element.matches('.section-heading, .contact-heading')) return { frames: fade('0 12px'), duration: 1150, delay: 0 };
+  if (element.matches('.experience-entry, .education-card')) return { frames: fade('0 24px'), duration: 1450, delay: 0 };
+  if (element.matches('.hero-companies, .github-activity-panel')) return { frames: fade('0 8px'), duration: 1600, delay: 0 };
+  return { frames: fade('0 20px'), duration: 1350, delay: 0 };
+}
 
 export function useScrollReveal() {
   useEffect(() => {
@@ -21,10 +44,8 @@ export function useScrollReveal() {
         if (!entry.isIntersecting || !pending.has(entry.target)) continue;
         const element = entry.target;
         if (!preference.matches && !element.contains(document.activeElement)) {
-          const animation = element.animate(
-            [{ opacity: 0, translate: '0 24px' }, { opacity: 1, translate: 'none' }],
-            { duration: 1350, delay: Math.min(index++, 2) * 100, easing: 'cubic-bezier(.25,.46,.3,1)', fill: 'backwards' }
-          );
+          const motion = choreography(element);
+          const animation = element.animate(motion.frames, { duration: motion.duration, delay: motion.delay || Math.min(index++, 2) * 100, easing: 'cubic-bezier(.25,.46,.3,1)', fill: 'backwards' });
           animations.set(element, animation);
           animation.onfinish = animation.oncancel = () => animations.delete(element);
         }
@@ -41,8 +62,9 @@ export function useScrollReveal() {
         const rect = element.getBoundingClientRect();
         // Never hide content that is already visible or has been scrolled past.
         if (rect.top < window.innerHeight) {
-          if (element.closest('#home') && rect.bottom > 0) {
-            const animation = element.animate([{ opacity: .15, translate: '0 16px' }, { opacity: 1, translate: 'none' }], { duration: 1100, easing: 'ease-out' });
+          if (element.closest('#home, .hero-credibility, .hero-companies') && rect.bottom > 0) {
+            const motion = choreography(element);
+            const animation = element.animate(motion.frames, { duration: motion.duration, delay: motion.delay, easing: 'cubic-bezier(.25,.46,.3,1)', fill: 'backwards' });
             animations.set(element, animation);
             animation.onfinish = animation.oncancel = () => animations.delete(element);
           }
