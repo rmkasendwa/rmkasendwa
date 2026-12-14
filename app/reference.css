@@ -199,3 +199,15 @@ html{background-color:var(--rp-bg)}
 .detail-nav-link svg,.case-study-back svg{display:block;width:20px;height:20px;flex-shrink:0}
 
 .reference-section[id],.reference-hero[id],.reference-contact[id]{scroll-margin-top:100px}
+
+.contact-confirmation{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;min-height:360px;padding:24px 8px}.contact-confirmation-icon{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;color:#48bfa0;background:color-mix(in srgb,#48bfa0 12%,var(--rp-panel));border:1px solid #48bfa066}.contact-confirmation h3{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 12px;letter-spacing:-.03em}.contact-confirmation p{color:var(--rp-muted);line-height:1.7;max-width:380px;margin:0}.contact-confirmation .outline-button{cursor:pointer}.contact-error{grid-column:1/-1;color:var(--rp-muted);border-inline-start:3px solid #e57583;padding-inline-start:12px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Keep reveal preparation paint-only and avoid continuous gradient repaints. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-pending]:not(:focus-within) { opacity: 0; }
+}
+#experience .experience-entry { animation: none; --experience-angle: 135deg; backdrop-filter: none; background: color-mix(in srgb, var(--rp-panel) 65%, transparent); }
+#experience .experience-entry::before { filter: none; opacity: .35; }
+#experience .experience-entry::after { opacity: .35; }
+@media print { [data-reveal-pending] { opacity: 1 !important; } }
