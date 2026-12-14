@@ -88,3 +88,6 @@ html{overflow-x:clip}
 .reference-hero>* , .contact-layout>* , .about-layout>*{min-width:0}
 
 .language-flag-icon{display:block;width:22px;height:15px;flex:none;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--rp-border)}
+
+/* Match the root canvas exposed by native elastic overscroll to the active theme. */
+html{background-color:var(--rp-bg)}
