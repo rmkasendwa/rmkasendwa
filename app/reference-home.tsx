@@ -4,6 +4,7 @@ import './hero-polish.css';
 import ProjectMockup from './project-mockup';
 import ContactGlobe from './contact-globe';
 import GithubActivity from './github-activity';
+import PortfolioExtras from './portfolio-extras';
 import Image from 'next/image';
 import Link from 'next/link';
 import { contact, selectedWork, technologies, openSourceTools } from '@/content/profile';
@@ -366,6 +367,7 @@ export default function Home() {
           <div className="more-projects">{selectedWork.slice(5).map(p=><Link key={p.name} href={`/projects/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`}><ProjectMockup name={p.name}/><strong>{p.name}</strong><span>{p.description}</span></Link>)}{extraProjects.map(project=><a href={project.href} key={project.name} target="_blank" rel="noopener noreferrer"><ProjectMockup name={project.name}/><strong>{project.name}</strong><span>{project.detail}</span></a>)}{openSourceTools.map(tool=><div key={tool.name}><ProjectMockup name={tool.name}/><strong>{tool.name}</strong><span>{tool.description}</span></div>)}</div>
         </section>
 
+        <PortfolioExtras tr={tr}/>
         <GithubActivity tr={tr}/>
 
         <section className="reference-section section-wrap" id="milestones">
