@@ -5,7 +5,7 @@ export function useScrollReveal() {
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!('IntersectionObserver' in window) || preference.matches) return;
-    const selector = '.hero-copy > *, .hero-portrait-group, .hero-credibility > *, .reference-section .section-heading, .experience-entry, .education-card, .reference-project, .more-projects > *, .portfolio-spotlight > article, .portfolio-engagements > article, .milestone-card, .contact-heading, .contact-panel';
+    const selector = '.hero-copy > *, .hero-portrait-group, .hero-credibility > *, .reference-section .section-heading, .about-copy, .about-highlight, .code-card, .bento-extra, .skills-grid > *, .experience-consulting, .experience-entry, .education-card, .reference-project, .more-projects > *, .portfolio-spotlight > article, .portfolio-engagements > article, .milestone-card, .contact-heading, .contact-panel, .contact-globe, .github-activity-panel';
     const seen = new WeakSet<Element>();
     const animations = new Set<Animation>();
     const observer = new IntersectionObserver(entries => {
@@ -24,13 +24,24 @@ export function useScrollReveal() {
         animation.onfinish = animation.oncancel = () => animations.delete(animation);
       }
     }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
-    document.querySelectorAll(selector).forEach(element => observer.observe(element));
+    const registered = new WeakSet<Element>();
+    const register = () => {
+      document.querySelectorAll(selector).forEach(element => {
+        if (registered.has(element)) return;
+        registered.add(element);
+        observer.observe(element);
+      });
+    };
+    register();
+    const mutations = new MutationObserver(register);
+    mutations.observe(document.body, { childList: true, subtree: true });
     const cancel = () => { animations.forEach(animation => animation.cancel()); };
     const onFocus = () => cancel();
     preference.addEventListener('change', cancel);
     document.addEventListener('focusin', onFocus);
     return () => {
       observer.disconnect();
+      mutations.disconnect();
       cancel();
       preference.removeEventListener('change', cancel);
       document.removeEventListener('focusin', onFocus);
