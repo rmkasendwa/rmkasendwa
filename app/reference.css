@@ -207,7 +207,7 @@ html{background-color:var(--rp-bg)}
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal-pending]:not(:focus-within) { opacity: 0; }
 }
-#experience .experience-entry { animation: none; --experience-angle: 135deg; backdrop-filter: none; background: color-mix(in srgb, var(--rp-panel) 65%, transparent); }
+#experience .experience-entry { backdrop-filter: none; background: color-mix(in srgb, var(--rp-panel) 65%, transparent); }
 #experience .experience-entry::before { filter: none; opacity: .35; }
-#experience .experience-entry::after { opacity: .35; }
+#experience .experience-entry::after { opacity: 1; }
 @media print { [data-reveal-pending] { opacity: 1 !important; } }
