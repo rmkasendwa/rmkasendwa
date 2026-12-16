@@ -433,6 +433,7 @@ export default function Home() {
 
         <section className="reference-contact" id="contact"><div className="section-wrap contact-layout"><div className="contact-heading"><h2>{tr("Ready to take your digital presence to the next level?","Prêt à faire passer votre présence numérique au niveau supérieur ?","Bereit, Ihre digitale Präsenz auf die nächste Stufe zu bringen?","¿Listo para llevar tu presencia digital al siguiente nivel?","Klar til at løfte din digitale tilstedeværelse?","Redo att ta din digitala närvaro till nästa nivå?")}</h2><p>{tr("Reach out to me today and let’s discuss how I can help you achieve your goals.","Contactez-moi et discutons de vos objectifs.","Kontaktieren Sie mich und lassen Sie uns über Ihre Ziele sprechen.","Contáctame y hablemos de cómo alcanzar tus objetivos.","Kontakt mig, så vi kan tale om, hvordan jeg kan hjælpe dig med at nå dine mål.","Kontakta mig så pratar vi om hur jag kan hjälpa dig att nå dina mål.")}</p></div><form className="contact-panel" onSubmit={async e=>{e.preventDefault();setBusy(true);setStatus('');const form=e.currentTarget;const data=Object.fromEntries(new FormData(form));try{const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});setStatus(res.ok?'success':'error');if(res.ok){form.reset();setMessage('')}}catch{setStatus('error')}finally{setBusy(false)}}}>{status==='success'?<div className="contact-confirmation"><div className="contact-confirmation-icon"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6"/></svg></div><div role="status"><h3>{tr("Message sent!","Message envoyé !","Nachricht gesendet!","¡Mensaje enviado!","Besked sendt!","Meddelande skickat!")}</h3><p>{tr("Thank you for reaching out. I’ll get back to you as soon as I can.","Merci pour votre message. Je vous répondrai dès que possible.","Vielen Dank für Ihre Nachricht. Ich melde mich so bald wie möglich.","Gracias por escribir. Te responderé lo antes posible.","Tak for din besked. Jeg vender tilbage hurtigst muligt.","Tack för ditt meddelande. Jag återkommer så snart jag kan.")}</p></div><button type="button" className="outline-button" onClick={()=>setStatus('')}>{tr("Send another message","Envoyer un autre message","Weitere Nachricht senden","Enviar otro mensaje","Send en ny besked","Skicka ett nytt meddelande")}</button></div>:<><label>{tr("Your name","Votre nom","Ihr Name","Tu nombre","Dit navn","Ditt namn")}<input name="name" required maxLength={120} placeholder="Your name"/></label><label>{tr("Your email","Votre e-mail","Ihre E-Mail","Tu correo","Din e-mail","Din e-post")}<input name="email" type="email" required maxLength={254} placeholder="Your email address"/></label><label>{tr("Your message","Votre message","Ihre Nachricht","Tu mensaje","Din besked","Ditt meddelande")}<textarea name="message" required maxLength={5000} rows={6} placeholder={tr("What would you like to say?","Votre message","Ihre Nachricht","Tu mensaje","Hvad vil du gerne sige?","Vad vill du säga?")} value={message} onChange={e=>setMessage(e.target.value)}/></label><small className="message-count">{message.length}/5000</small><input name="website" tabIndex={-1} autoComplete="off" hidden/><button className="primary-button" disabled={busy}>{busy?tr("Sending…","Envoi…","Senden…","Enviando…","Sender…","Skickar…"):tr("Let’s get in touch","Contactez-moi","Kontakt aufnehmen","Contactemos","Lad os komme i kontakt","Låt oss höras")} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 2.3a1 1 0 0 0-1.1-.2L2.7 9.5a1 1 0 0 0 .1 1.9l7.1 2.1 2.1 7.1a1 1 0 0 0 1.9.1l7.9-17.3a1 1 0 0 0-.1-1.1ZM11 12l6-5-4.8 6.2-.8 4-1.3-4.3L6 11.6l5 .4Z"/></svg></button>{status==='error'&&<p className="contact-error" role="alert">{tr("Unable to send. Please try again or email me directly.","Envoi impossible. Réessayez ou contactez-moi par e-mail.","Senden fehlgeschlagen. Bitte erneut versuchen oder direkt per E-Mail kontaktieren.","No se pudo enviar. Inténtalo de nuevo o escríbeme directamente.","Kunne ikke sende. Prøv igen eller send mig en e-mail.","Kunde inte skicka. Försök igen eller mejla mig direkt.")}</p>}</>}</form><div className="contact-globe"><ContactGlobe/></div></div></section>
       </main>
+      <ScrollToTop drawerOpen={drawerOpen} label={tr('Back to top','Retour en haut','Nach oben','Volver arriba','Til toppen','Till toppen')}/>
       <footer className="reference-footer"><span>© {new Date().getFullYear()} Ronald M. Kasendwa</span><span>Designed with intention. Built with code. · <a href="/credits">{tr("Credits","Crédits","Bildnachweise","Créditos","Kreditering","Bildkrediter")}</a></span><div className="footer-socials"><a href={contact.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a><a href={contact.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3ZM6.5 7.5A1.75 1.75 0 1 1 6.5 4a1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.2c0-1.4-.6-2-1.5-2-1.1 0-1.5.8-1.5 2V19h-3V9h3v1.3a3.2 3.2 0 0 1 2.8-1.5c2.1 0 3.2 1.3 3.2 4Z"/></svg></a></div></footer>
     </>
   );
@@ -442,4 +443,42 @@ function LanguageFlag({locale}:{locale:string}) {
   return <svg className="language-flag-icon" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
     {locale==='da'?<><path fill="#c8102e" d="M0 0h30v20H0z"/><path stroke="#fff" strokeWidth="3" d="M10 0v20M0 10h30"/></>:locale==='sv'?<><path fill="#006aa7" d="M0 0h30v20H0z"/><path stroke="#fecc00" strokeWidth="3.5" d="M10 0v20M0 10h30"/></>:locale==='fr'?<><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#0055a4" d="M0 0h10v20H0z"/><path fill="#ef4135" d="M20 0h10v20H20z"/></>:locale==='de'?<><path fill="#000" d="M0 0h30v7H0z"/><path fill="#dd0000" d="M0 7h30v6H0z"/><path fill="#ffce00" d="M0 13h30v7H0z"/></>:locale==='es'?<><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/></>:<><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" strokeWidth="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" strokeWidth="1.5" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" strokeWidth="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" strokeWidth="4" d="M15 0v20M0 10h30"/></>}
   </svg>;
+}
+
+function ScrollToTop({drawerOpen,label}:{drawerOpen:boolean;label:string}) {
+  const button = useRef<HTMLButtonElement>(null);
+  const ring = useRef<SVGCircleElement>(null);
+  const [visible,setVisible] = useState(false);
+  useEffect(()=>{
+    let frame=0;
+    const update=()=>{
+      frame=0;
+      const root=document.scrollingElement || document.documentElement;
+      const y=root.scrollTop;
+      const hero=document.getElementById('home');
+      const header=document.querySelector('.reference-header');
+      const threshold=hero ? hero.getBoundingClientRect().bottom+y-(header?.getBoundingClientRect().bottom ?? 0) : window.innerHeight;
+      const max=root.scrollHeight-root.clientHeight;
+      setVisible(max>0 && y>Math.max(240,threshold));
+      ring.current?.setAttribute('stroke-dashoffset',String(100*(1-Math.min(1,Math.max(0,max>0?y/max:0)))));
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+    const observer=new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    update();
+    return ()=>{observer.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(frame)cancelAnimationFrame(frame)};
+  },[]);
+  const shown=visible&&!drawerOpen;
+  return <button ref={button} type="button" className={`scroll-to-top${shown?' is-visible':''}`} aria-label={label} title={label} aria-hidden={!shown} tabIndex={shown?0:-1} disabled={!shown} onClick={()=>{
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
+  }}>
+    <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" className="scroll-top-track" strokeWidth="1.5"/>
+      <circle ref={ring} cx="24" cy="24" r="22" pathLength="100" strokeDasharray="100" strokeDashoffset="100" transform="rotate(-90 24 24)" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+      <path d="M24 32V16m-7 7 7-7 7 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  </button>;
 }
