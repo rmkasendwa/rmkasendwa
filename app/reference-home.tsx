@@ -254,9 +254,12 @@ export default function Home() {
  }, []);
  useEffect(() => {
    if (!drawerOpen) return;
-   const previous = document.body.style.overflow;
+   const root = document.documentElement;
+   const previous = root.style.overflow;
+   const previousBody = document.body.style.overflow;
+   root.style.overflow = 'hidden';
    document.body.style.overflow = 'hidden';
-   return () => { document.body.style.overflow = previous; };
+   return () => { root.style.overflow = previous; document.body.style.overflow = previousBody; };
  }, [drawerOpen]);
  const [theme,setTheme]=useState('dark'); const [locale,setLocale]=useState('en'); const [languageOpen,setLanguageOpen]=useState(false); const languages=[{id:'en',name:'English'},{id:'fr',name:'Français'},{id:'de',name:'Deutsch'},{id:'es',name:'Español'},{id:'da',name:'Dansk'},{id:'sv',name:'Svenska'}];
  useEffect(()=>{const saved=localStorage.getItem('portfolio-theme');const initial=saved==='light'||saved==='dark'?saved:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';setTheme(initial);document.documentElement.dataset.theme=initial;const lang=localStorage.getItem('portfolio-language');if(lang==='fr'||lang==='de'||lang==='es'||lang==='da'||lang==='sv'){setLocale(lang);document.documentElement.lang=lang}},[]);
@@ -301,7 +304,8 @@ export default function Home() {
    const update=()=>{
      frame=0;
      const header=document.querySelector('.reference-header');
-     const offset=(header?.getBoundingClientRect().bottom ?? 0)+Math.min(120,window.innerHeight*.15);
+     const headerBottom = Math.max(0, header?.getBoundingClientRect().bottom ?? 0);
+     const offset = Math.min(window.innerHeight * .45, headerBottom + Math.min(120,window.innerHeight*.25));
      let current='home';
      for(const id of ids){const section=document.getElementById(id);if(section && section.getBoundingClientRect().top<=offset)current=id;}
      if(window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)current='contact';
@@ -309,13 +313,14 @@ export default function Home() {
    };
    const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
    window.addEventListener('scroll',schedule,{passive:true});
+   document.addEventListener('scroll',schedule,{passive:true,capture:true});
    window.addEventListener('resize',schedule);
    window.addEventListener('hashchange',schedule);
    const observer=new ResizeObserver(schedule);
    observer.observe(document.body);
    update();
-   return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',schedule);observer.disconnect();if(frame)cancelAnimationFrame(frame)};
- },[]);
+   return ()=>{window.removeEventListener('scroll',schedule);document.removeEventListener('scroll',schedule,true);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',schedule);observer.disconnect();if(frame)cancelAnimationFrame(frame)};
+ },[drawerOpen]);
 
   return (
     <>
