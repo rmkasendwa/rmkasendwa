@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './hero-polish.css';
 import { useScrollReveal } from './scroll-reveal';
 import ProjectMockup from './project-mockup';
@@ -242,6 +242,22 @@ const extraProjects = [
 
 export default function Home() {
  useScrollReveal();
+ const drawerRef = useRef<HTMLDialogElement>(null);
+ const menuRef = useRef<HTMLButtonElement>(null);
+ const [drawerOpen,setDrawerOpen] = useState(false);
+ const closeDrawer = () => drawerRef.current?.close();
+ useEffect(() => {
+   const desktop = matchMedia('(min-width: 901px)');
+   const close = () => { if (desktop.matches) drawerRef.current?.close(); };
+   desktop.addEventListener('change', close);
+   return () => desktop.removeEventListener('change', close);
+ }, []);
+ useEffect(() => {
+   if (!drawerOpen) return;
+   const previous = document.body.style.overflow;
+   document.body.style.overflow = 'hidden';
+   return () => { document.body.style.overflow = previous; };
+ }, [drawerOpen]);
  const [theme,setTheme]=useState('dark'); const [locale,setLocale]=useState('en'); const [languageOpen,setLanguageOpen]=useState(false); const languages=[{id:'en',name:'English'},{id:'fr',name:'Français'},{id:'de',name:'Deutsch'},{id:'es',name:'Español'},{id:'da',name:'Dansk'},{id:'sv',name:'Svenska'}];
  useEffect(()=>{const saved=localStorage.getItem('portfolio-theme');const initial=saved==='light'||saved==='dark'?saved:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';setTheme(initial);document.documentElement.dataset.theme=initial;const lang=localStorage.getItem('portfolio-language');if(lang==='fr'||lang==='de'||lang==='es'||lang==='da'||lang==='sv'){setLocale(lang);document.documentElement.lang=lang}},[]);
  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('portfolio-theme',next)};
@@ -306,13 +322,22 @@ export default function Home() {
       <a className="skip-link" href="#home">Skip to content</a>
       <header className="reference-header">
         <a className="reference-brand" href="#home">Ronald<span> Kasendwa.</span></a>
-        <nav aria-label="Main navigation">
+        <nav className="desktop-navigation" aria-label="Main navigation">
           {['Home', 'About', 'Experience', 'Education', 'Projects', 'Milestones', 'Contact'].map(item => (
             <a href={'#' + item.toLowerCase()} key={item} aria-current={activeSection===item.toLowerCase()?'location':undefined}>{({Home:tr('Home','Accueil','Startseite','Inicio',"Hjem","Hem"),About:tr('About','À propos','Über mich','Acerca de',"Om mig","Om mig"),Experience:tr('Experience','Expérience','Erfahrung','Experiencia',"Erfaring","Erfarenhet"),Education:tr('Education','Formation','Ausbildung','Educación',"Uddannelse","Utbildning"),Projects:tr('Projects','Projets','Projekte','Proyectos',"Projekter","Projekt"),Milestones:tr('Milestones','Parcours','Meilensteine','Hitos',"Milepæle","Milstolpar"),Contact:tr('Contact','Contact','Kontakt','Contacto',"Kontakt","Kontakt")} as Record<string,string>)[item]}</a>
           ))}
         </nav>
         <div className="header-controls"><button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>{theme==='dark'?'☀':'☾'}</button><div className="language-picker" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setLanguageOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setLanguageOpen(false);e.currentTarget.querySelector('button')?.focus()}}}><button type="button" className="language-trigger" aria-label="Choose language" aria-expanded={languageOpen} onClick={()=>setLanguageOpen(!languageOpen)}><span aria-hidden="true">🌐</span><LanguageFlag locale={locale}/><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{display:'block',flexShrink:0,transform:languageOpen?'rotate(180deg)':'rotate(0deg)',transition:'transform 180ms ease'}}><path d="m6 9 6 6 6-6"/></svg></button>{languageOpen&&<div className="language-options">{languages.map(l=><button type="button" key={l.id} aria-pressed={locale===l.id} onClick={()=>{changeLocale(l.id);setLanguageOpen(false)}}><LanguageFlag locale={l.id}/><span>{l.name}</span><span className="language-check">{locale===l.id?'✓':''}</span></button>)}</div>}</div><a className="header-contact" href="#contact">{tr("Let's talk","Discutons","Kontakt","Hablemos","Lad os tale sammen","Låt oss prata")}</a></div>
+        <button ref={menuRef} type="button" className="mobile-menu-trigger" aria-label={tr('Open menu','Ouvrir le menu','Menü öffnen','Abrir menú','Åbn menu','Öppna meny')} aria-haspopup="dialog" aria-expanded={drawerOpen} aria-controls="mobile-navigation" onClick={()=>{drawerRef.current?.showModal();setDrawerOpen(true)}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </header>
+      <dialog ref={drawerRef} id="mobile-navigation" className="mobile-navigation-drawer" aria-label={tr('Navigation','Navigation','Navigation','Navegación','Navigation','Navigering')} onClose={()=>{setDrawerOpen(false);menuRef.current?.focus({preventScroll:true})}} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDrawer()}}}>
+        <div className="drawer-top"><span>Ronald Kasendwa.</span><button type="button" autoFocus aria-label={tr('Close menu','Fermer le menu','Menü schließen','Cerrar menú','Luk menu','Stäng meny')} onClick={closeDrawer}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <nav aria-label="Mobile navigation">
+          {['Home', 'About', 'Experience', 'Education', 'Projects', 'Milestones', 'Contact'].map(item => (
+            <a onClick={closeDrawer} href={'#' + item.toLowerCase()} key={item} aria-current={activeSection===item.toLowerCase()?'location':undefined}>{({Home:tr('Home','Accueil','Startseite','Inicio',"Hjem","Hem"),About:tr('About','À propos','Über mich','Acerca de',"Om mig","Om mig"),Experience:tr('Experience','Expérience','Erfahrung','Experiencia',"Erfaring","Erfarenhet"),Education:tr('Education','Formation','Ausbildung','Educación',"Uddannelse","Utbildning"),Projects:tr('Projects','Projets','Projekte','Proyectos',"Projekter","Projekt"),Milestones:tr('Milestones','Parcours','Meilensteine','Hitos',"Milepæle","Milstolpar"),Contact:tr('Contact','Contact','Kontakt','Contacto',"Kontakt","Kontakt")} as Record<string,string>)[item]}</a>
+          ))}
+        </nav>
+      </dialog>
 
       <main>
         <section className="reference-hero section-wrap" id="home">
