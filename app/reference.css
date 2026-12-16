@@ -261,3 +261,5 @@ html{background-color:var(--rp-bg)}
  @media(prefers-reduced-motion:no-preference){.mobile-navigation-drawer[open] nav a{animation:drawer-link-enter 650ms cubic-bezier(.22,1,.36,1) both}.mobile-navigation-drawer nav a:nth-child(2){animation-delay:45ms}.mobile-navigation-drawer nav a:nth-child(3){animation-delay:90ms}.mobile-navigation-drawer nav a:nth-child(4){animation-delay:135ms}.mobile-navigation-drawer nav a:nth-child(5){animation-delay:180ms}.mobile-navigation-drawer nav a:nth-child(6){animation-delay:225ms}.mobile-navigation-drawer nav a:nth-child(7){animation-delay:270ms}}
 }
 @keyframes drawer-link-enter{from{opacity:0;translate:12px 0}to{opacity:1;translate:none}}
+
+@media(max-width:900px){html:has(.mobile-navigation-drawer[open]),body:has(.mobile-navigation-drawer[open]){overflow:hidden;overscroll-behavior:none}.mobile-navigation-drawer[open]{overscroll-behavior:contain;touch-action:pan-y}.mobile-navigation-drawer::backdrop{touch-action:none}}
