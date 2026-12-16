@@ -250,3 +250,14 @@ html{background-color:var(--rp-bg)}
 @keyframes drawer-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes drawer-backdrop{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mobile-navigation-drawer[open],.mobile-navigation-drawer::backdrop{animation:none}}
+
+@media(max-width:900px){
+ .drawer-top{justify-content:flex-end;border-bottom:0;padding-bottom:24px}
+ .drawer-top button{background:transparent;border-color:transparent;border-radius:50%}
+ .drawer-top button:hover{background:var(--rp-panel2)}
+ .mobile-navigation-drawer nav{gap:4px;padding-top:0}
+ .mobile-navigation-drawer nav a{position:relative;font-size:clamp(1.2rem,4vw,1.55rem);letter-spacing:-.035em;padding:15px 18px;border-radius:8px;transition:color .25s,background-color .25s}
+ .mobile-navigation-drawer nav a[aria-current=location]::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:2px;border-radius:2px;background:var(--rp-purple)}
+ @media(prefers-reduced-motion:no-preference){.mobile-navigation-drawer[open] nav a{animation:drawer-link-enter 650ms cubic-bezier(.22,1,.36,1) both}.mobile-navigation-drawer nav a:nth-child(2){animation-delay:45ms}.mobile-navigation-drawer nav a:nth-child(3){animation-delay:90ms}.mobile-navigation-drawer nav a:nth-child(4){animation-delay:135ms}.mobile-navigation-drawer nav a:nth-child(5){animation-delay:180ms}.mobile-navigation-drawer nav a:nth-child(6){animation-delay:225ms}.mobile-navigation-drawer nav a:nth-child(7){animation-delay:270ms}}
+}
+@keyframes drawer-link-enter{from{opacity:0;translate:12px 0}to{opacity:1;translate:none}}
