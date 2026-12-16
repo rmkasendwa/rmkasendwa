@@ -263,3 +263,22 @@ html{background-color:var(--rp-bg)}
 @keyframes drawer-link-enter{from{opacity:0;translate:12px 0}to{opacity:1;translate:none}}
 
 @media(max-width:900px){html:has(.mobile-navigation-drawer[open]),body:has(.mobile-navigation-drawer[open]){overflow:hidden;overscroll-behavior:none}.mobile-navigation-drawer[open]{overscroll-behavior:contain;touch-action:pan-y}.mobile-navigation-drawer::backdrop{touch-action:none}}
+
+@media(max-width:900px){
+ .reference-header .header-controls{display:none}
+ .drawer-preferences{margin-top:auto;padding-top:24px;flex-shrink:0}
+ .drawer-appearance,.drawer-language summary,.drawer-language-options button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;background:transparent;border:0;color:var(--rp-text);font:inherit;text-align:left;cursor:pointer}
+ .drawer-appearance{border-top:1px solid var(--rp-border);justify-content:space-between;padding-top:18px}
+ .drawer-switch{width:46px;height:26px;border-radius:20px;background:var(--rp-panel2);border:1px solid var(--rp-border);padding:3px;display:flex;align-items:center;flex-shrink:0;box-sizing:border-box}
+ .drawer-switch>span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--rp-text);color:var(--rp-panel);font-size:12px;transition:transform 220ms ease}
+ .drawer-appearance[aria-checked=true] .drawer-switch{background:var(--rp-purple)}
+ .drawer-appearance[aria-checked=true] .drawer-switch>span{transform:translateX(19px)}
+ .drawer-language summary{list-style:none}.drawer-language summary::-webkit-details-marker{display:none}
+ .drawer-language summary>span{flex:1}.drawer-language summary>svg:last-child{margin-left:auto;transition:transform 220ms ease}
+ .drawer-language[open] summary>svg:last-child{transform:rotate(180deg)}
+ .drawer-language-options{padding:4px 0 8px;border-radius:10px;background:var(--rp-panel2)}
+ .drawer-language-options button>span:nth-last-child(2){flex:1}
+ .drawer-language-options button[aria-pressed=true]{color:var(--rp-purple)}
+ .drawer-preferences button:hover,.drawer-language summary:hover{background:color-mix(in srgb,var(--rp-purple) 8%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){.drawer-switch>span,.drawer-language summary>svg:last-child{transition:none}}

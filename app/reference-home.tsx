@@ -342,6 +342,10 @@ export default function Home() {
             <a onClick={closeDrawer} href={'#' + item.toLowerCase()} key={item} aria-current={activeSection===item.toLowerCase()?'location':undefined}>{({Home:tr('Home','Accueil','Startseite','Inicio',"Hjem","Hem"),About:tr('About','À propos','Über mich','Acerca de',"Om mig","Om mig"),Experience:tr('Experience','Expérience','Erfahrung','Experiencia',"Erfaring","Erfarenhet"),Education:tr('Education','Formation','Ausbildung','Educación',"Uddannelse","Utbildning"),Projects:tr('Projects','Projets','Projekte','Proyectos',"Projekter","Projekt"),Milestones:tr('Milestones','Parcours','Meilensteine','Hitos',"Milepæle","Milstolpar"),Contact:tr('Contact','Contact','Kontakt','Contacto',"Kontakt","Kontakt")} as Record<string,string>)[item]}</a>
           ))}
         </nav>
+      <div className="drawer-preferences">
+          <button type="button" className="drawer-appearance" role="switch" aria-checked={theme==='dark'} aria-label={tr('Dark mode','Mode sombre','Dunkelmodus','Modo oscuro','Mørk tilstand','Mörkt läge')} onClick={toggleTheme}><span>{tr('Appearance','Apparence','Darstellung','Apariencia','Udseende','Utseende')}</span><span className="drawer-switch" aria-hidden="true"><span>{theme==='dark'?'☾':'☀'}</span></span></button>
+          <details className="drawer-language"><summary><LanguageFlag locale={locale}/><span>{languages.find(l=>l.id===locale)?.name}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg></summary><div className="drawer-language-options">{languages.map(l=><button type="button" key={l.id} aria-pressed={locale===l.id} onClick={e=>{changeLocale(l.id);e.currentTarget.closest('details')?.removeAttribute('open')}}><LanguageFlag locale={l.id}/><span>{l.name}</span><span aria-hidden="true">{locale===l.id?'✓':''}</span></button>)}</div></details>
+        </div>
       </dialog>
 
       <main>
