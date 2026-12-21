@@ -13,26 +13,32 @@
   background: var(--rp-bg);
   gap: 20px;
 }
+
 .reference-brand {
   display: block;
   white-space: nowrap;
 }
+
 .header-controls .header-contact {
   display: inline-flex;
 }
+
 .header-controls {
   border-left: 0;
   padding-left: 0;
 }
+
 .reference-header nav {
   gap: 20px;
 }
+
 .project-preview {
   height: 360px;
   min-height: 360px;
   max-height: 360px;
   box-sizing: border-box;
 }
+
 .product-art {
   height: 100%;
   display: flex;
@@ -40,22 +46,27 @@
   justify-content: center;
   box-sizing: border-box;
 }
+
 .product-window {
   height: calc(100% - 22px);
   min-height: 0;
   overflow: hidden;
 }
+
 .product-body {
   height: calc(100% - 30px);
   min-height: 0;
   overflow: hidden;
 }
+
 .product-main {
   overflow: hidden;
 }
+
 .more-projects {
   align-items: stretch;
 }
+
 .more-projects > a,
 .more-projects > div {
   display: flex;
@@ -64,6 +75,7 @@
   justify-content: flex-start;
   min-width: 0;
 }
+
 .more-projects .product-art {
   height: 190px;
   min-height: 190px;
@@ -71,49 +83,62 @@
   margin-bottom: 12px;
   flex-shrink: 0;
 }
+
 .more-projects .product-body {
   min-height: 0;
 }
+
 .more-projects .product-art > small {
   font-size: 8px;
   line-height: 12px;
 }
+
 .more-projects .product-map,
 .more-projects .product-market {
   max-height: 75px;
 }
+
 .more-projects .product-puzzle {
   max-width: 75px;
 }
+
 .more-projects .product-wave {
   height: 55px;
 }
+
 .more-projects .product-payment {
   gap: 3px;
   padding: 5px;
 }
+
 .more-projects .product-payment div,
 .more-projects .product-payment strong {
   padding: 3px;
 }
+
 .more-projects .product-code {
   margin: 0;
   max-height: 75px;
 }
+
 .more-projects .product-main h4 {
   margin: 4px 0 6px;
 }
+
 .more-projects .product-cards div {
   padding: 4px;
 }
+
 .more-projects .product-rows {
   margin-top: 4px;
 }
+
 @media (max-width: 900px) {
   .reference-header {
     padding: 12px 18px;
     flex-wrap: wrap;
   }
+
   .reference-header nav {
     order: 3;
     width: 100%;
@@ -121,19 +146,23 @@
     justify-content: flex-start;
     overflow-x: auto;
   }
+
   .header-controls .header-contact {
     display: none;
   }
 }
+
 @media (max-width: 680px) {
   .project-preview {
     height: 280px;
     min-height: 280px;
     max-height: 280px;
   }
+
   .reference-header nav {
     gap: 14px;
   }
+
   .more-projects .product-art {
     height: 190px;
   }

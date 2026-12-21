@@ -6,6 +6,7 @@
   margin-inline: auto;
   padding: clamp(40px, 7vw, 96px) 0;
 }
+
 .case-study h1,
 .project-case h1 {
   font-size: clamp(2.8rem, 7vw, 5.5rem);
@@ -13,9 +14,11 @@
   letter-spacing: -0.055em;
   margin: 20px 0;
 }
+
 .case-study-period {
   color: var(--rp-purple);
 }
+
 .case-study .eyebrow,
 .project-case .project-category-line {
   color: var(--rp-purple);
@@ -24,6 +27,7 @@
   letter-spacing: 0.04em;
   margin: 24px 0 12px;
 }
+
 .case-study-lead,
 .project-case .case-lead {
   font-size: clamp(1.1rem, 2vw, 1.45rem);
@@ -31,6 +35,7 @@
   color: var(--rp-muted);
   max-width: 760px;
 }
+
 .case-study-meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -41,26 +46,31 @@
   border-radius: 16px;
   background: var(--rp-panel);
 }
+
 .case-study-meta div {
   display: grid;
   align-content: start;
   gap: 8px;
   min-width: 0;
 }
+
 .case-study-meta span {
   font-size: 0.85rem;
   color: var(--rp-muted);
 }
+
 .case-study-meta strong {
   font-size: 1rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+
 .case-study-section,
 .project-case section {
   padding: 36px 0;
   border-top: 1px solid var(--rp-border);
 }
+
 .case-study-section h2,
 .project-case section h2 {
   font-size: clamp(1.4rem, 3vw, 2rem);
@@ -68,35 +78,42 @@
   letter-spacing: -0.025em;
   margin: 0 0 18px;
 }
+
 .case-study-section p,
 .project-case section p {
   color: var(--rp-muted);
   line-height: 1.8;
   max-width: 800px;
 }
+
 .case-study-decisions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-top: 24px;
 }
+
 .case-study-decisions article {
   padding: 24px;
   background: var(--rp-panel);
   border: 1px solid var(--rp-border);
   border-radius: 16px;
 }
+
 .case-study-decisions article > span {
   color: var(--rp-purple);
   font-size: 0.85rem;
 }
+
 .case-study-decisions h3 {
   font-size: 1.15rem;
   margin: 12px 0;
 }
+
 .case-study-decisions p {
   margin: 0;
 }
+
 .case-study-footer {
   display: flex;
   justify-content: space-between;
@@ -106,10 +123,12 @@
   padding-top: 28px;
   margin-top: 24px;
 }
+
 .case-study a,
 .project-case a {
   color: var(--rp-purple);
 }
+
 .detail-nav-link,
 .case-study-back {
   display: inline-flex;
@@ -118,39 +137,47 @@
   font-weight: 550;
   text-decoration: none;
 }
+
 .detail-nav-link:hover,
 .case-study-back:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
 .detail-nav-link svg,
 .case-study-back svg {
   flex: none;
   width: 18px;
   height: 18px;
 }
+
 .project-case .case-preview {
   max-width: 100%;
 }
+
 .project-case .case-preview img,
 .project-case .case-preview svg {
   max-width: 100%;
   height: auto;
 }
+
 @media (max-width: 640px) {
   .case-study.page-shell,
   .project-case.section-wrap {
     width: calc(100% - 32px);
   }
+
   .case-study-meta,
   .case-study-decisions {
     grid-template-columns: 1fr;
   }
+
   .case-study-section,
   .project-case section {
     padding: 28px 0;
   }
 }
+
 .detail-nav-link svg,
 .case-study-back svg {
   display: block;
@@ -158,11 +185,13 @@
   height: 20px;
   flex-shrink: 0;
 }
+
 .reference-section[id],
 .reference-hero[id],
 .reference-contact[id] {
   scroll-margin-top: 100px;
 }
+
 .contact-confirmation {
   grid-column: 1/-1;
   display: flex;
@@ -174,6 +203,7 @@
   min-height: 360px;
   padding: 24px 8px;
 }
+
 .contact-confirmation-icon {
   display: grid;
   place-items: center;
@@ -184,31 +214,37 @@
   background: color-mix(in srgb, #48bfa0 12%, var(--rp-panel));
   border: 1px solid #48bfa066;
 }
+
 .contact-confirmation h3 {
   font-size: clamp(1.5rem, 3vw, 2rem);
   margin: 0 0 12px;
   letter-spacing: -0.03em;
 }
+
 .contact-confirmation p {
   color: var(--rp-muted);
   line-height: 1.7;
   max-width: 380px;
   margin: 0;
 }
+
 .contact-confirmation .outline-button {
   cursor: pointer;
 }
+
 .contact-error {
   grid-column: 1/-1;
   color: var(--rp-muted);
   border-inline-start: 3px solid #e57583;
   padding-inline-start: 12px;
 }
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

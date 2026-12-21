@@ -12,23 +12,28 @@
   box-shadow: 0 12px 36px #0002;
   gap: 22px;
 }
+
 .reference-brand,
 .header-controls .header-contact {
   display: none;
 }
+
 .reference-header nav {
   display: flex;
   gap: 22px;
 }
+
 .header-controls {
   border-left: 1px solid var(--rp-border);
   padding-left: 16px;
 }
+
 .reference-hero {
   position: relative;
   isolation: isolate;
   min-height: 620px;
 }
+
 .reference-hero:before {
   content: '';
   position: absolute;
@@ -47,6 +52,7 @@
     72px 72px;
   mask-image: linear-gradient(black 70%, transparent);
 }
+
 .portrait-wrap img {
   border-radius: 32px;
   border: 8px solid var(--rp-panel);
@@ -54,10 +60,12 @@
     0 0 0 1px var(--rp-border),
     0 24px 70px #0004;
 }
+
 .about-layout {
   grid-template-columns: 1.2fr 1fr;
   gap: 18px;
 }
+
 .about-portrait {
   float: left;
   width: 115px;
@@ -66,9 +74,11 @@
   border-radius: 16px;
   margin: 0 20px 12px 0;
 }
+
 .about-highlight {
   overflow: hidden;
 }
+
 .code-card {
   margin: 20px 0;
   background: #080b19;
@@ -77,21 +87,25 @@
   overflow: hidden;
   color: #c9d5fa;
 }
+
 .code-card pre {
   padding: 18px;
   font-size: clamp(10px, 1.1vw, 14px);
   line-height: 1.8;
   overflow: auto;
 }
+
 .code-card code span {
   color: #c6a5ff;
 }
+
 .tech-cloud {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 20px;
 }
+
 .tech-cloud span {
   border: 1px solid var(--rp-border);
   border-radius: 9px;
@@ -99,6 +113,7 @@
   background: var(--rp-panel2);
   font-size: 0.8rem;
 }
+
 .reference-project {
   border-radius: 24px;
   overflow: hidden;

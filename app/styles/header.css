@@ -12,26 +12,32 @@
   justify-content: space-between;
   gap: 22px;
 }
+
 .reference-brand {
   font-size: 1.18rem;
   font-weight: 850;
   white-space: nowrap;
 }
+
 .reference-brand span {
   color: var(--rp-purple);
 }
+
 .reference-header nav {
   display: flex;
   gap: clamp(10px, 1.8vw, 26px);
   align-items: center;
 }
+
 .reference-header nav a {
   font-size: 0.78rem;
   color: #bac5db;
 }
+
 .reference-header nav a:hover {
   color: white;
 }
+
 .header-contact {
   border: 1px solid var(--rp-purple);
   color: #e0d8ff;

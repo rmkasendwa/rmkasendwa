@@ -4,11 +4,13 @@
   inherits: true;
   initial-value: 0deg;
 }
+
 #experience .experience-list {
   border: 0;
   display: grid;
   gap: 36px;
 }
+
 #experience .experience-entry {
   position: relative;
   isolation: isolate;
@@ -23,12 +25,15 @@
     background 0.25s,
     border-color 0.25s;
 }
+
 #experience .experience-entry:nth-child(2n) {
   animation-delay: -4s;
 }
+
 #experience .experience-entry:nth-child(3n) {
   animation-delay: -8s;
 }
+
 #experience .experience-entry::before,
 #experience .experience-entry::after {
   content: '';
@@ -37,6 +42,7 @@
   border-radius: inherit;
   pointer-events: none;
 }
+
 #experience .experience-entry::before {
   z-index: -1;
   background: conic-gradient(
@@ -49,6 +55,7 @@
   mask: radial-gradient(ellipse at center, transparent 35%, #000 100%);
   filter: blur(15px);
 }
+
 #experience .experience-entry::after {
   padding: 2px;
   background: conic-gradient(
@@ -63,24 +70,29 @@
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
 }
+
 #experience .experience-entry:hover {
   background: color-mix(in srgb, var(--rp-panel) 35%, transparent);
   border-color: color-mix(in srgb, var(--rp-purple) 30%, transparent);
 }
+
 @keyframes experience-edge {
   to {
     --experience-angle: 360deg;
   }
 }
+
 html[data-theme='light'] #experience .experience-entry::before {
   opacity: 0.45;
 }
+
 @media (max-width: 680px) {
   #experience .experience-entry {
     padding: 24px 20px;
     border-radius: 22px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   #experience .experience-entry {
     animation: none;
