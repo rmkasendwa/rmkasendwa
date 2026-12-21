@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import './hero-polish.css';
-import { detectLocale, isSupportedLocale } from './locale';
+import { detectLocale, isSupportedLocale } from '@/i18n/config';
 import { useScrollReveal } from './scroll-reveal';
 import ProjectMockup from './project-mockup';
 import ContactGlobe from './contact-globe';
