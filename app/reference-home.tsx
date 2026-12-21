@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import './hero-polish.css';
+import { detectLocale, isSupportedLocale } from './locale';
 import { useScrollReveal } from './scroll-reveal';
 import ProjectMockup from './project-mockup';
 import ContactGlobe from './contact-globe';
@@ -240,7 +241,7 @@ const extraProjects = [
   { name: 'Passmint', detail: 'Independent software product.', href: 'https://github.com/rmkasendwa/passmint' },
 ];
 
-export default function Home() {
+export default function Home({initialLocale='en',initialPreference='auto'}:{initialLocale?:string;initialPreference?:string}) {
  useScrollReveal();
  const drawerRef = useRef<HTMLDialogElement>(null);
  const menuRef = useRef<HTMLButtonElement>(null);
@@ -261,8 +262,8 @@ export default function Home() {
    document.body.style.overflow = 'hidden';
    return () => { root.style.overflow = previous; document.body.style.overflow = previousBody; };
  }, [drawerOpen]);
- const [theme,setTheme]=useState('dark'); const [locale,setLocale]=useState('en'); const [languageOpen,setLanguageOpen]=useState(false); const languages=[{id:'en',name:'English'},{id:'fr',name:'Français'},{id:'de',name:'Deutsch'},{id:'es',name:'Español'},{id:'da',name:'Dansk'},{id:'sv',name:'Svenska'}];
- useEffect(()=>{const saved=localStorage.getItem('portfolio-theme');const initial=saved==='light'||saved==='dark'?saved:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';setTheme(initial);document.documentElement.dataset.theme=initial;const lang=localStorage.getItem('portfolio-language');if(lang==='fr'||lang==='de'||lang==='es'||lang==='da'||lang==='sv'){setLocale(lang);document.documentElement.lang=lang}},[]);
+ const [theme,setTheme]=useState('dark'); const [locale,setLocale]=useState(initialLocale); const [preference,setPreference]=useState(initialPreference); const [languageOpen,setLanguageOpen]=useState(false); const languages=[{id:'en',name:'English'},{id:'fr',name:'Français'},{id:'de',name:'Deutsch'},{id:'es',name:'Español'},{id:'da',name:'Dansk'},{id:'sv',name:'Svenska'}];
+ useEffect(()=>{const saved=localStorage.getItem('portfolio-theme');const initial=saved==='light'||saved==='dark'?saved:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';setTheme(initial);document.documentElement.dataset.theme=initial;},[]);
  const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);document.documentElement.dataset.theme=next;localStorage.setItem('portfolio-theme',next)};
  useEffect(()=>{
    const titles: Record<string,string> = {
@@ -275,7 +276,26 @@ export default function Home() {
    };
    document.title = 'Ronald M. Kasendwa | ' + (titles[locale] ?? titles.en);
  },[locale]);
- const changeLocale=(next:string)=>{setLocale(next);document.documentElement.lang=next;localStorage.setItem('portfolio-language',next)};
+ useEffect(()=>{
+   const sync=()=>{
+     let saved:string|null=null;
+     try{saved=localStorage.getItem('portfolio-language')}catch{}
+     const selected=isSupportedLocale(saved)?saved:'auto';
+     setPreference(selected);
+     setLocale(selected==='auto'?detectLocale(navigator.languages):selected);
+   };
+   sync();
+   window.addEventListener('languagechange',sync);
+   window.addEventListener('storage',sync);
+   return ()=>{window.removeEventListener('languagechange',sync);window.removeEventListener('storage',sync)};
+ },[]);
+ useEffect(()=>{document.documentElement.lang=locale},[locale]);
+ const changeLocale=(next:string)=>{
+   setPreference(next);
+   setLocale(next==='auto'?detectLocale(navigator.languages):next);
+   try{if(next==='auto')localStorage.removeItem('portfolio-language');else localStorage.setItem('portfolio-language',next)}catch{}
+   document.cookie='portfolio-language='+ (next==='auto'?'auto; Max-Age=0':next+'; Max-Age=31536000')+'; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
+ };
  const tr=(en:string,fr:string,de:string,es:string,da:string,sv:string)=>(({en,fr,de,es,da,sv} as Record<string,string>)[locale]||en);
  const [message,setMessage]=useState(''); const [status,setStatus]=useState(''); const [busy,setBusy]=useState(false); const [copied,setCopied]=useState(false);
 
@@ -332,7 +352,7 @@ export default function Home() {
             <a href={'#' + item.toLowerCase()} key={item} aria-current={activeSection===item.toLowerCase()?'location':undefined}>{({Home:tr('Home','Accueil','Startseite','Inicio',"Hjem","Hem"),About:tr('About','À propos','Über mich','Acerca de',"Om mig","Om mig"),Experience:tr('Experience','Expérience','Erfahrung','Experiencia',"Erfaring","Erfarenhet"),Education:tr('Education','Formation','Ausbildung','Educación',"Uddannelse","Utbildning"),Projects:tr('Projects','Projets','Projekte','Proyectos',"Projekter","Projekt"),Milestones:tr('Milestones','Parcours','Meilensteine','Hitos',"Milepæle","Milstolpar"),Contact:tr('Contact','Contact','Kontakt','Contacto',"Kontakt","Kontakt")} as Record<string,string>)[item]}</a>
           ))}
         </nav>
-        <div className="header-controls"><button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>{theme==='dark'?'☀':'☾'}</button><div className="language-picker" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setLanguageOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setLanguageOpen(false);e.currentTarget.querySelector('button')?.focus()}}}><button type="button" className="language-trigger" aria-label="Choose language" aria-expanded={languageOpen} onClick={()=>setLanguageOpen(!languageOpen)}><span aria-hidden="true">🌐</span><LanguageFlag locale={locale}/><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{display:'block',flexShrink:0,transform:languageOpen?'rotate(180deg)':'rotate(0deg)',transition:'transform 180ms ease'}}><path d="m6 9 6 6 6-6"/></svg></button>{languageOpen&&<div className="language-options">{languages.map(l=><button type="button" key={l.id} aria-pressed={locale===l.id} onClick={()=>{changeLocale(l.id);setLanguageOpen(false)}}><LanguageFlag locale={l.id}/><span>{l.name}</span><span className="language-check">{locale===l.id?'✓':''}</span></button>)}</div>}</div><a className="header-contact" href="#contact">{tr("Let's talk","Discutons","Kontakt","Hablemos","Lad os tale sammen","Låt oss prata")}</a></div>
+        <div className="header-controls"><button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'}>{theme==='dark'?'☀':'☾'}</button><div className="language-picker" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setLanguageOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setLanguageOpen(false);e.currentTarget.querySelector('button')?.focus()}}}><button type="button" className="language-trigger" aria-label="Choose language" aria-expanded={languageOpen} onClick={()=>setLanguageOpen(!languageOpen)}><span aria-hidden="true">🌐</span><LanguageFlag locale={locale}/><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{display:'block',flexShrink:0,transform:languageOpen?'rotate(180deg)':'rotate(0deg)',transition:'transform 180ms ease'}}><path d="m6 9 6 6 6-6"/></svg></button>{languageOpen&&<div className="language-options">{[{id:'auto',name:tr('Automatic (device)','Automatique (appareil)','Automatisch (Gerät)','Automático (dispositivo)','Automatisk (enhed)','Automatiskt (enhet)')},...languages].map(l=><button type="button" key={l.id} aria-pressed={preference===l.id} onClick={()=>{changeLocale(l.id);setLanguageOpen(false)}}>{l.id==='auto'?<svg className="language-flag-icon" viewBox="0 0 30 20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><circle cx="15" cy="10" r="8"/><ellipse cx="15" cy="10" rx="3.5" ry="8"/><path d="M7 10h16"/></svg>:<LanguageFlag locale={l.id}/>}<span>{l.name}</span><span className="language-check">{preference===l.id?'✓':''}</span></button>)}</div>}</div><a className="header-contact" href="#contact">{tr("Let's talk","Discutons","Kontakt","Hablemos","Lad os tale sammen","Låt oss prata")}</a></div>
         <button ref={menuRef} type="button" className="mobile-menu-trigger" aria-label={tr('Open menu','Ouvrir le menu','Menü öffnen','Abrir menú','Åbn menu','Öppna meny')} aria-haspopup="dialog" aria-expanded={drawerOpen} aria-controls="mobile-navigation" onClick={()=>{drawerRef.current?.showModal();setDrawerOpen(true)}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </header>
       <dialog ref={drawerRef} id="mobile-navigation" className="mobile-navigation-drawer" aria-label={tr('Navigation','Navigation','Navigation','Navegación','Navigation','Navigering')} onClose={()=>{setDrawerOpen(false);menuRef.current?.focus({preventScroll:true})}} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDrawer()}}}>
@@ -344,7 +364,7 @@ export default function Home() {
         </nav>
       <div className="drawer-preferences">
           <button type="button" className="drawer-appearance" role="switch" aria-checked={theme==='dark'} aria-label={tr('Dark mode','Mode sombre','Dunkelmodus','Modo oscuro','Mørk tilstand','Mörkt läge')} onClick={toggleTheme}><span>{tr('Appearance','Apparence','Darstellung','Apariencia','Udseende','Utseende')}</span><span className="drawer-switch" aria-hidden="true"><span>{theme==='dark'?'☾':'☀'}</span></span></button>
-          <details className="drawer-language"><summary><LanguageFlag locale={locale}/><span>{languages.find(l=>l.id===locale)?.name}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg></summary><div className="drawer-language-options">{languages.map(l=><button type="button" key={l.id} aria-pressed={locale===l.id} onClick={e=>{changeLocale(l.id);e.currentTarget.closest('details')?.removeAttribute('open')}}><LanguageFlag locale={l.id}/><span>{l.name}</span><span aria-hidden="true">{locale===l.id?'✓':''}</span></button>)}</div></details>
+          <details className="drawer-language"><summary><LanguageFlag locale={locale}/><span>{languages.find(l=>l.id===locale)?.name}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg></summary><div className="drawer-language-options">{[{id:'auto',name:tr('Automatic (device)','Automatique (appareil)','Automatisch (Gerät)','Automático (dispositivo)','Automatisk (enhed)','Automatiskt (enhet)')},...languages].map(l=><button type="button" key={l.id} aria-pressed={preference===l.id} onClick={e=>{changeLocale(l.id);e.currentTarget.closest('details')?.removeAttribute('open')}}>{l.id==='auto'?<svg className="language-flag-icon" viewBox="0 0 30 20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><circle cx="15" cy="10" r="8"/><ellipse cx="15" cy="10" rx="3.5" ry="8"/><path d="M7 10h16"/></svg>:<LanguageFlag locale={l.id}/>}<span>{l.name}</span><span aria-hidden="true">{preference===l.id?'✓':''}</span></button>)}</div></details>
         </div>
       </dialog>
 
