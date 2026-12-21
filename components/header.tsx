@@ -3,6 +3,55 @@ import { useTranslation } from '@/i18n/provider';
 import LanguageFlag from './language-flag';
 import { useTheme } from '@/hooks/use-theme';
 import { sections, useNavigation } from '@/hooks/use-navigation';
+const languages = [
+  { id: 'en', name: 'English' },
+  { id: 'fr', name: 'Français' },
+  { id: 'de', name: 'Deutsch' },
+  { id: 'es', name: 'Español' },
+  { id: 'da', name: 'Dansk' },
+  { id: 'sv', name: 'Svenska' },
+] as const;
+function LanguageOptions({ onSelect }: { onSelect?: () => void }) {
+  const { t, preference, changeLocale } = useTranslation();
+  return (
+    <>
+      {' '}
+      {[{ id: 'auto' as const, name: t('navigation.automatic') }, ...languages].map((l) => (
+        <button
+          type="button"
+          key={l.id}
+          aria-pressed={preference === l.id}
+          onClick={(event) => {
+            changeLocale(l.id);
+            onSelect?.();
+            event.currentTarget.closest('details')?.removeAttribute('open');
+          }}
+        >
+          {l.id === 'auto' ? (
+            <svg
+              className="language-flag-icon"
+              viewBox="0 0 30 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              aria-hidden="true"
+            >
+              <circle cx="15" cy="10" r="8" />
+              <ellipse cx="15" cy="10" rx="3.5" ry="8" />
+              <path d="M7 10h16" />
+            </svg>
+          ) : (
+            <LanguageFlag locale={l.id} />
+          )}
+          <span>{l.name}</span>
+          <span aria-hidden="true" className={onSelect ? 'language-check' : undefined}>
+            {preference === l.id ? '✓' : ''}
+          </span>
+        </button>
+      ))}
+    </>
+  );
+}
 function NavigationLinks({ active, onClick }: { active: string; onClick?: () => void }) {
   const { t } = useTranslation();
   return sections.map((id) => (
@@ -48,16 +97,8 @@ export default function Header({
       document.body.style.overflow = previousBody;
     };
   }, [drawerOpen]);
-  const { locale, preference, changeLocale, t } = useTranslation();
+  const { locale, t } = useTranslation();
   const [languageOpen, setLanguageOpen] = useState(false);
-  const languages = [
-    { id: 'en', name: 'English' },
-    { id: 'fr', name: 'Français' },
-    { id: 'de', name: 'Deutsch' },
-    { id: 'es', name: 'Español' },
-    { id: 'da', name: 'Dansk' },
-    { id: 'sv', name: 'Svenska' },
-  ] as const;
   return (
     <>
       <a className="skip-link" href="#home">
@@ -122,38 +163,7 @@ export default function Header({
             </button>
             {languageOpen && (
               <div className="language-options">
-                {[{ id: 'auto' as const, name: t('navigation.automatic') }, ...languages].map(
-                  (l) => (
-                    <button
-                      type="button"
-                      key={l.id}
-                      aria-pressed={preference === l.id}
-                      onClick={() => {
-                        changeLocale(l.id);
-                        setLanguageOpen(false);
-                      }}
-                    >
-                      {l.id === 'auto' ? (
-                        <svg
-                          className="language-flag-icon"
-                          viewBox="0 0 30 20"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.4"
-                          aria-hidden="true"
-                        >
-                          <circle cx="15" cy="10" r="8" />
-                          <ellipse cx="15" cy="10" rx="3.5" ry="8" />
-                          <path d="M7 10h16" />
-                        </svg>
-                      ) : (
-                        <LanguageFlag locale={l.id} />
-                      )}
-                      <span>{l.name}</span>
-                      <span className="language-check">{preference === l.id ? '✓' : ''}</span>
-                    </button>
-                  ),
-                )}
+                <LanguageOptions onSelect={() => setLanguageOpen(false)} />{' '}
               </div>
             )}
           </div>
@@ -260,36 +270,7 @@ export default function Header({
               </svg>
             </summary>
             <div className="drawer-language-options">
-              {[{ id: 'auto' as const, name: t('navigation.automatic') }, ...languages].map((l) => (
-                <button
-                  type="button"
-                  key={l.id}
-                  aria-pressed={preference === l.id}
-                  onClick={(e) => {
-                    changeLocale(l.id);
-                    e.currentTarget.closest('details')?.removeAttribute('open');
-                  }}
-                >
-                  {l.id === 'auto' ? (
-                    <svg
-                      className="language-flag-icon"
-                      viewBox="0 0 30 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      aria-hidden="true"
-                    >
-                      <circle cx="15" cy="10" r="8" />
-                      <ellipse cx="15" cy="10" rx="3.5" ry="8" />
-                      <path d="M7 10h16" />
-                    </svg>
-                  ) : (
-                    <LanguageFlag locale={l.id} />
-                  )}
-                  <span>{l.name}</span>
-                  <span aria-hidden="true">{preference === l.id ? '✓' : ''}</span>
-                </button>
-              ))}
+              <LanguageOptions />{' '}
             </div>
           </details>
         </div>
