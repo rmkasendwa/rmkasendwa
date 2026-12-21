@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+
 export default function ScrollToTop({ drawerOpen, label }: { drawerOpen: boolean; label: string }) {
   const button = useRef<HTMLButtonElement>(null);
   const ring = useRef<SVGCircleElement>(null);
   const [visible, setVisible] = useState(false);
+
   useEffect(() => {
     let frame = 0;
+
     const update = () => {
       frame = 0;
+
       const root = document.scrollingElement || document.documentElement;
       const y = root.scrollTop;
       const hero = document.getElementById('home');
@@ -15,20 +19,25 @@ export default function ScrollToTop({ drawerOpen, label }: { drawerOpen: boolean
         ? hero.getBoundingClientRect().bottom + y - (header?.getBoundingClientRect().bottom ?? 0)
         : window.innerHeight;
       const max = root.scrollHeight - root.clientHeight;
+
       setVisible(max > 0 && y > Math.max(240, threshold));
       ring.current?.setAttribute(
         'stroke-dashoffset',
         String(100 * (1 - Math.min(1, Math.max(0, max > 0 ? y / max : 0)))),
       );
     };
+
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+
     const observer = new ResizeObserver(schedule);
+
     observer.observe(document.body);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     update();
+
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
@@ -36,7 +45,9 @@ export default function ScrollToTop({ drawerOpen, label }: { drawerOpen: boolean
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
+
   const shown = visible && !drawerOpen;
+
   return (
     <button
       ref={button}
@@ -49,6 +60,7 @@ export default function ScrollToTop({ drawerOpen, label }: { drawerOpen: boolean
       disabled={!shown}
       onClick={() => {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
       }}
     >

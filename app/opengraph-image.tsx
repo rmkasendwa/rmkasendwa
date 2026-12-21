@@ -1,10 +1,12 @@
 import { ImageResponse } from 'next/og';
 
 export const alt = 'Ronald M. Kasendwa — Product Engineer';
+
 export const size = {
   width: 1200,
   height: 630,
 };
+
 export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
@@ -87,6 +89,7 @@ export default function OpenGraphImage() {
             Kampala · Uganda
           </span>
         </div>
+
         <div
           style={{
             display: 'flex',
@@ -111,6 +114,7 @@ export default function OpenGraphImage() {
           Product Engineer
         </div>
       </div>
+
       <div
         style={{
           position: 'relative',
@@ -131,6 +135,7 @@ export default function OpenGraphImage() {
         >
           Ronald M. Kasendwa
         </span>
+
         <div
           style={{
             display: 'flex',
@@ -144,6 +149,7 @@ export default function OpenGraphImage() {
           Turning ideas into products that last.
         </div>
       </div>
+
       <div
         style={{
           position: 'relative',

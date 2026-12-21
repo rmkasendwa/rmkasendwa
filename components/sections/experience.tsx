@@ -1,8 +1,10 @@
 import { useTranslation } from '@/i18n/provider';
 import Image from 'next/image';
 import { experience } from '@/content/experience';
+
 export default function Experience() {
   const { t } = useTranslation();
+
   return (
     <section className="reference-section section-wrap" id="experience">
       <div className="section-heading">
@@ -18,6 +20,7 @@ export default function Experience() {
               <span className="experience-period">{job.period}</span>
               {job.type && <small>{t(job.type)}</small>}
             </div>
+
             <div className="experience-body">
               <div className="experience-role-heading">
                 <div>
@@ -81,6 +84,7 @@ export default function Experience() {
           </article>
         ))}
       </div>
+
       <div className="experience-consulting">
         <h3>{t('experience.consulting')}</h3>
         <p>{t('experience.independent')}</p>

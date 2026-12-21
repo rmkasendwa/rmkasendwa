@@ -27,9 +27,11 @@ export default function DistinctWorkspace({
       </text>
     </g>
   );
+
   const rect = (x: number, y: number, w: number, h: number, fill = panel) => (
     <rect x={x} y={y} width={w} height={h} rx="7" fill={fill} stroke={line} />
   );
+
   const code = (lines: string[], x: number, y: number) =>
     lines.map((t, i) => (
       <text
@@ -43,9 +45,11 @@ export default function DistinctWorkspace({
         {t}
       </text>
     ));
+
   if (kind === 'code' || kind === 'api') {
     const swagger = name.includes('swagger'),
       api = kind === 'api';
+
     return (
       <g>
         {heading(
@@ -118,6 +122,7 @@ export default function DistinctWorkspace({
       </g>
     );
   }
+
   if (kind === 'editor')
     return (
       <g>
@@ -162,6 +167,7 @@ export default function DistinctWorkspace({
         </text>
       </g>
     );
+
   if (kind === 'world' || kind === 'map')
     return (
       <g>
@@ -235,6 +241,7 @@ export default function DistinctWorkspace({
         </text>
       </g>
     );
+
   if (kind === 'components')
     return (
       <g>
@@ -288,6 +295,7 @@ export default function DistinctWorkspace({
         </text>
       </g>
     );
+
   if (kind === 'ticks')
     return (
       <g>
@@ -299,6 +307,7 @@ export default function DistinctWorkspace({
         </text>
         {Array.from({ length: 28 }, (_, i) => {
           const y = 290 - i * 3 + Math.sin(i * 1.7) * 27;
+
           return (
             <g key={i} stroke={i % 3 ? '#36cba0' : '#f17c8c'}>
               <path d={`M${65 + i * 13} ${y - 15}v35`} />
@@ -330,6 +339,7 @@ export default function DistinctWorkspace({
         ))}
       </g>
     );
+
   const titles: Record<string, string> = {
     passes: 'Digital passes',
     matches: 'Recommended business matches',
@@ -342,6 +352,7 @@ export default function DistinctWorkspace({
     payments: ['Merchant settlement', 'Scheduled transfer', 'Card payment'],
     registry: ['Digital infrastructure', 'Service integration', 'Regional connectivity'],
   };
+
   return (
     <g>
       {heading(titles[kind] || name, 'Illustrative workspace · sample records')}

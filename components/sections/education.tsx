@@ -1,6 +1,8 @@
 import { useTranslation } from '@/i18n/provider';
+
 export default function Education() {
   const { t } = useTranslation();
+
   return (
     <section className="reference-section section-wrap" id="education">
       <div className="section-heading">
@@ -8,6 +10,7 @@ export default function Education() {
           {t('education.heading')} <em>{t('education.emphasis')}</em>
         </h2>
       </div>
+
       <article className="education-card">
         <div className="education-symbol">🎓</div>
         <div>
@@ -15,6 +18,7 @@ export default function Education() {
           <p>{t('education.foundation')}</p>
         </div>
       </article>
+
       <article className="education-card" style={{ marginTop: 16 }}>
         <div className="education-symbol" aria-hidden="true">
           📚

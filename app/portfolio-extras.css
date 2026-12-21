@@ -4,6 +4,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
+
 .portfolio-spotlight article,
 .portfolio-engagements article {
   border: 1px solid var(--rp-border);
@@ -12,35 +13,42 @@
   overflow: hidden;
   min-width: 0;
 }
+
 .portfolio-spotlight-preview {
   aspect-ratio: 16/10;
   overflow: hidden;
 }
+
 .portfolio-spotlight-preview svg {
   width: 100%;
   height: 100%;
   display: block;
 }
+
 .portfolio-extra-copy,
 .portfolio-engagements article {
   padding: 24px;
 }
+
 .portfolio-extra-copy h3,
 .portfolio-engagements h3 {
   margin: 0;
   font-size: 1.3rem;
 }
+
 .portfolio-extra-copy p,
 .portfolio-engagements p {
   color: var(--rp-muted);
   line-height: 1.7;
 }
+
 .portfolio-extra-copy a,
 .portfolio-engagements a {
   color: var(--rp-purple);
   font-weight: 650;
   font-size: 0.9rem;
 }
+
 @media (max-width: 760px) {
   .portfolio-spotlight,
   .portfolio-engagements {
@@ -53,15 +61,18 @@
   flex-direction: column;
   gap: 12px;
 }
+
 #engineering-notes .portfolio-engagements h3 {
   font-size: 1.15rem;
   font-weight: 550;
   line-height: 1.4;
   letter-spacing: -0.015em;
 }
+
 #engineering-notes .portfolio-engagements p {
   margin: 0;
 }
+
 #engineering-notes .portfolio-engagements a {
   margin-top: auto;
   padding-top: 8px;
@@ -71,15 +82,18 @@
   #engineering-notes .portfolio-engagements article {
     container-type: inline-size;
   }
+
   #engineering-notes .portfolio-engagements h3 {
     white-space: nowrap;
     font-size: clamp(0.8rem, 5.4cqi, 1.15rem);
   }
 }
+
 @media (max-width: 900px) {
   #engineering-notes .portfolio-engagements {
     grid-template-columns: 1fr;
   }
+
   #engineering-notes .portfolio-engagements h3 {
     white-space: normal;
     font-size: 1.15rem;
@@ -99,6 +113,7 @@
     background-color 0.22s ease,
     box-shadow 0.22s ease;
 }
+
 @media (hover: hover) and (pointer: fine) {
   .more-projects > a:hover,
   .more-projects > div:hover,
@@ -117,6 +132,7 @@
       box-shadow 0.22s ease;
   }
 }
+
 .more-projects > a:focus-visible,
 .more-projects > div:focus-within,
 .reference-project:focus-within,
@@ -125,6 +141,7 @@
 .portfolio-engagements article:focus-within {
   border-color: color-mix(in srgb, var(--rp-purple) 45%, var(--rp-border));
 }
+
 @media (prefers-reduced-motion: reduce) {
   .more-projects > a,
   .more-projects > div,
@@ -143,6 +160,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
+
 .ai-capabilities article,
 .ai-evidence-grid article {
   min-width: 0;
@@ -154,37 +172,46 @@
     transform 0.22s ease,
     border-color 0.22s ease;
 }
+
 .ai-capabilities svg {
   color: var(--rp-purple);
   margin-bottom: 16px;
 }
+
 .ai-capabilities h3,
 .ai-evidence h3 {
   margin: 0 0 12px;
   font-size: 1.3rem;
 }
+
 .ai-capabilities p,
 .ai-evidence p {
   color: var(--rp-muted);
   line-height: 1.7;
   margin: 0;
 }
+
 .ai-evidence {
   margin-top: 32px;
 }
+
 .ai-evidence-grid article {
   padding: 20px;
 }
+
 .ai-evidence-grid h4 {
   margin: 0 0 8px;
 }
+
 .ai-evidence-grid a {
   color: var(--rp-purple);
 }
+
 .ai-tools {
   margin-top: 24px;
   flex-wrap: wrap;
 }
+
 @media (hover: hover) and (pointer: fine) {
   .ai-capabilities article:hover,
   .ai-evidence-grid article:hover {
@@ -192,15 +219,18 @@
     border-color: color-mix(in srgb, var(--rp-purple) 35%, var(--rp-border));
   }
 }
+
 @media (max-width: 760px) {
   .ai-capabilities,
   .ai-evidence-grid {
     grid-template-columns: 1fr;
   }
+
   .ai-capabilities article {
     padding: 24px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .ai-capabilities article,
   .ai-evidence-grid article {

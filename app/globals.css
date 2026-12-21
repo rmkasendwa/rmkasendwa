@@ -1194,18 +1194,22 @@ blockquote p {
   max-width: 1120px;
   padding-block: clamp(2.5rem, 6vw, 6rem);
 }
+
 .case-study-back,
 .case-study-footer a {
   color: var(--muted);
   font-size: 0.88rem;
 }
+
 .case-study-back:hover,
 .case-study-footer a:hover {
   color: var(--accent);
 }
+
 .case-study > .eyebrow {
   margin-top: clamp(4rem, 9vw, 8rem);
 }
+
 .case-study h1 {
   margin: 0.5rem 0 1.5rem;
   font-size: clamp(5rem, 13vw, 11rem);
@@ -1213,15 +1217,18 @@ blockquote p {
   letter-spacing: -0.09em;
   line-height: 0.95;
 }
+
 .case-study-period {
   color: var(--accent);
 }
+
 .case-study-lead {
   max-width: 820px;
   font-size: clamp(1.5rem, 3vw, 2.7rem);
   line-height: 1.35;
   letter-spacing: -0.035em;
 }
+
 .case-study-meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1231,25 +1238,30 @@ blockquote p {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
+
 .case-study-meta div {
   display: grid;
   gap: 0.7rem;
 }
+
 .case-study-meta span {
   color: var(--muted);
   font: 0.7rem var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
+
 .case-study-meta strong {
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.5;
 }
+
 .case-study-section {
   padding-block: clamp(5rem, 10vw, 9rem);
   border-bottom: 1px solid var(--line);
 }
+
 .case-study-section h2 {
   max-width: 900px;
   margin: 1rem 0 2rem;
@@ -1258,35 +1270,42 @@ blockquote p {
   line-height: 1.1;
   letter-spacing: -0.06em;
 }
+
 .case-study-section > p:not(.eyebrow) {
   max-width: 730px;
   color: var(--muted);
   font-size: 1.1rem;
   line-height: 1.8;
 }
+
 .case-study-decisions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
   margin-top: 4rem;
 }
+
 .case-study-decisions article {
   border-top: 1px solid var(--line);
   padding-top: 1.5rem;
 }
+
 .case-study-decisions article > span {
   color: var(--accent);
   font: 0.8rem var(--font-mono);
 }
+
 .case-study-decisions h3 {
   font-size: clamp(1.4rem, 2.5vw, 2.1rem);
   font-weight: 520;
   letter-spacing: -0.04em;
 }
+
 .case-study-decisions p {
   color: var(--muted);
   line-height: 1.75;
 }
+
 .case-study-link {
   display: inline-flex;
   margin-top: 2rem;
@@ -1295,17 +1314,20 @@ blockquote p {
   color: var(--accent);
   font-weight: 600;
 }
+
 .case-study-footer {
   display: flex;
   justify-content: space-between;
   gap: 1.5rem;
   padding-top: 3rem;
 }
+
 @media (max-width: 640px) {
   .case-study-meta,
   .case-study-decisions {
     grid-template-columns: 1fr;
   }
+
   .case-study-meta {
     gap: 1.5rem;
   }
@@ -1317,21 +1339,25 @@ blockquote p {
   padding-top: clamp(4rem, 8vw, 8rem);
   padding-bottom: clamp(3rem, 6vw, 6rem);
 }
+
 .hero-v2 .hero-grid {
   grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.65fr);
   gap: clamp(2rem, 5vw, 6rem);
   padding-block: clamp(3.5rem, 7vw, 7rem);
   align-items: center;
 }
+
 .hero-v2 h1 {
   font-size: clamp(3.8rem, 7.6vw, 8.5rem);
   line-height: 0.98;
   letter-spacing: -0.075em;
 }
+
 .hero-v2 .hero-aside > p {
   font-size: clamp(1.1rem, 1.6vw, 1.45rem);
   line-height: 1.55;
 }
+
 .hero-v2 .hero-name {
   color: var(--accent);
   font-family: var(--font-mono);
@@ -1339,6 +1365,7 @@ blockquote p {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
 .hero-bottom {
   display: flex;
   align-items: center;
@@ -1347,11 +1374,13 @@ blockquote p {
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
+
 .hero-bottom p {
   margin: 0;
   color: var(--muted);
   font-size: 0.76rem;
 }
+
 .hero-scroll {
   display: inline-flex;
   align-items: center;
@@ -1359,21 +1388,26 @@ blockquote p {
   font-size: 0.9rem;
   font-weight: 600;
 }
+
 .hero-scroll span {
   color: var(--accent);
   font-size: 1.4rem;
   transition: transform 0.2s ease;
 }
+
 .hero-scroll:hover span {
   transform: translateY(4px);
 }
+
 .work-v2 {
   padding-top: clamp(4rem, 7vw, 7rem);
 }
+
 .work-v2 .selected-work-grid {
   margin-top: 3rem;
   gap: 1rem;
 }
+
 .work-v2 .selected-work-card {
   border-radius: 0.25rem;
   box-shadow: none;
@@ -1381,68 +1415,86 @@ blockquote p {
   padding: clamp(1.5rem, 3vw, 3rem);
   min-height: 340px;
 }
+
 .work-v2 .selected-work-card.featured {
   grid-column: auto;
   padding: clamp(1.5rem, 3vw, 3rem);
 }
+
 .work-v2 .selected-work-card.featured .project-body {
   display: flex;
   padding: 0;
   gap: 1.15rem;
 }
+
 .work-v2 .selected-work-card.featured .project-contribution,
 .work-v2 .selected-work-card.featured .project-tags {
   grid-column: auto;
 }
+
 .work-v2 .selected-work-card:nth-child(4n + 1) {
   background: color-mix(in srgb, var(--accent) 9%, var(--paper));
 }
+
 .work-v2 .selected-work-card:nth-child(4n + 2) {
   background: var(--paper-deep);
 }
+
 .work-v2 .selected-work-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
 }
+
 .work-v2 .selected-work-card h3,
 .work-v2 .selected-work-card.featured h3 {
   font-size: clamp(1.8rem, 3vw, 3.1rem);
   line-height: 1.1;
 }
+
 .work-v2 .project-meta {
   gap: 1rem;
 }
+
 .work-v2 .project-body {
   gap: 1.35rem;
 }
+
 .work-v2 .project-description {
   font-size: 1rem;
 }
+
 .work-v2 .project-contribution {
   flex: 0;
 }
+
 .work-v2 .project-tags {
   margin-top: auto;
 }
+
 @media (max-width: 850px) {
   .hero-v2 .hero-grid {
     grid-template-columns: 1fr;
   }
+
   .hero-v2 h1 {
     font-size: clamp(3.4rem, 11vw, 6.5rem);
   }
+
   .hero-v2 .hero-aside {
     max-width: 620px;
   }
+
   .work-v2 .selected-work-grid {
     grid-template-columns: 1fr;
   }
+
   .hero-bottom {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.7rem;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll span,
   .work-v2 .selected-work-card {

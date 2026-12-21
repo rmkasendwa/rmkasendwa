@@ -30,6 +30,7 @@ const areas = [
 
 export default async function PaymentCaseStudy() {
   const t = translator((await requestLanguage()).initialLocale);
+
   return (
     <main className="case-study page-shell">
       <Link className="case-study-back" href="/#projects">
@@ -47,15 +48,18 @@ export default async function PaymentCaseStudy() {
           <span>Company</span>
           <strong>Rumble</strong>
         </div>
+
         <div>
           <span>Role</span>
           <strong>Frontend product engineering</strong>
         </div>
+
         <div>
           <span>Focus</span>
           <strong>React · TypeScript · Payments</strong>
         </div>
       </div>
+
       <section className="case-study-section">
         <p className="eyebrow">The challenge</p>
         <h2>One payment experience, several moving parts.</h2>
@@ -65,6 +69,7 @@ export default async function PaymentCaseStudy() {
           those pieces feel consistent and reliable to the person paying.
         </p>
       </section>
+
       <section className="case-study-section">
         <p className="eyebrow">My contributions</p>
         <h2>Building the pieces that make checkout work.</h2>
@@ -78,6 +83,7 @@ export default async function PaymentCaseStudy() {
           ))}
         </div>
       </section>
+
       <section className="case-study-section">
         <p className="eyebrow">What I learned</p>
         <h2>Payments demand careful state management and collaboration.</h2>
@@ -88,6 +94,7 @@ export default async function PaymentCaseStudy() {
           planned payment integration shipped.
         </p>
       </section>
+
       <footer className="case-study-footer">
         <Link className="detail-nav-link" href="/#projects">
           <NavigationArrow /> {t('navigation.selected')}

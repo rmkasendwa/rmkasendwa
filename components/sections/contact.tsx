@@ -1,11 +1,13 @@
 import { useTranslation } from '@/i18n/provider';
 import ContactGlobe from '@/app/contact-globe';
 import { useState } from 'react';
+
 export default function Contact() {
   const { t } = useTranslation();
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+
   return (
     <section className="reference-contact" id="contact">
       <div className="section-wrap contact-layout">
@@ -13,15 +15,18 @@ export default function Contact() {
           <h2>{t('contact.title')}</h2>
           <p>{t('contact.intro')}</p>
         </div>
+
         <form
           className="contact-panel"
           onInput={(e) => {
             const field = e.target;
+
             if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)
               field.setCustomValidity('');
           }}
           onInvalid={(e) => {
             const field = e.target;
+
             if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)
               field.setCustomValidity(
                 field.validity.valueMissing ? t('contact.required') : t('contact.invalid'),
@@ -31,15 +36,19 @@ export default function Contact() {
             e.preventDefault();
             setBusy(true);
             setStatus('');
+
             const form = e.currentTarget;
             const data = Object.fromEntries(new FormData(form));
+
             try {
               const res = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
               });
+
               setStatus(res.ok ? 'success' : 'error');
+
               if (res.ok) {
                 form.reset();
                 setMessage('');
@@ -68,6 +77,7 @@ export default function Contact() {
                   <path d="m5 12 4 4L19 6" />
                 </svg>
               </div>
+
               <div role="status">
                 <h3>{t('contact.sent')}</h3>
                 <p>{t('contact.thanks')}</p>
@@ -82,6 +92,7 @@ export default function Contact() {
                 {t('contact.name')}
                 <input name="name" required maxLength={120} placeholder={t('contact.nameHint')} />
               </label>
+
               <label>
                 {t('contact.email')}
                 <input
@@ -92,6 +103,7 @@ export default function Contact() {
                   placeholder={t('contact.emailHint')}
                 />
               </label>
+
               <label>
                 {t('contact.message')}
                 <textarea

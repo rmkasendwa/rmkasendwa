@@ -1,9 +1,11 @@
 import { useTranslation } from '@/i18n/provider';
 import { useState } from 'react';
 import { contact, technologies } from '@/content/profile';
+
 export default function About() {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
+
   return (
     <section className="reference-section section-wrap" id="about">
       <div className="section-heading">
@@ -11,6 +13,7 @@ export default function About() {
           {t('about.heading')} <em>{t('about.emphasis')}</em>
         </h2>
       </div>
+
       <div className="about-layout">
         <div className="about-copy">
           <p className="lead">{t('about.intro')}</p>
@@ -20,6 +23,7 @@ export default function About() {
           <p>{t('about.learning')}</p>
           <div className="availability">{t('about.remote')}</div>
         </div>
+
         <div className="about-highlight">
           <span>{t('about.core')}</span>
           <div className="code-card">
@@ -29,6 +33,7 @@ export default function About() {
               <i />
               <span>engineer.ts</span>
             </div>
+
             <pre>
               <code>
                 <span>const</span>
@@ -40,6 +45,7 @@ export default function About() {
           </div>
           <p>{t('about.range')}</p>
         </div>
+
         <div className="bento-extra bento-tech">
           <div className="tech-cloud">
             {[
@@ -60,6 +66,7 @@ export default function About() {
           <h3>{t('about.passion')}</h3>
           <p>{t('about.product')}</p>
         </div>
+
         <div className="bento-extra">
           <h3>{t('about.inquiry')}</h3>
           <button

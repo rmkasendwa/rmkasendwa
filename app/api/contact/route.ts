@@ -1,15 +1,19 @@
 import { NextResponse } from 'next/server';
+
 export async function POST(request: Request) {
   if (!request.headers.get('content-type')?.includes('application/json'))
     return NextResponse.json({ error: 'Invalid request' }, { status: 415 });
+
   let data;
   try {
     const raw = await request.text();
     if (raw.length > 12000) return NextResponse.json({ error: 'Too large' }, { status: 413 });
+
     data = JSON.parse(raw);
   } catch {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
+
   if (
     !data ||
     typeof data.name !== 'string' ||
@@ -24,11 +28,14 @@ export async function POST(request: Request) {
     data.website
   )
     return NextResponse.json({ error: 'Invalid fields' }, { status: 400 });
+
   const key = process.env.RESEND_API_KEY,
     from = process.env.CONTACT_FROM_EMAIL,
     to = process.env.CONTACT_TO_EMAIL;
+
   if (!key || !from || !to)
     return NextResponse.json({ error: 'Email not configured' }, { status: 503 });
+
   try {
     const result = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -41,6 +48,7 @@ export async function POST(request: Request) {
         text: data.name + ' (' + data.email + ')\n\n' + data.message,
       }),
     });
+
     return NextResponse.json({ ok: result.ok }, { status: result.ok ? 200 : 502 });
   } catch {
     return NextResponse.json({ error: 'Delivery failed' }, { status: 502 });

@@ -1,10 +1,12 @@
 'use client';
+
 import { useTranslation } from '@/i18n/provider';
 
 import { useEffect, useState } from 'react';
 import './github-activity.css';
 
 type Day = { date: string; contributionCount: number; contributionLevel: string };
+
 type Activity = {
   calendar: { totalContributions: number; weeks: { contributionDays: Day[] }[] };
   repositories: number;
@@ -14,26 +16,33 @@ type Activity = {
 export default function GithubActivity() {
   const { t } = useTranslation();
   const [activity, setActivity] = useState<Activity | null>(null);
+
   useEffect(() => {
     const controller = new AbortController();
+
     fetch('/api/github-activity', { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error('Unavailable');
+
         return response.json();
       })
       .then((data) => {
         if (!controller.signal.aborted && data?.calendar?.weeks?.length) setActivity(data);
       })
       .catch(() => {});
+
     return () => controller.abort();
   }, []);
+
   if (!activity) return null;
+
   return (
     <section className="reference-section section-wrap" id="engineering-activity">
       <div className="section-heading">
         <h2>{t('activity.title')}</h2>
         <p>{t('activity.intro')}</p>
       </div>
+
       <div className="github-activity-panel">
         <div className="github-activity-header">
           <strong>GitHub · @rmkasendwa</strong>
@@ -54,6 +63,7 @@ export default function GithubActivity() {
               </div>
             ))}
           </div>
+
           <div className="github-calendar-scroll" tabIndex={0} aria-label={t('activity.calendar')}>
             <div className="github-calendar">
               {activity.calendar.weeks.map((week, index) => (
@@ -71,6 +81,7 @@ export default function GithubActivity() {
               ))}
             </div>
           </div>
+
           <div className="github-activity-footer">
             <span>{t('activity.year')}</span>
             <span className="github-calendar-legend">

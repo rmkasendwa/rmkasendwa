@@ -9,6 +9,7 @@ type ExperienceEntry = {
   contributions: string[];
   tags: string[];
 };
+
 export const experience: ExperienceEntry[] = [
   {
     role: 'Senior Frontend Engineer',
@@ -24,6 +25,7 @@ export const experience: ExperienceEntry[] = [
     ],
     tags: ['TypeScript', 'Solid.js', 'Lit', 'CI/CD'],
   },
+
   {
     role: 'Full-Stack Engineer',
     company: 'Tensora / Patrol',
@@ -38,6 +40,7 @@ export const experience: ExperienceEntry[] = [
     ],
     tags: ['TypeScript', 'ClickHouse', 'AWS', 'Pulumi'],
   },
+
   {
     role: 'Full-Stack Developer',
     company: 'PayWay Uganda',
@@ -52,6 +55,7 @@ export const experience: ExperienceEntry[] = [
     ],
     tags: ['Payments', 'REST APIs', 'Automation'],
   },
+
   {
     role: 'Software Engineer',
     company: 'Formula Monks / TheoremOne',
@@ -65,6 +69,7 @@ export const experience: ExperienceEntry[] = [
     ],
     tags: ['TypeScript', 'React', 'TsED', 'MongoDB', 'Airtable'],
   },
+
   {
     role: 'Technical Screener',
     company: 'TheoremOne',
@@ -76,6 +81,7 @@ export const experience: ExperienceEntry[] = [
     contributions: ['Reviewed candidate code, problem-solving approaches and maintainability.'],
     tags: ['Code review', 'Technical assessment'],
   },
+
   {
     role: 'Senior Web Developer',
     company: 'awamo GmbH',
@@ -90,6 +96,7 @@ export const experience: ExperienceEntry[] = [
     ],
     tags: ['React', 'TypeScript', 'Node.js', 'Financial systems'],
   },
+
   {
     role: 'Senior Frontend Developer',
     company: 'Xische & Co',
@@ -99,6 +106,7 @@ export const experience: ExperienceEntry[] = [
     contributions: [],
     tags: [],
   },
+
   {
     role: 'Chief Technology Officer',
     company: 'Infoclan Uganda',
@@ -108,6 +116,7 @@ export const experience: ExperienceEntry[] = [
     contributions: ['Mentored trainees and interns in practical technical skills.'],
     tags: ['Technical leadership', 'Web development', 'Infrastructure'],
   },
+
   {
     role: 'Graphic & Web Design Instructor',
     company: 'Kampala International University',
@@ -117,6 +126,7 @@ export const experience: ExperienceEntry[] = [
     contributions: [],
     tags: [],
   },
+
   {
     role: 'Early-career web and design work',
     company: 'Webmania / KillerDesignz',

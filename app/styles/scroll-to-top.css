@@ -24,34 +24,41 @@
     transform 0.28s ease,
     visibility 0.28s;
 }
+
 .scroll-to-top.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: none;
 }
+
 .scroll-to-top.is-visible:hover {
   transform: translateY(-2px);
   background: var(--rp-panel2);
 }
+
 .scroll-to-top:focus-visible {
   outline: 2px solid var(--rp-purple);
   outline-offset: 4px;
 }
+
 .scroll-top-track {
   stroke: var(--rp-border);
 }
+
 @media (max-width: 900px) {
   .scroll-to-top {
     right: max(16px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom));
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-to-top {
     transition: none;
   }
 }
+
 @media print {
   .scroll-to-top {
     display: none;

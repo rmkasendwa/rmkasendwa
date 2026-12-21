@@ -5,14 +5,17 @@
   padding: 28px;
   overflow: hidden;
 }
+
 .reference-project:nth-child(2n) .project-preview {
   background: radial-gradient(ellipse at 30% 20%, #367b88, #16364a 65%, #111a2c);
 }
+
 .mockup-stack {
   position: relative;
   width: 100%;
   padding: 8px 10% 24px 0;
 }
+
 .mock-browser {
   background: #f8fafc;
   border: 5px solid #161a29;
@@ -21,6 +24,7 @@
   overflow: hidden;
   transform: rotate(-3deg);
 }
+
 .mock-toolbar {
   display: flex;
   align-items: center;
@@ -30,27 +34,33 @@
   color: #b7c1d7;
   font-size: 10px;
 }
+
 .mock-toolbar i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #e67c89;
 }
+
 .mock-toolbar i:nth-child(2) {
   background: #e5c57b;
 }
+
 .mock-toolbar i:nth-child(3) {
   background: #70c5a1;
 }
+
 .mock-toolbar span {
   margin-left: 8px;
 }
+
 .mock-screen {
   display: grid;
   grid-template-columns: 26% 1fr;
   min-height: 210px;
   color: #25324c;
 }
+
 .mock-screen aside {
   background: #edf0f7;
   padding: 12px 8px;
@@ -59,19 +69,23 @@
   gap: 12px;
   font-size: 8px;
 }
+
 .mock-screen aside b {
   font-size: 10px;
 }
+
 .mock-content {
   padding: 14px;
   min-width: 0;
   font-size: 12px;
 }
+
 .mock-metrics {
   display: flex;
   gap: 6px;
   margin: 12px 0;
 }
+
 .mock-metrics div {
   flex: 1;
   background: white;
@@ -79,6 +93,7 @@
   border-radius: 5px;
   padding: 8px;
 }
+
 .mock-metrics i,
 .mock-metrics span,
 .mock-table span,
@@ -89,10 +104,12 @@
   border-radius: 3px;
   margin: 4px 0;
 }
+
 .mock-metrics i {
   width: 50%;
   background: #8274d9;
 }
+
 .mock-chart {
   height: 68px;
   display: flex;
@@ -102,17 +119,20 @@
   background: #eef0fa;
   border-radius: 6px;
 }
+
 .mock-chart i {
   flex: 1;
   background: #8576d9;
   border-radius: 3px 3px 0 0;
 }
+
 .mock-table div {
   display: flex;
   gap: 8px;
   align-items: center;
   padding: 4px;
 }
+
 .mock-table i,
 .mock-phone-row i {
   width: 12px;
@@ -120,9 +140,11 @@
   border-radius: 50%;
   background: #b8aaf0;
 }
+
 .mock-table span {
   flex: 1;
 }
+
 .mock-phone {
   position: absolute;
   right: 0;
@@ -138,6 +160,7 @@
   transform: rotate(6deg);
   font-size: 9px;
 }
+
 .mock-notch {
   height: 4px;
   width: 35%;
@@ -145,21 +168,25 @@
   border-radius: 5px;
   margin: 0 auto 10px;
 }
+
 .mock-phone-card {
   height: 55px;
   background: linear-gradient(135deg, #8976e1, #c6b9fa);
   border-radius: 8px;
   margin: 9px 0;
 }
+
 .mock-phone-row {
   display: flex;
   align-items: center;
   gap: 5px;
   margin: 7px 0;
 }
+
 .mock-phone-row span {
   flex: 1;
 }
+
 .mock-caption {
   position: absolute;
   bottom: 0;
@@ -167,12 +194,14 @@
   color: #e1e3f4;
   font-size: 10px;
 }
+
 .recent-visual {
   width: 100%;
   border-radius: 10px;
   overflow: hidden;
   background: #eef0fa;
 }
+
 .recent-art {
   height: 110px;
   display: flex;
@@ -181,53 +210,66 @@
   align-items: end;
   background: linear-gradient(135deg, #dcd5ff, #f5f7ff);
 }
+
 .recent-art span {
   flex: 1;
   height: 70%;
   background: #9c8ee0;
   border-radius: 8px;
 }
+
 .recent-art span:nth-child(2) {
   height: 95%;
 }
+
 .recent-art span:nth-child(3) {
   height: 50%;
 }
+
 @media (max-width: 900px) {
   .reference-header {
     width: calc(100% - 24px);
     justify-content: space-between;
     padding: 12px;
   }
+
   .reference-header nav {
     gap: 10px;
     overflow-x: auto;
   }
+
   .reference-header nav a {
     white-space: nowrap;
   }
+
   .header-controls {
     padding-left: 8px;
     gap: 4px;
   }
 }
+
 @media (max-width: 680px) {
   .about-layout {
     grid-template-columns: 1fr;
   }
+
   .reference-header nav {
     display: flex;
     max-width: 60%;
   }
+
   .reference-hero {
     min-height: auto;
   }
+
   .project-preview {
     padding: 20px;
   }
+
   .mock-screen {
     min-height: 160px;
   }
+
   .mock-phone {
     bottom: 22px;
   }

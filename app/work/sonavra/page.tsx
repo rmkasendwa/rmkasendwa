@@ -15,14 +15,17 @@ const decisions = [
     title: 'Own the transcription pipeline',
     copy: 'The product is designed to run speech recognition without depending on a third-party transcription API. That gives operators more control over data handling and deployment.',
   },
+
   {
     title: 'Treat processing as durable work',
     copy: 'Uploads and transcription are separate operations. Persisted job states, retry behavior, and restart recovery are central to the architecture rather than an afterthought.',
   },
+
   {
     title: 'Keep files private',
     copy: 'Audio belongs in private S3-compatible object storage. Presigned upload and controlled retrieval flows keep large files out of ordinary application request handling.',
   },
+
   {
     title: 'Make self-hosting practical',
     copy: 'Local development and container packaging are part of the product. The goal is to make the full stack reproducible and straightforward to operate.',
@@ -31,6 +34,7 @@ const decisions = [
 
 export default async function SonavraCaseStudy() {
   const t = translator((await requestLanguage()).initialLocale);
+
   return (
     <main className="case-study page-shell">
       <Link className="case-study-back" href="/#projects">
@@ -44,20 +48,24 @@ export default async function SonavraCaseStudy() {
         A self-hosted transcription workspace designed around privacy, resilient processing, and
         control over the infrastructure.
       </p>
+
       <div className="case-study-meta">
         <div>
           <span>Role</span>
           <strong>Product engineering · Architecture · Implementation</strong>
         </div>
+
         <div>
           <span>Stack</span>
           <strong>Next.js · TypeScript · PostgreSQL · Whisper · Docker</strong>
         </div>
+
         <div>
           <span>Status</span>
           <strong>Active development</strong>
         </div>
       </div>
+
       <section className="case-study-section">
         <p className="eyebrow">The challenge</p>
         <h2>Transcription should not require surrendering control of the workflow.</h2>
@@ -67,6 +75,7 @@ export default async function SonavraCaseStudy() {
           operational reality of running everything on your own infrastructure.
         </p>
       </section>
+
       <section className="case-study-section">
         <p className="eyebrow">Engineering decisions</p>
         <h2>Designed for the difficult parts.</h2>
@@ -80,6 +89,7 @@ export default async function SonavraCaseStudy() {
           ))}
         </div>
       </section>
+
       <section className="case-study-section">
         <p className="eyebrow">What this demonstrates</p>
         <h2>Product thinking, from interface to infrastructure.</h2>
@@ -88,6 +98,7 @@ export default async function SonavraCaseStudy() {
           processing, object storage, local tooling, and deployment. It is an evolving engineering
           project, not a claim of production scale or commercial adoption.
         </p>
+
         <a
           className="case-study-link"
           href="https://github.com/Infinite-Debugger/sonavra"
@@ -97,6 +108,7 @@ export default async function SonavraCaseStudy() {
           {t('navigation.source')}
         </a>
       </section>
+
       <footer className="case-study-footer">
         <Link className="detail-nav-link" href="/#projects">
           <NavigationArrow /> {t('navigation.selected')}

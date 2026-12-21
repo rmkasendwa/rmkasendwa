@@ -3,11 +3,13 @@ import { translator } from '@/i18n/translate';
 import NavigationArrow from '../navigation-arrow';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+
 export const metadata: Metadata = {
   title: 'Engineering Notes',
   description:
     'Practical perspectives on product engineering, payments and asynchronous processing.',
 };
+
 const notes = [
   {
     title: 'notes.jobs',
@@ -18,6 +20,7 @@ const notes = [
     ],
     link: '/work/sonavra',
   },
+
   {
     title: 'notes.checkout',
     topic: 'notes.payments',
@@ -27,6 +30,7 @@ const notes = [
     ],
     link: '/work/unified-payments',
   },
+
   {
     title: 'notes.workflow',
     topic: 'notes.product',
@@ -37,8 +41,10 @@ const notes = [
     link: '/projects/formula-monks-topology',
   },
 ] as const;
+
 export default async function Notes() {
   const t = translator((await requestLanguage()).initialLocale);
+
   return (
     <main className="section-wrap project-case">
       <Link className="detail-nav-link" href="/#engineering-notes">

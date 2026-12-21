@@ -1,4 +1,5 @@
 import type { Key } from '@/i18n/translate';
+
 export interface Principle {
   number: string;
   title: string;
@@ -69,26 +70,31 @@ export const principles: Principle[] = [
     title: 'Simplicity beats complexity.',
     copy: 'The best system is the clearest one that solves the problem well. Complexity has to earn its place.',
   },
+
   {
     number: '02',
     title: 'Shipping creates clarity.',
     copy: 'Real feedback is more valuable than imagined perfection. Deliver, learn, and improve with intent.',
   },
+
   {
     number: '03',
     title: 'User value comes first.',
     copy: 'Technology is a means, not the outcome. Good decisions begin with the person using the product.',
   },
+
   {
     number: '04',
     title: 'Maintainability matters.',
     copy: 'A product should remain understandable and adaptable long after its first release.',
   },
+
   {
     number: '05',
     title: 'Automation compounds.',
     copy: 'Reliable tools, tests, and delivery pipelines return time and confidence to the whole team.',
   },
+
   {
     number: '06',
     title: 'Products evolve.',
@@ -101,22 +107,27 @@ export const capabilities: Capability[] = [
     title: 'Product Development',
     copy: 'Turning early conversations into clear requirements, useful scope, and a product people can put to work.',
   },
+
   {
     title: 'Frontend Engineering',
     copy: 'Building fast, accessible interfaces with deliberate interaction design and resilient component systems.',
   },
+
   {
     title: 'Backend Engineering',
     copy: 'Designing dependable APIs, data models, integrations, and services around real product constraints.',
   },
+
   {
     title: 'Cloud Infrastructure',
     copy: 'Creating practical, observable environments that make deployment routine and operations predictable.',
   },
+
   {
     title: 'Developer Experience',
     copy: 'Improving the path from idea to production through tooling, automation, documentation, and sensible defaults.',
   },
+
   {
     title: 'Architecture & Systems Design',
     copy: "Making technical decisions that balance today's needs with the product's ability to grow and change.",
@@ -134,6 +145,7 @@ export const selectedWork: Project[] = [
     technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Whisper', 'Docker'],
     href: '/work/sonavra',
   },
+
   {
     name: 'Rumble Unified Payment Flow',
     href: '/work/unified-payments',
@@ -157,6 +169,7 @@ export const selectedWork: Project[] = [
       'I led the product engineering work across the experience and platform layers, shaping the AI-assisted workflow, refining the interaction model, and building a dependable foundation for content, data flow, and user guidance.',
     technologies: ['TypeScript', 'Node.js', 'PostgreSQL', 'AI workflows', 'Next.js'],
   },
+
   {
     name: 'Locals',
     category: 'projects.categoryCreator',
@@ -169,6 +182,7 @@ export const selectedWork: Project[] = [
       'I contributed across the product surface and underlying services, helping translate a broad creator vision into a coherent experience while keeping the architecture maintainable as the platform grew.',
     technologies: ['React', 'Next.js', 'TypeScript', 'Subscriptions', 'Realtime'],
   },
+
   {
     name: 'awamo360',
     category: 'projects.categoryBanking',
@@ -180,6 +194,7 @@ export const selectedWork: Project[] = [
       'I worked across frontend and backend layers to support high-impact financial processes, improve operational visibility, and build features that were robust enough for production use under real-world constraints.',
     technologies: ['React', 'NestJS', 'AWS', 'Financial workflows'],
   },
+
   {
     name: 'Formula.Monks Topology',
     category: 'projects.categoryAutomation',
@@ -189,6 +204,7 @@ export const selectedWork: Project[] = [
       'I helped turn operational requirements into a product foundation that balanced usability with architectural discipline, allowing the platform to support real workflows without becoming brittle.',
     technologies: ['React', 'TsED', 'Airtable', 'MongoDB', 'TypeScript'],
   },
+
   {
     name: 'Traccar SaaS',
     category: 'projects.categoryFleet',
@@ -198,6 +214,7 @@ export const selectedWork: Project[] = [
       'I built and maintained product features that improved the management experience and strengthened the platform’s reliability in production, with attention to maintainability and operational clarity.',
     technologies: ['Node.js', 'TypeScript', 'PostgreSQL', 'Tracking', 'SaaS'],
   },
+
   {
     name: 'Sliding Tiles',
     category: 'projects.categoryConsumer',
@@ -207,6 +224,7 @@ export const selectedWork: Project[] = [
       'I shaped the end-to-end product experience and implemented the real-time systems that made multiplayer interaction feel immediate, stable, and easy to support.',
     technologies: ['React', 'WebSockets', 'Real-time', 'Self-hosted'],
   },
+
   {
     name: 'Airtable Client',
     category: 'projects.categoryDeveloper',
@@ -216,6 +234,7 @@ export const selectedWork: Project[] = [
       'I owned the SDK design and implementation, focusing on clarity of use, maintainable abstractions, and a surface that developers could rely on without unnecessary ceremony.',
     technologies: ['TypeScript', 'SDK', 'Developer tooling', 'API client'],
   },
+
   {
     name: 'Dubai Chamber Match',
     category: 'projects.categoryEnterprise',
@@ -225,6 +244,7 @@ export const selectedWork: Project[] = [
       'I contributed to the product implementation and architecture, helping connect business rules, interfaces, and backend logic into a system that was dependable for real use.',
     technologies: ['React', 'Node.js', 'Enterprise', 'Workflow'],
   },
+
   {
     name: 'PIMIS',
     category: 'projects.categoryGovernment',
@@ -234,6 +254,7 @@ export const selectedWork: Project[] = [
       'I worked on the implementation and engineering foundations of a platform that had to balance usability, reliability, and long-term maintainability in a demanding institutional context.',
     technologies: ['TypeScript', 'Node.js', 'Government', 'Systems'],
   },
+
   {
     name: 'PayWay Express',
     category: 'projects.categoryPayment',
@@ -252,30 +273,35 @@ export const openSourceTools: OpenSourceTool[] = [
     type: 'SDK',
     link: '',
   },
+
   {
     name: 'mui-extensions / @infinite-debugger/react-mui',
     description: 'A compact set of MUI-focused extensions for faster UI composition.',
     type: 'Component library',
     link: '',
   },
+
   {
     name: '@infinite-debugger/swagger-to-ts',
     description: 'A utility for turning Swagger schemas into TypeScript interfaces.',
     type: 'Utility',
     link: '',
   },
+
   {
     name: 'infinite-debugger/rmk-utils',
     description: 'A handful of practical helpers for everyday developer tasks.',
     type: 'Utility',
     link: '',
   },
+
   {
     name: 'SVG Map Extra',
     description: 'A small utility for making richer SVG-based map experiences.',
     type: 'Utility',
     link: '',
   },
+
   {
     name: 'cropit contribution',
     description: 'A thoughtful contribution to a project focused on better image cropping flows.',
@@ -298,14 +324,17 @@ export const technologies: TechnologyGroup[] = [
       'Material UI',
     ],
   },
+
   {
     category: 'about.backend',
     items: ['Node.js', 'NestJS', 'Express', 'TsED', 'REST APIs', 'GraphQL', 'C# / .NET', 'Java'],
   },
+
   {
     category: 'about.data',
     items: ['PostgreSQL', 'MongoDB', 'ClickHouse', 'SQL', 'Prisma', 'TypeORM'],
   },
+
   {
     category: 'about.infrastructure',
     items: [
@@ -322,10 +351,12 @@ export const technologies: TechnologyGroup[] = [
       'S3',
     ],
   },
+
   {
     category: 'about.tooling',
     items: ['Git', 'GitHub Actions', 'pnpm', 'npm', 'React Query', 'OpenAPI', 'Swagger'],
   },
+
   {
     category: 'about.quality',
     items: [

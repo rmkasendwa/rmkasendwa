@@ -2,8 +2,10 @@ import { requestLanguage } from '@/i18n/server';
 import { translator } from '@/i18n/translate';
 import NavigationArrow from '../navigation-arrow';
 import Link from 'next/link';
+
 export default async function Credits() {
   const t = translator((await requestLanguage()).initialLocale);
+
   return (
     <main style={{ maxWidth: 720, margin: '80px auto', padding: '24px', lineHeight: 1.8 }}>
       <Link className="detail-nav-link" href="/">
