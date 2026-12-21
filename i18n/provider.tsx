@@ -80,7 +80,15 @@ export function LanguageProvider({
   }, [preference]);
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = 'Ronald M. Kasendwa | ' + translator(locale)('hero.role');
+    // Streamed metadata can arrive after hydration with the server's earlier language.
+    const title = 'Ronald M. Kasendwa | ' + translator(locale)('hero.role');
+    const syncTitle = () => {
+      if (location.pathname === '/' && document.title !== title) document.title = title;
+    };
+    syncTitle();
+    const observer = new MutationObserver(syncTitle);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
   }, [locale]);
   return (
     <Context.Provider value={{ locale, preference, changeLocale, t: translator(locale) }}>
