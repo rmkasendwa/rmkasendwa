@@ -58,7 +58,13 @@ Keep local credentials out of Git.
 | `npm test`                            | Run the catalog checks and language behavior tests            |
 | `npm run build`                       | Produce the Next.js production build                          |
 
-Pull requests and pushes to main run formatting, type checks, tests and the production build.
+After building, run `npm run test:browser` with Google Chrome installed and port 4217
+available. Playwright starts and stops the local production server. The tests cover
+server language negotiation, stored preferences, device language changes and the
+mobile drawer. They stub the optional GitHub activity response and require no tokens.
+
+Pull requests and pushes to main run formatting, type checks, unit tests, the
+production build and the Chrome tests.
 
 ### Where to make changes
 
