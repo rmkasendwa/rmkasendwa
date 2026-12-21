@@ -20,3 +20,5 @@ jobs:
       - name: Test language behavior and translation completeness
         run: npm test
       - run: npm run build
+      - name: Check desktop and mobile language behavior in Chrome
+        run: npm run test:browser
