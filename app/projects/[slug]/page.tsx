@@ -7,16 +7,21 @@ import Link from 'next/link';
 import ProjectMockup from '../../project-mockup';
 import { projectInsights } from '@/content/project-insights';
 import './case-study.css';
+
 const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
 export function generateStaticParams() {
   return selectedWork.map((p) => ({ slug: slugify(p.name) }));
 }
+
 export default async function Project({ params }: { params: Promise<{ slug: string }> }) {
   const t = translator((await requestLanguage()).initialLocale);
   const { slug } = await params;
   const project = selectedWork.find((p) => slugify(p.name) === slug);
   if (!project) notFound();
+
   const insight = projectInsights[project.name];
+
   return (
     <main className="section-wrap project-case">
       <Link className="detail-nav-link" href="/#projects">

@@ -1,13 +1,17 @@
 'use client';
+
 import { useTranslation } from '@/i18n/provider';
+
 export default function AIEngineering() {
   const { t } = useTranslation();
+
   return (
     <section className="reference-section section-wrap" id="ai-engineering">
       <div className="section-heading">
         <h2>{t('ai.title')}</h2>
         <p>{t('ai.intro')}</p>
       </div>
+
       <div className="ai-capabilities">
         <article>
           <svg
@@ -26,6 +30,7 @@ export default function AIEngineering() {
           <h3>{t('ai.application')}</h3>
           <p>{t('ai.integration')}</p>
         </article>
+
         <article>
           <svg
             width="32"
@@ -43,6 +48,7 @@ export default function AIEngineering() {
           <h3>{t('ai.workflows')}</h3>
           <p>{t('ai.agents')}</p>
         </article>
+
         <article>
           <svg
             width="32"
@@ -60,6 +66,7 @@ export default function AIEngineering() {
           <h3>{t('ai.applied')}</h3>
           <p>{t('ai.speech')}</p>
         </article>
+
         <article>
           <svg
             width="32"
@@ -78,6 +85,7 @@ export default function AIEngineering() {
           <p>{t('ai.assisted')}</p>
         </article>
       </div>
+
       <div className="ai-evidence">
         <h3>{t('ai.practice')}</h3>
         <div className="ai-evidence-grid">
@@ -87,10 +95,12 @@ export default function AIEngineering() {
             </h4>
             <p>{t('ai.audio')}</p>
           </article>
+
           <article>
             <h4>Aktindsigt</h4>
             <p>{t('ai.legal')}</p>
           </article>
+
           <article>
             <h4>
               <a
@@ -103,6 +113,7 @@ export default function AIEngineering() {
             </h4>
             <p>{t('ai.experiments')}</p>
           </article>
+
           <article>
             <h4>
               <a
@@ -117,6 +128,7 @@ export default function AIEngineering() {
           </article>
         </div>
       </div>
+
       <div className="skill-tags ai-tools">
         {[
           'OpenAI',

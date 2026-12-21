@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 type ThemePreference = 'light' | 'system' | 'dark';
+
 const themeCookieMaxAge = 60 * 60 * 24 * 365;
 
 const themes: Array<{
@@ -24,6 +25,7 @@ const themes: Array<{
       </svg>
     ),
   },
+
   {
     value: 'system',
     label: 'Use system theme',
@@ -34,6 +36,7 @@ const themes: Array<{
       </svg>
     ),
   },
+
   {
     value: 'dark',
     label: 'Use dark theme',
@@ -75,6 +78,7 @@ export function ThemeControl({
     const initial =
       stored === 'light' || stored === 'dark' || stored === 'system' ? stored : initialPreference;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
+
     const handleSystemChange = () => {
       if (document.documentElement.dataset.themePreference === 'system') {
         applyTheme('system');

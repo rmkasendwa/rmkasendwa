@@ -3,6 +3,7 @@ import { useTranslation } from '@/i18n/provider';
 import LanguageFlag from './language-flag';
 import { useTheme } from '@/hooks/use-theme';
 import { sections, useNavigation } from '@/hooks/use-navigation';
+
 const languages = [
   { id: 'en', name: 'English' },
   { id: 'fr', name: 'Français' },
@@ -11,8 +12,10 @@ const languages = [
   { id: 'da', name: 'Dansk' },
   { id: 'sv', name: 'Svenska' },
 ] as const;
+
 function LanguageOptions({ onSelect }: { onSelect?: () => void }) {
   const { t, preference, changeLocale } = useTranslation();
+
   return (
     <>
       {' '}
@@ -52,8 +55,10 @@ function LanguageOptions({ onSelect }: { onSelect?: () => void }) {
     </>
   );
 }
+
 function NavigationLinks({ active, onClick }: { active: string; onClick?: () => void }) {
   const { t } = useTranslation();
+
   return sections.map((id) => (
     <a
       key={id}
@@ -65,6 +70,7 @@ function NavigationLinks({ active, onClick }: { active: string; onClick?: () => 
     </a>
   ));
 }
+
 export default function Header({
   drawerOpen,
   setDrawerOpen,
@@ -76,29 +82,40 @@ export default function Header({
   const { theme, toggleTheme } = useTheme();
   const drawerRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
+
   const closeDrawer = () => drawerRef.current?.close();
+
   useEffect(() => {
     const desktop = matchMedia('(min-width: 901px)');
+
     const close = () => {
       if (desktop.matches) drawerRef.current?.close();
     };
+
     desktop.addEventListener('change', close);
+
     return () => desktop.removeEventListener('change', close);
   }, []);
+
   useEffect(() => {
     if (!drawerOpen) return;
+
     const root = document.documentElement;
     const previous = root.style.overflow;
     const previousBody = document.body.style.overflow;
+
     root.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+
     return () => {
       root.style.overflow = previous;
       document.body.style.overflow = previousBody;
     };
   }, [drawerOpen]);
+
   const { locale, t } = useTranslation();
   const [languageOpen, setLanguageOpen] = useState(false);
+
   return (
     <>
       <a className="skip-link" href="#home">
@@ -120,6 +137,7 @@ export default function Header({
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
+
           <div
             className="language-picker"
             onBlur={(e) => {
@@ -171,6 +189,7 @@ export default function Header({
             {t('navigation.talk')}
           </a>
         </div>
+
         <button
           ref={menuRef}
           type="button"
@@ -198,6 +217,7 @@ export default function Header({
           </svg>
         </button>
       </header>
+
       <dialog
         ref={drawerRef}
         id="mobile-navigation"
@@ -210,6 +230,7 @@ export default function Header({
         onClick={(e) => {
           if (e.target === e.currentTarget) {
             const r = e.currentTarget.getBoundingClientRect();
+
             if (
               e.clientX < r.left ||
               e.clientX > r.right ||
@@ -253,6 +274,7 @@ export default function Header({
               <span>{theme === 'dark' ? '☾' : '☀'}</span>
             </span>
           </button>
+
           <details className="drawer-language">
             <summary>
               <LanguageFlag locale={locale} />

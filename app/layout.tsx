@@ -4,10 +4,12 @@ import type { Metadata, Viewport } from 'next';
 import './reference.css';
 
 const siteUrl = 'https://rmkasendwa.com';
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = translator((await requestLanguage()).initialLocale);
   const description = t('hero.description');
   const title = 'Ronald M. Kasendwa | ' + t('hero.role');
+
   return {
     icons: {
       icon: { url: '/api/profile-icon', type: 'image/svg+xml' },
@@ -47,7 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   };
 }
+
 export const viewport: Viewport = { themeColor: '#080b16' };
+
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang={(await requestLanguage()).initialLocale} suppressHydrationWarning>

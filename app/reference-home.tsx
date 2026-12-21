@@ -1,4 +1,5 @@
 'use client';
+
 import { useState } from 'react';
 import './hero-polish.css';
 import { LanguageProvider, useTranslation, type InitialLanguage } from '@/i18n/provider';
@@ -17,6 +18,7 @@ import Projects from '@/components/sections/projects';
 import Milestones from '@/components/sections/milestones';
 import Notes from '@/components/sections/notes';
 import Contact from '@/components/sections/contact';
+
 export default function Home(props: InitialLanguage) {
   return (
     <LanguageProvider {...props}>
@@ -24,10 +26,13 @@ export default function Home(props: InitialLanguage) {
     </LanguageProvider>
   );
 }
+
 function Portfolio() {
   useScrollReveal();
+
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { t } = useTranslation();
+
   return (
     <>
       <Header drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />

@@ -1,8 +1,10 @@
 'use client';
+
 import { useTranslation } from '@/i18n/provider';
 import Link from 'next/link';
 import ProjectMockup from './project-mockup';
 import './portfolio-extras.css';
+
 const products = [
   {
     name: 'Market Intel',
@@ -16,6 +18,7 @@ const products = [
     description: 'products.globe' as const,
   },
 ] as const;
+
 export default function PortfolioExtras() {
   const { t } = useTranslation();
   const engagements = [
@@ -23,6 +26,7 @@ export default function PortfolioExtras() {
     [t('products.development'), t('products.idea')],
     [t('products.consulting'), t('products.architecture')],
   ];
+
   return (
     <>
       <section className="reference-section section-wrap" id="independent-products">
@@ -30,6 +34,7 @@ export default function PortfolioExtras() {
           <h2>{t('products.title')}</h2>
           <p>{t('products.intro')}</p>
         </div>
+
         <div className="portfolio-spotlight">
           {products.map((p) => (
             <article key={p.name}>
@@ -45,6 +50,7 @@ export default function PortfolioExtras() {
           ))}
         </div>
       </section>
+
       <section className="reference-section section-wrap" id="engagements">
         <div className="section-heading">
           <h2>{t('products.build')}</h2>

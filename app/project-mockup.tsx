@@ -1,4 +1,5 @@
 import DistinctWorkspace from './workspace-preview';
+
 const accents: Record<string, string> = {
   Sonavra: '#6855ce',
   'Rumble Unified Payment Flow': '#68a72c',
@@ -24,6 +25,7 @@ const accents: Record<string, string> = {
   'Axios API Adapter': '#7664d9',
   'cropit contribution': '#b35f83',
 };
+
 export default function ProjectMockup({ name, label }: { name: string; label: string }) {
   const images: Record<string, string> = {
     Sonavra: 'sonavra',
@@ -39,6 +41,7 @@ export default function ProjectMockup({ name, label }: { name: string; label: st
     'airtable-client': 'airtable-client',
   };
   const image = images[name];
+
   if (image)
     return (
       <div className="product-art" style={{ padding: 0, background: 'transparent' }}>
@@ -51,6 +54,7 @@ export default function ProjectMockup({ name, label }: { name: string; label: st
         />
       </div>
     );
+
   return <IllustrativeDashboard label={label} name={name} accent={accents[name] ?? '#6855ce'} />;
 }
 
@@ -92,6 +96,7 @@ function IllustrativeDashboard({
     ink = dark ? '#e7eef9' : '#24334b',
     muted = dark ? '#9cacc4' : '#66768d',
     line = dark ? '#34435b' : '#dce4ee';
+
   return (
     <div className="product-art" style={{ padding: 0, background: 'transparent' }}>
       <svg

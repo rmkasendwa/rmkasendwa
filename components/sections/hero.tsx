@@ -1,9 +1,12 @@
 import { useTranslation } from '@/i18n/provider';
 import Image from 'next/image';
 import { contact } from '@/content/profile';
+
 const resume = 'https://drive.google.com/file/d/1cLoltLQBoGfKqyHL9CoLE6y1Hg8_jTJZ/view?usp=sharing';
+
 export default function Hero() {
   const { t } = useTranslation();
+
   return (
     <>
       {' '}
@@ -28,6 +31,7 @@ export default function Hero() {
               {t('hero.projects')}{' '}
             </a>
           </div>
+
           <div className="hero-socials">
             <a href={contact.github} target="_blank" rel="noopener noreferrer">
               <svg
@@ -41,6 +45,7 @@ export default function Hero() {
               </svg>
               GitHub
             </a>
+
             <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
               <svg
                 width="18"
@@ -53,6 +58,7 @@ export default function Hero() {
               </svg>
               LinkedIn
             </a>
+
             <a href={contact.email}>
               <svg
                 width="18"
@@ -70,6 +76,7 @@ export default function Hero() {
             </a>
           </div>
         </div>
+
         <div className="hero-portrait-group">
           <div className="portrait-wrap">
             <img
@@ -79,6 +86,7 @@ export default function Hero() {
               height="400"
             />
           </div>
+
           <div className="hero-location">
             <span>
               <svg
@@ -104,10 +112,12 @@ export default function Hero() {
           <strong>{t('hero.years')}</strong>
           <span>{t('hero.engineering')}</span>
         </div>
+
         <div>
           <strong>{t('hero.global')}</strong>
           <span>{t('hero.teams')}</span>
         </div>
+
         <div>
           <strong>{t('hero.endToEnd')}</strong>
           <span>{t('hero.product')}</span>

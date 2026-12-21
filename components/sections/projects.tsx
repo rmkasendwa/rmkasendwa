@@ -3,8 +3,10 @@ import ProjectMockup from '@/app/project-mockup';
 import Link from 'next/link';
 import { selectedWork, openSourceTools } from '@/content/profile';
 import { extraProjects } from '@/content/extraProjects';
+
 export default function Projects() {
   const { t } = useTranslation();
+
   return (
     <section className="reference-section section-wrap" id="projects">
       <div className="section-heading">
@@ -13,6 +15,7 @@ export default function Projects() {
         </h2>
         <p>{t('projects.intro')}</p>
       </div>
+
       <div className="reference-project-grid">
         {selectedWork.slice(0, 5).map((project) => (
           <article className="reference-project" key={project.name}>
@@ -22,6 +25,7 @@ export default function Projects() {
                 label={t('projects.image', { name: project.name })}
               />
             </div>
+
             <div className="project-details">
               <div className="project-category-line">{t(project.category)}</div>
               <h3>{project.name}</h3>
@@ -31,6 +35,7 @@ export default function Projects() {
                   <li key={tag}>{tag}</li>
                 ))}
               </ul>
+
               <Link
                 className="project-action"
                 href={

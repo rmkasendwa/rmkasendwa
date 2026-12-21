@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 export async function GET() {
   const token = process.env.GITHUB_ACTIVITY_TOKEN;
   if (!token) return NextResponse.json({ unavailable: true }, { status: 503 });
+
   try {
     const response = await fetch('https://api.github.com/graphql', {
       method: 'POST',
@@ -14,11 +15,14 @@ export async function GET() {
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) throw new Error('GitHub unavailable');
+
     const payload = await response.json();
     const user = payload.data?.user;
     const collection = user?.contributionsCollection;
+
     if (payload.errors || !collection?.contributionCalendar)
       throw new Error('Invalid GitHub response');
+
     return NextResponse.json(
       {
         calendar: collection.contributionCalendar,

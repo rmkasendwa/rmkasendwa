@@ -13,15 +13,19 @@ test('device languages preserve order and handle regional variants', () => {
   assert.equal(detectLocale([]), 'en');
   assert.equal(detectLocale(['pt-BR']), 'en');
 });
+
 test('server negotiation respects quality and skips unacceptable languages', () => {
   const languages = parseAcceptLanguage('de;q=0,da;q=0.4,sv-SE;q=0.9,fr;q=bogus,en;q=2');
+
   assert.deepEqual(languages, ['sv-SE', 'da']);
   assert.equal(resolveLanguage('auto', languages), 'sv');
 });
+
 test('a valid cookie survives absent or conflicting local storage, including explicit English', () => {
   assert.equal(resolvePreference('fr', null), 'fr');
   assert.equal(resolveLanguage(resolvePreference('en', 'de'), ['es']), 'en');
 });
+
 test('restore legacy storage or return to automatic mode', () => {
   assert.equal(resolvePreference(undefined, 'es'), 'es');
   assert.equal(resolvePreference('invalid', 'da'), 'da');
@@ -29,9 +33,11 @@ test('restore legacy storage or return to automatic mode', () => {
   assert.equal(resolvePreference('auto', 'de'), 'auto');
   assert.equal(resolvePreference(null, null), 'auto');
 });
+
 test('missing messages fall back to English and interpolation preserves literal values', () => {
   const { projects } = messages.fr;
   const original = projects.image;
+
   try {
     Reflect.deleteProperty(projects, 'image');
     assert.equal(

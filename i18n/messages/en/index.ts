@@ -10,6 +10,7 @@ import contact from './contact';
 import ai from './ai';
 import products from './products';
 import activity from './activity';
+
 export default {
   navigation,
   hero,

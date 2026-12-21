@@ -1,7 +1,9 @@
 import { useTranslation } from '@/i18n/provider';
 import { milestones } from '@/content/milestones';
+
 export default function Milestones() {
   const { t } = useTranslation();
+
   return (
     <section className="reference-section section-wrap" id="milestones">
       <div className="section-heading milestone-heading">
