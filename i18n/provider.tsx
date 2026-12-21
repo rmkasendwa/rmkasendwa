@@ -64,6 +64,7 @@ export function LanguageProvider({
     }
     const next = resolvePreference(initialPreference === 'auto' ? null : initialPreference, stored);
     if (next !== 'auto') changeLocale(next);
+    else setLocale(resolveLanguage('auto', navigator.languages));
     const sync = (event: StorageEvent) => {
       if (event.key === languageKey || event.key === null)
         changeLocale(resolvePreference(null, event.newValue));
@@ -74,7 +75,6 @@ export function LanguageProvider({
   useEffect(() => {
     if (preference !== 'auto') return;
     const sync = () => setLocale(resolveLanguage('auto', navigator.languages));
-    sync();
     window.addEventListener('languagechange', sync);
     return () => window.removeEventListener('languagechange', sync);
   }, [preference]);
