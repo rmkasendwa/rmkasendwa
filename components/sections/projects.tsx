@@ -23,7 +23,7 @@ export default function Projects() {
               />
             </div>
             <div className="project-details">
-              <div className="project-category-line">{project.category}</div>
+              <div className="project-category-line">{t(project.category)}</div>
               <h3>{project.name}</h3>
               <p>{project.description}</p>
               <ul>

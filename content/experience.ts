@@ -2,7 +2,7 @@ type ExperienceEntry = {
   role: string;
   company: string;
   period: string;
-  type?: string;
+  type?: 'experience.concurrent' | 'experience.contract';
   logo?: string;
   logoWidth?: number;
   description: string;
@@ -28,7 +28,7 @@ export const experience: ExperienceEntry[] = [
     role: 'Full-Stack Engineer',
     company: 'Tensora / Patrol',
     period: '2025',
-    type: 'Concurrent engagement',
+    type: 'experience.concurrent',
     logo: 'tensora.svg',
     logoWidth: 183,
     description: 'Built data-driven products for Bittensor network and staking workflows.',
@@ -42,7 +42,7 @@ export const experience: ExperienceEntry[] = [
     role: 'Full-Stack Developer',
     company: 'PayWay Uganda',
     period: '2025',
-    type: 'Concurrent engagement',
+    type: 'experience.concurrent',
     logo: 'payway.png',
     logoWidth: 125,
     description: 'Developed and supported PayWay Express payment and transaction workflows.',
@@ -71,7 +71,7 @@ export const experience: ExperienceEntry[] = [
     logo: 'theoremone.svg',
     logoWidth: 184,
     period: 'Oct 2021 – 2024',
-    type: 'Concurrent engagement',
+    type: 'experience.concurrent',
     description: 'Evaluated engineering candidates through practical technical assessments.',
     contributions: ['Reviewed candidate code, problem-solving approaches and maintainability.'],
     tags: ['Code review', 'Technical assessment'],
@@ -94,7 +94,7 @@ export const experience: ExperienceEntry[] = [
     role: 'Senior Frontend Developer',
     company: 'Xische & Co',
     period: 'Aug – Sep 2021',
-    type: 'Contract',
+    type: 'experience.contract',
     description: 'Short-term frontend development engagement.',
     contributions: [],
     tags: [],

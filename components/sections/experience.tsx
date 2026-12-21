@@ -16,7 +16,7 @@ export default function Experience() {
           <article key={job.company} className="experience-entry">
             <div className="experience-meta">
               <span className="experience-period">{job.period}</span>
-              {job.type && <small>{job.type}</small>}
+              {job.type && <small>{t(job.type)}</small>}
             </div>
             <div className="experience-body">
               <div className="experience-role-heading">
@@ -83,11 +83,7 @@ export default function Experience() {
       </div>
       <div className="experience-consulting">
         <h3>{t('experience.consulting')}</h3>
-        <p>
-          Alongside my professional roles, I develop independent products and client solutions,
-          including AI-assisted document workflows for Skattebasserne, developer tooling and
-          self-hosted applications.
-        </p>
+        <p>{t('experience.independent')}</p>
         <a href="#projects">{t('experience.explore')}</a>
       </div>
     </section>

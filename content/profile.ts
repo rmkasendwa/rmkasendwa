@@ -1,3 +1,4 @@
+import type { Key } from '@/i18n/translate';
 export interface Principle {
   number: string;
   title: string;
@@ -11,7 +12,7 @@ export interface Capability {
 
 export interface Project {
   name: string;
-  category: string;
+  category: Extract<Key, `projects.category${string}`>;
   description: string;
   contribution: string;
   technologies: string[];
@@ -29,7 +30,7 @@ export interface OpenSourceTool {
 }
 
 export interface TechnologyGroup {
-  category: string;
+  category: Extract<Key, `about.${string}`>;
   items: string[];
 }
 
@@ -125,7 +126,7 @@ export const capabilities: Capability[] = [
 export const selectedWork: Project[] = [
   {
     name: 'Sonavra',
-    category: 'Open-source · Audio infrastructure',
+    category: 'projects.categoryAudio',
     description:
       'A self-hosted transcription workspace built around private object storage, durable background processing, and an independently operated speech-to-text pipeline.',
     contribution:
@@ -136,7 +137,7 @@ export const selectedWork: Project[] = [
   {
     name: 'Rumble Unified Payment Flow',
     href: '/work/unified-payments',
-    category: 'Payments · Professional work',
+    category: 'projects.categoryPayments',
     description:
       'A unified checkout experience spanning plan selection, billing details, promotional codes, saved cards, new cards, and digital wallets.',
     contribution:
@@ -146,7 +147,7 @@ export const selectedWork: Project[] = [
 
   {
     name: 'Skattebasserne',
-    category: 'AI Platform',
+    category: 'projects.categoryAi',
     image: '/images/projects/skattebasserne-placeholder.webp',
     imageAlt: 'Browser-style preview of the Skattebasserne AI tax guidance workflow.',
     featured: true,
@@ -158,7 +159,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'Locals',
-    category: 'Creator Platform',
+    category: 'projects.categoryCreator',
     image: '/images/projects/locals-placeholder.webp',
     imageAlt: 'Browser-style preview of a creator publishing and community platform.',
     featured: true,
@@ -170,7 +171,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'awamo360',
-    category: 'Core Banking',
+    category: 'projects.categoryBanking',
     image: '/images/projects/awamo360-placeholder.webp',
     imageAlt: 'Compact product screenshot preview for a core banking operations platform.',
     description:
@@ -181,7 +182,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'Formula.Monks Topology',
-    category: 'Automation Platform',
+    category: 'projects.categoryAutomation',
     description:
       'An automation platform for coordinating work across teams, processes, and operational systems. It helps organizations reduce handoff friction and make recurring tasks easier to manage and observe.',
     contribution:
@@ -190,7 +191,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'Traccar SaaS',
-    category: 'Fleet Management',
+    category: 'projects.categoryFleet',
     description:
       'A fleet management platform that gives operators visibility into vehicle activity, tracking, and operational oversight. It serves businesses that need dependable monitoring and straightforward reporting in day-to-day operations.',
     contribution:
@@ -199,7 +200,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'Sliding Tiles',
-    category: 'Consumer Product',
+    category: 'projects.categoryConsumer',
     description:
       'A consumer puzzle game designed for quick, social play and repeat sessions. It serves players who want a simple experience that still feels polished, responsive, and enjoyable over time.',
     contribution:
@@ -208,7 +209,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'Airtable Client',
-    category: 'Developer Platform',
+    category: 'projects.categoryDeveloper',
     description:
       'A developer-facing client for working with Airtable data in a predictable and typed way. It serves engineers who want a lighter integration path for internal tools and automation work.',
     contribution:
@@ -217,7 +218,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'Dubai Chamber Match',
-    category: 'Enterprise Platform',
+    category: 'projects.categoryEnterprise',
     description:
       'An enterprise platform for connecting businesses with relevant opportunities, services, and institutional relationships. It supports a structured matching process that needs strong data handling and careful workflow design.',
     contribution:
@@ -226,7 +227,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'PIMIS',
-    category: 'Government Platform',
+    category: 'projects.categoryGovernment',
     description:
       'A government platform for the National Information Technology Authority Uganda, built to support structured information management and operational workflows. It serves public-sector stakeholders who need dependable, auditable systems rather than experimental tooling.',
     contribution:
@@ -235,7 +236,7 @@ export const selectedWork: Project[] = [
   },
   {
     name: 'PayWay Express',
-    category: 'Payment Platform',
+    category: 'projects.categoryPayment',
     description:
       'A production payment platform that streamlines payment processing and operational workflows for merchants and businesses. It supports day-to-day financial operations with a focus on reliability, authorization handling, and predictable service behavior.',
     contribution:
@@ -285,7 +286,7 @@ export const openSourceTools: OpenSourceTool[] = [
 
 export const technologies: TechnologyGroup[] = [
   {
-    category: 'Frontend',
+    category: 'about.frontend',
     items: [
       'TypeScript',
       'JavaScript',
@@ -298,15 +299,15 @@ export const technologies: TechnologyGroup[] = [
     ],
   },
   {
-    category: 'Backend',
+    category: 'about.backend',
     items: ['Node.js', 'NestJS', 'Express', 'TsED', 'REST APIs', 'GraphQL', 'C# / .NET', 'Java'],
   },
   {
-    category: 'Data',
+    category: 'about.data',
     items: ['PostgreSQL', 'MongoDB', 'ClickHouse', 'SQL', 'Prisma', 'TypeORM'],
   },
   {
-    category: 'Infrastructure',
+    category: 'about.infrastructure',
     items: [
       'AWS',
       'Docker',
@@ -322,11 +323,11 @@ export const technologies: TechnologyGroup[] = [
     ],
   },
   {
-    category: 'Tooling',
+    category: 'about.tooling',
     items: ['Git', 'GitHub Actions', 'pnpm', 'npm', 'React Query', 'OpenAPI', 'Swagger'],
   },
   {
-    category: 'Testing & Quality',
+    category: 'about.quality',
     items: [
       'Jest',
       'Playwright',

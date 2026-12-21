@@ -22,7 +22,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       <Link className="detail-nav-link" href="/#projects">
         <NavigationArrow /> {t('projects.all')}
       </Link>
-      <p className="project-category-line">{project.category}</p>
+      <p className="project-category-line">{t(project.category)}</p>
       <h1>{project.name}</h1>
       <p className="case-lead">{project.description}</p>
       <div className="case-preview">

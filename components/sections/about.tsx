@@ -81,18 +81,7 @@ export default function About() {
       <div className="skills-grid">
         {technologies.map((group) => (
           <article key={group.category}>
-            <h4>
-              {(
-                {
-                  Frontend: t('about.frontend'),
-                  Backend: t('about.backend'),
-                  Data: t('about.data'),
-                  Infrastructure: t('about.infrastructure'),
-                  Tooling: t('about.tooling'),
-                  'Testing & Quality': t('about.quality'),
-                } as Record<string, string>
-              )[group.category] || group.category}
-            </h4>
+            <h4>{t(group.category)}</h4>
             <div className="skill-tags">
               {group.items.map((item) => (
                 <span key={item}>{item}</span>
