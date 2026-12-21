@@ -17,7 +17,10 @@ export default function Projects() {
         {selectedWork.slice(0, 5).map((project) => (
           <article className="reference-project" key={project.name}>
             <div className="project-preview">
-              <ProjectMockup name={project.name} />
+              <ProjectMockup
+                name={project.name}
+                label={t('projects.image', { name: project.name })}
+              />
             </div>
             <div className="project-details">
               <div className="project-category-line">{project.category}</div>
@@ -45,21 +48,24 @@ export default function Projects() {
       <div className="more-projects">
         {selectedWork.slice(5).map((p) => (
           <Link key={p.name} href={`/projects/${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
-            <ProjectMockup name={p.name} />
+            <ProjectMockup name={p.name} label={t('projects.image', { name: p.name })} />
             <strong>{p.name}</strong>
             <span>{p.description}</span>
           </Link>
         ))}
         {extraProjects.map((project) => (
           <a href={project.href} key={project.name} target="_blank" rel="noopener noreferrer">
-            <ProjectMockup name={project.name} />
+            <ProjectMockup
+              name={project.name}
+              label={t('projects.image', { name: project.name })}
+            />
             <strong>{project.name}</strong>
             <span>{project.detail}</span>
           </a>
         ))}
         {openSourceTools.map((tool) => (
           <div key={tool.name}>
-            <ProjectMockup name={tool.name} />
+            <ProjectMockup name={tool.name} label={t('projects.image', { name: tool.name })} />
             <strong>{tool.name}</strong>
             <span>{tool.description}</span>
           </div>

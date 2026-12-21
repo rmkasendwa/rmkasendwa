@@ -1,3 +1,5 @@
+import { requestLanguage } from '@/i18n/server';
+import { translator } from '@/i18n/translate';
 import NavigationArrow from '../../navigation-arrow';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -27,11 +29,12 @@ const decisions = [
   },
 ];
 
-export default function SonavraCaseStudy() {
+export default async function SonavraCaseStudy() {
+  const t = translator((await requestLanguage()).initialLocale);
   return (
     <main className="case-study page-shell">
       <Link className="case-study-back" href="/#projects">
-        <NavigationArrow /> Back to selected work
+        <NavigationArrow /> {t('navigation.work')}
       </Link>
       <p className="eyebrow">Independent product · Open source</p>
       <h1>
@@ -91,14 +94,14 @@ export default function SonavraCaseStudy() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Explore the source on GitHub
+          {t('navigation.source')}
         </a>
       </section>
       <footer className="case-study-footer">
         <Link className="detail-nav-link" href="/#projects">
-          <NavigationArrow /> All selected work
+          <NavigationArrow /> {t('navigation.selected')}
         </Link>
-        <a href="mailto:kasendwaronald@gmail.com">Discuss a project</a>
+        <a href="mailto:kasendwaronald@gmail.com">{t('navigation.discuss')}</a>
       </footer>
     </main>
   );

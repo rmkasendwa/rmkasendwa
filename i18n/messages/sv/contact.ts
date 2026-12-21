@@ -1,4 +1,6 @@
 export default {
+  invalid: 'Ange en giltig e-postadress.',
+  required: 'Fyll i det här fältet.',
   title: 'Redo att ta din digitala närvaro till nästa nivå?',
   intro: 'Kontakta mig så pratar vi om hur jag kan hjälpa dig att nå dina mål.',
   sent: 'Meddelande skickat!',

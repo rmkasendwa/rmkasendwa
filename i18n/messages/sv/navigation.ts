@@ -1,4 +1,12 @@
 export default {
+  model: 'Originalmodell',
+  planet: 'Stiliserad planet',
+  assets: 'Källor',
+  source: 'Visa koden på GitHub',
+  discuss: 'Diskutera ett projekt',
+  selected: 'Alla utvalda projekt',
+  work: 'Tillbaka till utvalda projekt',
+  back: 'Tillbaka till portföljen',
   home: 'Hem',
   about: 'Om mig',
   experience: 'Erfarenhet',

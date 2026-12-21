@@ -1,4 +1,5 @@
 export default {
+  image: '{name} — illustrative product preview',
   intro: 'Selected products, engineering contributions and experiments.',
   details: 'View details',
   recent: 'A small selection of recent projects',

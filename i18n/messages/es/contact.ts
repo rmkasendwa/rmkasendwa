@@ -1,4 +1,6 @@
 export default {
+  invalid: 'Introduce un correo válido.',
+  required: 'Completa este campo.',
   title: '¿Listo para llevar tu presencia digital al siguiente nivel?',
   intro: 'Contáctame y hablemos de cómo alcanzar tus objetivos.',
   sent: '¡Mensaje enviado!',

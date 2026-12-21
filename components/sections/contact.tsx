@@ -15,6 +15,18 @@ export default function Contact() {
         </div>
         <form
           className="contact-panel"
+          onInput={(e) => {
+            const field = e.target;
+            if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)
+              field.setCustomValidity('');
+          }}
+          onInvalid={(e) => {
+            const field = e.target;
+            if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)
+              field.setCustomValidity(
+                field.validity.valueMissing ? t('contact.required') : t('contact.invalid'),
+              );
+          }}
           onSubmit={async (e) => {
             e.preventDefault();
             setBusy(true);

@@ -1,4 +1,12 @@
 export default {
+  model: 'Originalmodell',
+  planet: 'Stilisierter Planet',
+  assets: 'Bildnachweise',
+  source: 'Quellcode auf GitHub ansehen',
+  discuss: 'Projekt besprechen',
+  selected: 'Alle ausgewählten Projekte',
+  work: 'Zurück zur Projektauswahl',
+  back: 'Zurück zum Portfolio',
   home: 'Startseite',
   about: 'Über mich',
   experience: 'Erfahrung',

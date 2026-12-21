@@ -36,13 +36,14 @@ function Portfolio() {
         <About />
         <Experience />
         <Education />
-        <Projects /> <AIEngineering />
+        <Projects />
+        <AIEngineering />
         <PortfolioExtras />
         <GithubActivity />
         <Milestones />
         <Notes />
         <Contact />
-      </main>{' '}
+      </main>
       <ScrollToTop drawerOpen={drawerOpen} label={t('navigation.top')} />
       <Footer />
     </>

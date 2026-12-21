@@ -24,7 +24,7 @@ const accents: Record<string, string> = {
   'Axios API Adapter': '#7664d9',
   'cropit contribution': '#b35f83',
 };
-export default function ProjectMockup({ name }: { name: string }) {
+export default function ProjectMockup({ name, label }: { name: string; label: string }) {
   const images: Record<string, string> = {
     Sonavra: 'sonavra',
     Skattebasserne: 'skattebasserne',
@@ -44,17 +44,25 @@ export default function ProjectMockup({ name }: { name: string }) {
       <div className="product-art" style={{ padding: 0, background: 'transparent' }}>
         <img
           src={'/projects/' + image + '.webp'}
-          alt={name + ' — illustrative product preview'}
+          alt={label}
           width={750}
           height={490}
           style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
         />
       </div>
     );
-  return <IllustrativeDashboard name={name} accent={accents[name] ?? '#6855ce'} />;
+  return <IllustrativeDashboard label={label} name={name} accent={accents[name] ?? '#6855ce'} />;
 }
 
-function IllustrativeDashboard({ name, accent }: { name: string; accent: string }) {
+function IllustrativeDashboard({
+  name,
+  accent,
+  label,
+}: {
+  name: string;
+  label: string;
+  accent: string;
+}) {
   const kind =
     name === 'SVG Map Extra'
       ? 'world'
@@ -89,7 +97,7 @@ function IllustrativeDashboard({ name, accent }: { name: string; accent: string 
       <svg
         viewBox="0 0 750 490"
         role="img"
-        aria-label={name + ' — illustrative product preview'}
+        aria-label={label}
         style={{ display: 'block', width: '100%', height: '100%', maxHeight: '100%' }}
         fontFamily="Arial, sans-serif"
       >

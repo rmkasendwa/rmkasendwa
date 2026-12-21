@@ -82,7 +82,7 @@ export default function Experience() {
         ))}
       </div>
       <div className="experience-consulting">
-        <h3>Independent engineering &amp; consulting</h3>
+        <h3>{t('experience.consulting')}</h3>
         <p>
           Alongside my professional roles, I develop independent products and client solutions,
           including AI-assisted document workflows for Skattebasserne, developer tooling and

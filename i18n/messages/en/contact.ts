@@ -1,4 +1,6 @@
 export default {
+  invalid: 'Enter a valid email address.',
+  required: 'Please fill out this field.',
   title: 'Ready to take your digital presence to the next level?',
   intro: 'Reach out to me today and let’s discuss how I can help you achieve your goals.',
   sent: 'Message sent!',

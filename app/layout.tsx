@@ -4,12 +4,10 @@ import type { Metadata, Viewport } from 'next';
 import './reference.css';
 
 const siteUrl = 'https://rmkasendwa.com';
-const description =
-  'Ronald M. Kasendwa is a senior full-stack and product engineer based in Kampala, Uganda. Explore his experience in software products, applied AI, LLM integration and intelligent automation.';
-
 export async function generateMetadata(): Promise<Metadata> {
-  const title =
-    'Ronald M. Kasendwa | ' + translator((await requestLanguage()).initialLocale)('hero.role');
+  const t = translator((await requestLanguage()).initialLocale);
+  const description = t('hero.description');
+  const title = 'Ronald M. Kasendwa | ' + t('hero.role');
   return {
     icons: {
       icon: { url: '/api/profile-icon', type: 'image/svg+xml' },

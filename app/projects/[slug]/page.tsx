@@ -26,7 +26,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       <h1>{project.name}</h1>
       <p className="case-lead">{project.description}</p>
       <div className="case-preview">
-        <ProjectMockup name={project.name} />
+        <ProjectMockup name={project.name} label={t('projects.image', { name: project.name })} />
         <small>{t('projects.preview')}</small>
       </div>
       {insight && (

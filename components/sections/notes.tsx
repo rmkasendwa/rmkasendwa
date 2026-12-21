@@ -9,10 +9,10 @@ export default function Notes() {
         <p>{t('notes.intro')}</p>
       </div>
       <div className="portfolio-engagements">
-        {['Background Job Design', 'Beyond Checkout', 'Workflow Automation'].map((title, i) => (
+        {[t('notes.jobs'), t('notes.checkout'), t('notes.workflow')].map((title, i) => (
           <article key={title}>
             <h3>{title}</h3>
-            <p>{['Architecture', 'Payments', 'Product engineering'][i]}</p>
+            <p>{[t('notes.architecture'), t('notes.payments'), t('notes.product')][i]}</p>
             <Link href={'/notes#note-' + (i + 1)}>{t('notes.read')}</Link>
           </article>
         ))}

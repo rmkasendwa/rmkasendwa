@@ -1,4 +1,6 @@
 export default {
+  description:
+    'Ronald M. Kasendwa ist Senior Full-Stack- und Produktingenieur in Kampala, Uganda. Entdecken Sie seine Erfahrung mit Softwareprodukten, angewandter KI, LLM-Integration und intelligenter Automatisierung.',
   availability: 'Offen für globale Möglichkeiten',
   role: 'Senior Full-Stack- und Produktingenieur',
   summary:

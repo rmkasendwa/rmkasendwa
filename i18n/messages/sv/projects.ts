@@ -1,4 +1,5 @@
 export default {
+  image: '{name} — illustrativ produktvy',
   intro: 'Utvalda produkter, tekniska bidrag och experiment.',
   details: 'Visa detaljer',
   recent: 'Ett litet urval av aktuella projekt',

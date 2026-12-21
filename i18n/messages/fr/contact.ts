@@ -1,4 +1,6 @@
 export default {
+  invalid: 'Saisissez une adresse e-mail valide.',
+  required: 'Veuillez remplir ce champ.',
   title: 'Prêt à faire passer votre présence numérique au niveau supérieur ?',
   intro: 'Contactez-moi et discutons de vos objectifs.',
   sent: 'Message envoyé !',

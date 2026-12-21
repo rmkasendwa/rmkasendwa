@@ -1,4 +1,6 @@
 export default {
+  invalid: 'Indtast en gyldig e-mailadresse.',
+  required: 'Udfyld dette felt.',
   title: 'Klar til at løfte din digitale tilstedeværelse?',
   intro: 'Kontakt mig, så vi kan tale om, hvordan jeg kan hjælpe dig med at nå dine mål.',
   sent: 'Besked sendt!',
