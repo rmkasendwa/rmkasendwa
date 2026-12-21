@@ -1,4 +1,6 @@
 'use client';
+import { useTranslation } from '@/i18n/provider';
+
 import { useEffect, useState } from 'react';
 import './github-activity.css';
 
@@ -8,9 +10,9 @@ type Activity = {
   repositories: number;
   pullRequests: number;
 };
-type Translate = (en: string, fr: string, de: string, es: string, da: string, sv: string) => string;
 
-export default function GithubActivity({ tr }: { tr: Translate }) {
+export default function GithubActivity() {
+  const { t } = useTranslation();
   const [activity, setActivity] = useState<Activity | null>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -29,66 +31,21 @@ export default function GithubActivity({ tr }: { tr: Translate }) {
   return (
     <section className="reference-section section-wrap" id="engineering-activity">
       <div className="section-heading">
-        <h2>
-          {tr(
-            'Always building.',
-            'Toujours en création.',
-            'Immer am Entwickeln.',
-            'Siempre creando.',
-            'Altid i gang med at bygge.',
-            'Bygger alltid.',
-          )}
-        </h2>
-        <p>
-          {tr(
-            'Open source, independent products and continuous experimentation.',
-            'Open source, produits indépendants et expérimentation continue.',
-            'Open Source, eigene Produkte und kontinuierliche Experimente.',
-            'Código abierto, productos independientes y experimentación continua.',
-            'Open source, selvstændige produkter og løbende eksperimenter.',
-            'Öppen källkod, egna produkter och ständiga experiment.',
-          )}
-        </p>
+        <h2>{t('activity.title')}</h2>
+        <p>{t('activity.intro')}</p>
       </div>
       <div className="github-activity-panel">
         <div className="github-activity-header">
           <strong>GitHub · @rmkasendwa</strong>
           <a href="https://github.com/rmkasendwa" target="_blank" rel="noopener noreferrer">
-            {tr(
-              'View profile',
-              'Voir le profil',
-              'Profil ansehen',
-              'Ver perfil',
-              'Se profil',
-              'Visa profil',
-            )}
+            {t('activity.profile')}
           </a>
         </div>
         <>
           <div className="github-activity-stats">
             {[
-              [
-                activity.calendar.totalContributions,
-                tr(
-                  'Contributions',
-                  'Contributions',
-                  'Beiträge',
-                  'Contribuciones',
-                  'Bidrag',
-                  'Bidrag',
-                ),
-              ],
-              [
-                activity.repositories,
-                tr(
-                  'Public repositories',
-                  'Dépôts publics',
-                  'Öffentliche Repositories',
-                  'Repositorios públicos',
-                  'Offentlige repositories',
-                  'Offentliga repositorier',
-                ),
-              ],
+              [activity.calendar.totalContributions, t('activity.contributions')],
+              [activity.repositories, t('activity.repositories')],
               [activity.pullRequests, 'Pull requests'],
             ].map(([value, label]) => (
               <div key={label}>
@@ -97,11 +54,7 @@ export default function GithubActivity({ tr }: { tr: Translate }) {
               </div>
             ))}
           </div>
-          <div
-            className="github-calendar-scroll"
-            tabIndex={0}
-            aria-label="GitHub contribution calendar"
-          >
+          <div className="github-calendar-scroll" tabIndex={0} aria-label={t('activity.calendar')}>
             <div className="github-calendar">
               {activity.calendar.weeks.map((week, index) => (
                 <div className="github-calendar-week" key={index}>
@@ -119,18 +72,9 @@ export default function GithubActivity({ tr }: { tr: Translate }) {
             </div>
           </div>
           <div className="github-activity-footer">
-            <span>
-              {tr(
-                'Activity over the past year',
-                'Activité sur un an',
-                'Aktivität im letzten Jahr',
-                'Actividad del último año',
-                'Aktivitet det seneste år',
-                'Aktivitet det senaste året',
-              )}
-            </span>
+            <span>{t('activity.year')}</span>
             <span className="github-calendar-legend">
-              {tr('Less', 'Moins', 'Weniger', 'Menos', 'Mindre', 'Mindre')}
+              {t('activity.less')}
               {[
                 'NONE',
                 'FIRST_QUARTILE',
@@ -140,7 +84,7 @@ export default function GithubActivity({ tr }: { tr: Translate }) {
               ].map((level) => (
                 <i key={level} data-level={level} />
               ))}
-              {tr('More', 'Plus', 'Mehr', 'Más', 'Mere', 'Mer')}
+              {t('activity.more')}
             </span>
           </div>
         </>

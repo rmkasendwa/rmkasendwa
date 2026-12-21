@@ -1,0 +1,16 @@
+export default {
+  title: 'Klar til at løfte din digitale tilstedeværelse?',
+  intro: 'Kontakt mig, så vi kan tale om, hvordan jeg kan hjælpe dig med at nå dine mål.',
+  sent: 'Besked sendt!',
+  thanks: 'Tak for din besked. Jeg vender tilbage hurtigst muligt.',
+  again: 'Send en ny besked',
+  name: 'Dit navn',
+  email: 'Din e-mail',
+  message: 'Din besked',
+  placeholder: 'Hvad vil du gerne sige?',
+  sending: 'Sender…',
+  send: 'Lad os komme i kontakt',
+  error: 'Kunne ikke sende. Prøv igen eller send mig en e-mail.',
+  nameHint: 'Dit navn',
+  emailHint: 'Din e-mailadresse',
+} satisfies typeof import('../en/contact').default;

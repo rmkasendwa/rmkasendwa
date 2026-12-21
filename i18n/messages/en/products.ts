@@ -1,0 +1,16 @@
+export default {
+  market: 'Market data and trading intelligence research.',
+  sonavra: 'Self-hosted audio transcription.',
+  globe: 'Global trading session visualization.',
+  fullTime: 'Full-time engineering',
+  team: 'Join a product team and own meaningful engineering work.',
+  development: 'Product development',
+  idea: 'Turn an idea into a useful, maintainable software product.',
+  consulting: 'Technical consulting',
+  architecture: 'Work through architecture, integrations and delivery challenges.',
+  title: 'Built from the ground up.',
+  intro: 'A closer look at my independent products and experiments.',
+  explore: 'Explore project',
+  build: 'Let’s build something.',
+  contact: 'Get in touch',
+};

@@ -1,0 +1,16 @@
+export default {
+  title: 'Ready to take your digital presence to the next level?',
+  intro: 'Reach out to me today and let’s discuss how I can help you achieve your goals.',
+  sent: 'Message sent!',
+  thanks: 'Thank you for reaching out. I’ll get back to you as soon as I can.',
+  again: 'Send another message',
+  name: 'Your name',
+  email: 'Your email',
+  message: 'Your message',
+  placeholder: 'What would you like to say?',
+  sending: 'Sending…',
+  send: 'Let’s get in touch',
+  error: 'Unable to send. Please try again or email me directly.',
+  nameHint: 'Your name',
+  emailHint: 'Your email address',
+};

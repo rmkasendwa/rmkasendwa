@@ -1,0 +1,16 @@
+export default {
+  market: 'Marktdaten und Handelsforschung.',
+  sonavra: 'Selbst gehostete Audiotranskription.',
+  globe: 'Visualisierung globaler Handelssitzungen.',
+  fullTime: 'Vollzeit-Engineering',
+  team: 'In einem Produktteam Verantwortung übernehmen.',
+  development: 'Produktentwicklung',
+  idea: 'Eine Idee in wartbare Software verwandeln.',
+  consulting: 'Technische Beratung',
+  architecture: 'Architektur- und Integrationsfragen lösen.',
+  title: 'Von Grund auf entwickelt.',
+  intro: 'Meine eigenen Produkte und Experimente.',
+  explore: 'Projekt ansehen',
+  build: 'Gemeinsam etwas entwickeln.',
+  contact: 'Kontakt',
+} satisfies typeof import('../en/products').default;

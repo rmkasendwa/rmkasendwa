@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import './hero-polish.css';
-import { detectLocale, isSupportedLocale } from '@/i18n/config';
+import { LanguageProvider, useTranslation, type InitialLanguage } from '@/i18n/provider';
 import { useScrollReveal } from './scroll-reveal';
 import ProjectMockup from './project-mockup';
 import ContactGlobe from './contact-globe';
@@ -244,13 +244,14 @@ const extraProjects = [
   },
 ];
 
-export default function Home({
-  initialLocale = 'en',
-  initialPreference = 'auto',
-}: {
-  initialLocale?: string;
-  initialPreference?: string;
-}) {
+export default function Home(props: InitialLanguage) {
+  return (
+    <LanguageProvider {...props}>
+      <Portfolio />
+    </LanguageProvider>
+  );
+}
+function Portfolio() {
   useScrollReveal();
   const drawerRef = useRef<HTMLDialogElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -277,17 +278,6 @@ export default function Home({
     };
   }, [drawerOpen]);
   const [theme, setTheme] = useState('dark');
-  const [locale, setLocale] = useState(initialLocale);
-  const [preference, setPreference] = useState(initialPreference);
-  const [languageOpen, setLanguageOpen] = useState(false);
-  const languages = [
-    { id: 'en', name: 'English' },
-    { id: 'fr', name: 'Français' },
-    { id: 'de', name: 'Deutsch' },
-    { id: 'es', name: 'Español' },
-    { id: 'da', name: 'Dansk' },
-    { id: 'sv', name: 'Svenska' },
-  ];
   useEffect(() => {
     const saved = localStorage.getItem('portfolio-theme');
     const initial =
@@ -305,53 +295,16 @@ export default function Home({
     document.documentElement.dataset.theme = next;
     localStorage.setItem('portfolio-theme', next);
   };
-  useEffect(() => {
-    const titles: Record<string, string> = {
-      en: 'Senior Full-Stack & Product Engineer',
-      fr: 'Ingénieur senior full-stack et produit',
-      de: 'Senior Full-Stack- und Produktingenieur',
-      es: 'Ingeniero sénior full-stack y de producto',
-      da: 'Senior fullstack- og produktingeniør',
-      sv: 'Senior fullstack- och produktingenjör',
-    };
-    document.title = 'Ronald M. Kasendwa | ' + (titles[locale] ?? titles.en);
-  }, [locale]);
-  useEffect(() => {
-    const sync = () => {
-      let saved: string | null = null;
-      try {
-        saved = localStorage.getItem('portfolio-language');
-      } catch {}
-      const selected = isSupportedLocale(saved) ? saved : 'auto';
-      setPreference(selected);
-      setLocale(selected === 'auto' ? detectLocale(navigator.languages) : selected);
-    };
-    sync();
-    window.addEventListener('languagechange', sync);
-    window.addEventListener('storage', sync);
-    return () => {
-      window.removeEventListener('languagechange', sync);
-      window.removeEventListener('storage', sync);
-    };
-  }, []);
-  useEffect(() => {
-    document.documentElement.lang = locale;
-  }, [locale]);
-  const changeLocale = (next: string) => {
-    setPreference(next);
-    setLocale(next === 'auto' ? detectLocale(navigator.languages) : next);
-    try {
-      if (next === 'auto') localStorage.removeItem('portfolio-language');
-      else localStorage.setItem('portfolio-language', next);
-    } catch {}
-    document.cookie =
-      'portfolio-language=' +
-      (next === 'auto' ? 'auto; Max-Age=0' : next + '; Max-Age=31536000') +
-      '; Path=/; SameSite=Lax' +
-      (location.protocol === 'https:' ? '; Secure' : '');
-  };
-  const tr = (en: string, fr: string, de: string, es: string, da: string, sv: string) =>
-    (({ en, fr, de, es, da, sv }) as Record<string, string>)[locale] || en;
+  const { locale, preference, changeLocale, t } = useTranslation();
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const languages = [
+    { id: 'en', name: 'English' },
+    { id: 'fr', name: 'Français' },
+    { id: 'de', name: 'Deutsch' },
+    { id: 'es', name: 'Español' },
+    { id: 'da', name: 'Dansk' },
+    { id: 'sv', name: 'Svenska' },
+  ] as const;
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
@@ -438,13 +391,13 @@ export default function Home({
   return (
     <>
       <a className="skip-link" href="#home">
-        Skip to content
+        {t('navigation.skip')}
       </a>
       <header className="reference-header">
         <a className="reference-brand" href="#home">
           Ronald<span> Kasendwa.</span>
         </a>
-        <nav className="desktop-navigation" aria-label="Main navigation">
+        <nav className="desktop-navigation" aria-label={t('navigation.main')}>
           {['Home', 'About', 'Experience', 'Education', 'Projects', 'Milestones', 'Contact'].map(
             (item) => (
               <a
@@ -455,48 +408,13 @@ export default function Home({
                 {
                   (
                     {
-                      Home: tr('Home', 'Accueil', 'Startseite', 'Inicio', 'Hjem', 'Hem'),
-                      About: tr('About', 'À propos', 'Über mich', 'Acerca de', 'Om mig', 'Om mig'),
-                      Experience: tr(
-                        'Experience',
-                        'Expérience',
-                        'Erfahrung',
-                        'Experiencia',
-                        'Erfaring',
-                        'Erfarenhet',
-                      ),
-                      Education: tr(
-                        'Education',
-                        'Formation',
-                        'Ausbildung',
-                        'Educación',
-                        'Uddannelse',
-                        'Utbildning',
-                      ),
-                      Projects: tr(
-                        'Projects',
-                        'Projets',
-                        'Projekte',
-                        'Proyectos',
-                        'Projekter',
-                        'Projekt',
-                      ),
-                      Milestones: tr(
-                        'Milestones',
-                        'Parcours',
-                        'Meilensteine',
-                        'Hitos',
-                        'Milepæle',
-                        'Milstolpar',
-                      ),
-                      Contact: tr(
-                        'Contact',
-                        'Contact',
-                        'Kontakt',
-                        'Contacto',
-                        'Kontakt',
-                        'Kontakt',
-                      ),
+                      Home: t('navigation.home'),
+                      About: t('navigation.about'),
+                      Experience: t('navigation.experience'),
+                      Education: t('navigation.education'),
+                      Projects: t('navigation.projects'),
+                      Milestones: t('navigation.milestones'),
+                      Contact: t('navigation.contact'),
                     } as Record<string, string>
                   )[item]
                 }
@@ -509,7 +427,7 @@ export default function Home({
             type="button"
             className="theme-toggle"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={theme === 'dark' ? t('navigation.lightMode') : t('navigation.darkMode')}
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
@@ -528,7 +446,7 @@ export default function Home({
             <button
               type="button"
               className="language-trigger"
-              aria-label="Choose language"
+              aria-label={t('navigation.choose')}
               aria-expanded={languageOpen}
               onClick={() => setLanguageOpen(!languageOpen)}
             >
@@ -556,75 +474,50 @@ export default function Home({
             </button>
             {languageOpen && (
               <div className="language-options">
-                {[
-                  {
-                    id: 'auto',
-                    name: tr(
-                      'Automatic (device)',
-                      'Automatique (appareil)',
-                      'Automatisch (Gerät)',
-                      'Automático (dispositivo)',
-                      'Automatisk (enhed)',
-                      'Automatiskt (enhet)',
-                    ),
-                  },
-                  ...languages,
-                ].map((l) => (
-                  <button
-                    type="button"
-                    key={l.id}
-                    aria-pressed={preference === l.id}
-                    onClick={() => {
-                      changeLocale(l.id);
-                      setLanguageOpen(false);
-                    }}
-                  >
-                    {l.id === 'auto' ? (
-                      <svg
-                        className="language-flag-icon"
-                        viewBox="0 0 30 20"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        aria-hidden="true"
-                      >
-                        <circle cx="15" cy="10" r="8" />
-                        <ellipse cx="15" cy="10" rx="3.5" ry="8" />
-                        <path d="M7 10h16" />
-                      </svg>
-                    ) : (
-                      <LanguageFlag locale={l.id} />
-                    )}
-                    <span>{l.name}</span>
-                    <span className="language-check">{preference === l.id ? '✓' : ''}</span>
-                  </button>
-                ))}
+                {[{ id: 'auto' as const, name: t('navigation.automatic') }, ...languages].map(
+                  (l) => (
+                    <button
+                      type="button"
+                      key={l.id}
+                      aria-pressed={preference === l.id}
+                      onClick={() => {
+                        changeLocale(l.id);
+                        setLanguageOpen(false);
+                      }}
+                    >
+                      {l.id === 'auto' ? (
+                        <svg
+                          className="language-flag-icon"
+                          viewBox="0 0 30 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.4"
+                          aria-hidden="true"
+                        >
+                          <circle cx="15" cy="10" r="8" />
+                          <ellipse cx="15" cy="10" rx="3.5" ry="8" />
+                          <path d="M7 10h16" />
+                        </svg>
+                      ) : (
+                        <LanguageFlag locale={l.id} />
+                      )}
+                      <span>{l.name}</span>
+                      <span className="language-check">{preference === l.id ? '✓' : ''}</span>
+                    </button>
+                  ),
+                )}
               </div>
             )}
           </div>
           <a className="header-contact" href="#contact">
-            {tr(
-              "Let's talk",
-              'Discutons',
-              'Kontakt',
-              'Hablemos',
-              'Lad os tale sammen',
-              'Låt oss prata',
-            )}
+            {t('navigation.talk')}
           </a>
         </div>
         <button
           ref={menuRef}
           type="button"
           className="mobile-menu-trigger"
-          aria-label={tr(
-            'Open menu',
-            'Ouvrir le menu',
-            'Menü öffnen',
-            'Abrir menú',
-            'Åbn menu',
-            'Öppna meny',
-          )}
+          aria-label={t('navigation.open')}
           aria-haspopup="dialog"
           aria-expanded={drawerOpen}
           aria-controls="mobile-navigation"
@@ -651,14 +544,7 @@ export default function Home({
         ref={drawerRef}
         id="mobile-navigation"
         className="mobile-navigation-drawer"
-        aria-label={tr(
-          'Navigation',
-          'Navigation',
-          'Navigation',
-          'Navegación',
-          'Navigation',
-          'Navigering',
-        )}
+        aria-label={t('navigation.menu')}
         onClose={() => {
           setDrawerOpen(false);
           menuRef.current?.focus({ preventScroll: true });
@@ -677,19 +563,7 @@ export default function Home({
         }}
       >
         <div className="drawer-top">
-          <button
-            type="button"
-            autoFocus
-            aria-label={tr(
-              'Close menu',
-              'Fermer le menu',
-              'Menü schließen',
-              'Cerrar menú',
-              'Luk menu',
-              'Stäng meny',
-            )}
-            onClick={closeDrawer}
-          >
+          <button type="button" autoFocus aria-label={t('navigation.close')} onClick={closeDrawer}>
             <svg
               width="24"
               height="24"
@@ -704,7 +578,7 @@ export default function Home({
             </svg>
           </button>
         </div>
-        <nav aria-label="Mobile navigation">
+        <nav aria-label={t('navigation.mobile')}>
           {['Home', 'About', 'Experience', 'Education', 'Projects', 'Milestones', 'Contact'].map(
             (item) => (
               <a
@@ -716,48 +590,13 @@ export default function Home({
                 {
                   (
                     {
-                      Home: tr('Home', 'Accueil', 'Startseite', 'Inicio', 'Hjem', 'Hem'),
-                      About: tr('About', 'À propos', 'Über mich', 'Acerca de', 'Om mig', 'Om mig'),
-                      Experience: tr(
-                        'Experience',
-                        'Expérience',
-                        'Erfahrung',
-                        'Experiencia',
-                        'Erfaring',
-                        'Erfarenhet',
-                      ),
-                      Education: tr(
-                        'Education',
-                        'Formation',
-                        'Ausbildung',
-                        'Educación',
-                        'Uddannelse',
-                        'Utbildning',
-                      ),
-                      Projects: tr(
-                        'Projects',
-                        'Projets',
-                        'Projekte',
-                        'Proyectos',
-                        'Projekter',
-                        'Projekt',
-                      ),
-                      Milestones: tr(
-                        'Milestones',
-                        'Parcours',
-                        'Meilensteine',
-                        'Hitos',
-                        'Milepæle',
-                        'Milstolpar',
-                      ),
-                      Contact: tr(
-                        'Contact',
-                        'Contact',
-                        'Kontakt',
-                        'Contacto',
-                        'Kontakt',
-                        'Kontakt',
-                      ),
+                      Home: t('navigation.home'),
+                      About: t('navigation.about'),
+                      Experience: t('navigation.experience'),
+                      Education: t('navigation.education'),
+                      Projects: t('navigation.projects'),
+                      Milestones: t('navigation.milestones'),
+                      Contact: t('navigation.contact'),
                     } as Record<string, string>
                   )[item]
                 }
@@ -771,19 +610,10 @@ export default function Home({
             className="drawer-appearance"
             role="switch"
             aria-checked={theme === 'dark'}
-            aria-label={tr(
-              'Dark mode',
-              'Mode sombre',
-              'Dunkelmodus',
-              'Modo oscuro',
-              'Mørk tilstand',
-              'Mörkt läge',
-            )}
+            aria-label={t('navigation.dark')}
             onClick={toggleTheme}
           >
-            <span>
-              {tr('Appearance', 'Apparence', 'Darstellung', 'Apariencia', 'Udseende', 'Utseende')}
-            </span>
+            <span>{t('navigation.appearance')}</span>
             <span className="drawer-switch" aria-hidden="true">
               <span>{theme === 'dark' ? '☾' : '☀'}</span>
             </span>
@@ -805,20 +635,7 @@ export default function Home({
               </svg>
             </summary>
             <div className="drawer-language-options">
-              {[
-                {
-                  id: 'auto',
-                  name: tr(
-                    'Automatic (device)',
-                    'Automatique (appareil)',
-                    'Automatisch (Gerät)',
-                    'Automático (dispositivo)',
-                    'Automatisk (enhed)',
-                    'Automatiskt (enhet)',
-                  ),
-                },
-                ...languages,
-              ].map((l) => (
+              {[{ id: 'auto' as const, name: t('navigation.automatic') }, ...languages].map((l) => (
                 <button
                   type="button"
                   key={l.id}
@@ -857,62 +674,22 @@ export default function Home({
         <section className="reference-hero section-wrap" id="home">
           <div className="hero-copy">
             <div className="reference-eyebrow">
-              <span className="live-dot" />{' '}
-              {tr(
-                'Open to global opportunities',
-                'Ouvert aux opportunités internationales',
-                'Offen für globale Möglichkeiten',
-                'Abierto a oportunidades globales',
-                'Åben for internationale muligheder',
-                'Öppen för internationella möjligheter',
-              )}
+              <span className="live-dot" /> {t('hero.availability')}
             </div>
             <h1>
               Ronald M. <strong>Kasendwa</strong>
               <span className="title-dot">.</span>
             </h1>
             <p className="hero-title">
-              <span>
-                {tr(
-                  'Senior Full-Stack & Product Engineer',
-                  'Ingénieur senior full-stack et produit',
-                  'Senior Full-Stack- und Produktingenieur',
-                  'Ingeniero sénior full-stack y de producto',
-                  'Senior fullstack- og produktingeniør',
-                  'Senior fullstack- och produktingenjör',
-                )}
-              </span>
+              <span>{t('hero.role')}</span>
             </p>
-            <p className="hero-summary">
-              {tr(
-                'I build digital products and AI-powered systems that solve real problems. With nearly a decade of experience across international teams, I bring together product thinking, technical depth and end-to-end ownership.',
-                'Je crée des produits numériques et des systèmes d’IA qui répondent à des problèmes concrets. Avec près de dix ans d’expérience au sein d’équipes internationales, j’allie vision produit, expertise technique et responsabilité de bout en bout.',
-                'Ich entwickle digitale Produkte und KI-Systeme, die echte Probleme lösen. Mit fast zehn Jahren Erfahrung in internationalen Teams verbinde ich Produktdenken, technische Expertise und ganzheitliche Verantwortung.',
-                'Creo productos digitales y sistemas de IA que resuelven problemas reales. Con casi diez años de experiencia en equipos internacionales, combino visión de producto, profundidad técnica y responsabilidad de principio a fin.',
-                'Jeg udvikler digitale produkter og AI-systemer, der løser reelle problemer. Med næsten ti års erfaring i internationale teams kombinerer jeg produktforståelse, teknisk dybde og ansvar fra start til slut.',
-                'Jag utvecklar digitala produkter och AI-system som löser verkliga problem. Med nästan tio års erfarenhet i internationella team kombinerar jag produkttänkande, tekniskt djup och helhetsansvar.',
-              )}
-            </p>
+            <p className="hero-summary">{t('hero.summary')}</p>
             <div className="hero-actions">
               <a className="primary-button" href={resume} target="_blank" rel="noopener noreferrer">
-                {tr(
-                  'View résumé',
-                  'Voir mon CV',
-                  'Lebenslauf ansehen',
-                  'Ver mi CV',
-                  'Se mit CV',
-                  'Visa mitt CV',
-                )}{' '}
+                {t('hero.resume')}{' '}
               </a>
               <a className="outline-button" href="#projects">
-                {tr(
-                  'Explore projects',
-                  'Découvrir les projets',
-                  'Projekte entdecken',
-                  'Explorar proyectos',
-                  'Se projekter',
-                  'Utforska projekt',
-                )}{' '}
+                {t('hero.projects')}{' '}
               </a>
             </div>
             <div className="hero-socials">
@@ -953,7 +730,7 @@ export default function Home({
                   <rect x="3" y="5" width="18" height="14" rx="3" />
                   <path d="m4 7 8 6 8-6" />
                 </svg>
-                {tr('Email', 'E-mail', 'E-Mail', 'Correo', 'E-mail', 'E-post')}
+                {t('hero.email')}
               </a>
             </div>
           </div>
@@ -961,7 +738,7 @@ export default function Home({
             <div className="portrait-wrap">
               <img
                 src="https://avatars.githubusercontent.com/u/11789085?v=4"
-                alt="Ronald Kasendwa — GitHub profile photo"
+                alt={t('hero.photo')}
                 width="400"
                 height="400"
               />
@@ -982,94 +759,28 @@ export default function Home({
                 </svg>
                 Kampala, Uganda
               </span>
-              <small>
-                {tr(
-                  'Working globally · Open to relocation',
-                  'Travail international · Mobilité géographique',
-                  'International tätig · Umzugsbereit',
-                  'Trabajo global · Disponible para reubicación',
-                  'Arbejder globalt · Åben for flytning',
-                  'Arbetar globalt · Öppen för flytt',
-                )}
-              </small>
+              <small>{t('hero.location')}</small>
             </div>
           </div>
         </section>
 
-        <div
-          className="hero-credibility section-wrap"
-          aria-label={tr(
-            'Professional experience',
-            'Expérience professionnelle',
-            'Berufserfahrung',
-            'Experiencia profesional',
-            'Erhvervserfaring',
-            'Yrkeserfarenhet',
-          )}
-        >
+        <div className="hero-credibility section-wrap" aria-label={t('hero.experience')}>
           <div>
-            <strong>
-              {tr('~10 years', '~10 ans', '~10 Jahre', '~10 años', '~10 år', '~10 år')}
-            </strong>
-            <span>
-              {tr(
-                'Engineering experience',
-                'Expérience en ingénierie',
-                'Engineering-Erfahrung',
-                'Experiencia en ingeniería',
-                'Udviklingserfaring',
-                'Utvecklingserfarenhet',
-              )}
-            </span>
+            <strong>{t('hero.years')}</strong>
+            <span>{t('hero.engineering')}</span>
           </div>
           <div>
-            <strong>{tr('Global', 'International', 'Global', 'Global', 'Global', 'Global')}</strong>
-            <span>
-              {tr(
-                'International teams',
-                'Équipes internationales',
-                'Internationale Teams',
-                'Equipos internacionales',
-                'Internationale teams',
-                'Internationella team',
-              )}
-            </span>
+            <strong>{t('hero.global')}</strong>
+            <span>{t('hero.teams')}</span>
           </div>
           <div>
-            <strong>
-              {tr(
-                'End-to-end',
-                'De bout en bout',
-                'Ganzheitlich',
-                'De principio a fin',
-                'Fra start til slut',
-                'Från början till slut',
-              )}
-            </strong>
-            <span>
-              {tr(
-                'Product engineering',
-                'Ingénierie produit',
-                'Produktentwicklung',
-                'Ingeniería de producto',
-                'Produktudvikling',
-                'Produktutveckling',
-              )}
-            </span>
+            <strong>{t('hero.endToEnd')}</strong>
+            <span>{t('hero.product')}</span>
           </div>
         </div>
 
         <div className="hero-companies section-wrap">
-          <p>
-            {tr(
-              'Professional experience across',
-              'Expérience professionnelle chez',
-              'Berufserfahrung bei',
-              'Experiencia profesional en',
-              'Erhvervserfaring fra',
-              'Yrkeserfarenhet från',
-            )}
-          </p>
+          <p>{t('hero.companies')}</p>
           <div className="company-marquee">
             <div className="company-marquee-track">
               {[0, 1].map((copy) => (
@@ -1161,83 +872,20 @@ export default function Home({
         <section className="reference-section section-wrap" id="about">
           <div className="section-heading">
             <h2>
-              About <em>me</em>
+              {t('about.heading')} <em>{t('about.emphasis')}</em>
             </h2>
           </div>
           <div className="about-layout">
             <div className="about-copy">
-              <p className="lead">
-                {tr(
-                  "I'm a software engineer based in Kampala, Uganda, with nearly a decade of experience turning ideas into dependable products.",
-                  'Je suis ingénieur logiciel à Kampala, en Ouganda, avec près de dix ans d’expérience dans la création de produits fiables.',
-                  'Ich bin Softwareentwickler in Kampala, Uganda, mit fast zehn Jahren Erfahrung in der Entwicklung zuverlässiger Produkte.',
-                  'Soy ingeniero de software en Kampala, Uganda, con casi diez años de experiencia creando productos fiables.',
-                  'Jeg er softwareingeniør i Kampala, Uganda, med næsten ti års erfaring i at omsætte idéer til pålidelige produkter.',
-                  'Jag är mjukvaruingenjör i Kampala, Uganda, med nästan tio års erfarenhet av att omsätta idéer till tillförlitliga produkter.',
-                )}
-              </p>
-              <p>
-                {tr(
-                  'I work across interfaces, backend services, databases, cloud infrastructure and developer tooling. My experience spans payments, enterprise platforms, creator products and independent software ventures.',
-                  'Je travaille sur les interfaces, services backend, bases de données, infrastructure cloud et outils de développement, notamment dans les paiements et les plateformes d’entreprise et de créateurs.',
-                  'Ich arbeite an Oberflächen, Backend-Diensten, Datenbanken, Cloud-Infrastruktur und Entwicklerwerkzeugen, unter anderem für Zahlungs-, Unternehmens- und Creator-Plattformen.',
-                  'Trabajo con interfaces, servicios backend, bases de datos, infraestructura cloud y herramientas de desarrollo, en pagos, plataformas empresariales y productos para creadores.',
-                  'Jeg arbejder med brugergrænseflader, backendtjenester, databaser, cloudinfrastruktur og udviklerværktøjer. Min erfaring omfatter betalinger, virksomhedsplatforme, produkter til indholdsskabere og selvstændige softwareprojekter.',
-                  'Jag arbetar med gränssnitt, backendtjänster, databaser, molninfrastruktur och utvecklarverktyg. Min erfarenhet omfattar betalningar, företagsplattformar, produkter för innehållsskapare och egna mjukvaruprojekt.',
-                )}
-              </p>
-              <p>
-                {tr(
-                  'I use AI as both a product capability and an engineering tool, with attention to reliability, validation and human oversight.',
-                  'J’utilise l’IA dans les produits et le développement, en privilégiant la fiabilité, la validation et le contrôle humain.',
-                  'Ich nutze KI als Produktfunktion und Entwicklungswerkzeug mit Fokus auf Zuverlässigkeit, Validierung und menschliche Kontrolle.',
-                  'Utilizo la IA en productos y desarrollo, priorizando la fiabilidad, la validación y la supervisión humana.',
-                  'Jeg bruger AI i produkter og udvikling med fokus på pålidelighed, validering og menneskeligt tilsyn.',
-                  'Jag använder AI i produkter och utveckling med fokus på tillförlitlighet, validering och mänsklig tillsyn.',
-                )}
-              </p>
-              <p>
-                {tr(
-                  'I care about clear communication, maintainable systems and making useful things that survive beyond their first release.',
-                  'Je privilégie la communication claire, les systèmes maintenables et les produits utiles et durables.',
-                  'Mir sind klare Kommunikation, wartbare Systeme und langlebige, nützliche Produkte wichtig.',
-                  'Valoro la comunicación clara, los sistemas mantenibles y los productos útiles y duraderos.',
-                  'Jeg lægger vægt på klar kommunikation, vedligeholdbare systemer og nyttige produkter, der holder efter første lancering.',
-                  'Jag värdesätter tydlig kommunikation, underhållbara system och användbara produkter som håller efter första lanseringen.',
-                )}
-              </p>
-              <p>
-                {tr(
-                  'Independent learning has shaped much of my technical education. Alongside my university studies, I built my skills through MIT OpenCourseWare, publicly available Harvard course materials, technical tutorials and hands-on projects. That habit of learning independently continues to shape how I approach engineering today.',
-                  'L’apprentissage autonome a façonné une grande partie de ma formation technique. En parallèle de mes études universitaires, j’ai développé mes compétences grâce à MIT OpenCourseWare, aux ressources pédagogiques publiques de Harvard, aux tutoriels techniques et aux projets pratiques. Cette habitude guide encore mon approche de l’ingénierie.',
-                  'Selbstständiges Lernen hat einen großen Teil meiner technischen Ausbildung geprägt. Neben meinem Studium habe ich meine Fähigkeiten mit MIT OpenCourseWare, öffentlich zugänglichen Harvard-Kursmaterialien, technischen Tutorials und praktischen Projekten aufgebaut. Diese Gewohnheit prägt bis heute meine Arbeit.',
-                  'El aprendizaje autónomo ha marcado gran parte de mi formación técnica. Junto con mis estudios universitarios, desarrollé mis habilidades mediante MIT OpenCourseWare, materiales públicos de Harvard, tutoriales técnicos y proyectos prácticos. Este hábito sigue guiando mi trabajo.',
-                  'Selvstændig læring har præget en stor del af min tekniske uddannelse. Ved siden af universitetsstudierne udviklede jeg mine færdigheder gennem MIT OpenCourseWare, offentligt tilgængeligt kursusmateriale fra Harvard, tekniske vejledninger og praktiske projekter. Denne vane præger stadig min tilgang til softwareudvikling.',
-                  'Självständigt lärande har format en stor del av min tekniska utbildning. Vid sidan av universitetsstudierna utvecklade jag mina färdigheter genom MIT OpenCourseWare, offentligt tillgängligt kursmaterial från Harvard, tekniska handledningar och praktiska projekt. Den vanan präglar fortfarande mitt sätt att arbeta.',
-                )}
-              </p>
-              <div className="availability">
-                {tr(
-                  'Open to remote international roles and relocation to Canada or Europe.',
-                  'Ouvert au télétravail international et à une mobilité vers le Canada ou l’Europe.',
-                  'Offen für internationale Remote-Stellen und einen Umzug nach Kanada oder Europa.',
-                  'Abierto a puestos remotos internacionales y a trasladarme a Canadá o Europa.',
-                  'Åben for internationale fjernstillinger og flytning til Canada eller Europa.',
-                  'Öppen för internationellt distansarbete och flytt till Kanada eller Europa.',
-                )}
-              </div>
+              <p className="lead">{t('about.intro')}</p>
+              <p>{t('about.stack')}</p>
+              <p>{t('about.ai')}</p>
+              <p>{t('about.principles')}</p>
+              <p>{t('about.learning')}</p>
+              <div className="availability">{t('about.remote')}</div>
             </div>
             <div className="about-highlight">
-              <span>
-                {tr(
-                  'MY TECH CORE',
-                  'MON SOCLE TECHNIQUE',
-                  'MEIN TECHNISCHER KERN',
-                  'MI BASE TECNOLÓGICA',
-                  'MIT TEKNISKE FUNDAMENT',
-                  'MIN TEKNISKA GRUND',
-                )}
-              </span>
+              <span>{t('about.core')}</span>
               <div className="code-card">
                 <div className="mock-toolbar">
                   <i />
@@ -1254,16 +902,7 @@ export default function Home({
                   </code>
                 </pre>
               </div>
-              <p>
-                {tr(
-                  'From interface to infrastructure.',
-                  'De l’interface à l’infrastructure.',
-                  'Von der Oberfläche bis zur Infrastruktur.',
-                  'De la interfaz a la infraestructura.',
-                  'Fra brugergrænseflade til infrastruktur.',
-                  'Från gränssnitt till infrastruktur.',
-                )}
-              </p>
+              <p>{t('about.range')}</p>
             </div>
             <div className="bento-extra bento-tech">
               <div className="tech-cloud">
@@ -1282,38 +921,11 @@ export default function Home({
                   <span key={t}>{t}</span>
                 ))}
               </div>
-              <h3>
-                {tr(
-                  'Passionate about building software',
-                  'Passionné par le développement logiciel',
-                  'Leidenschaft für Softwareentwicklung',
-                  'Apasionado por crear software',
-                  'Brænder for softwareudvikling',
-                  'Brinner för mjukvaruutveckling',
-                )}
-              </h3>
-              <p>
-                {tr(
-                  'Product engineering, open source and reliable systems.',
-                  'Ingénierie produit, open source et systèmes fiables.',
-                  'Produktentwicklung, Open Source und zuverlässige Systeme.',
-                  'Ingeniería de producto, código abierto y sistemas fiables.',
-                  'Produktudvikling, open source og pålidelige systemer.',
-                  'Produktutveckling, öppen källkod och tillförlitliga system.',
-                )}
-              </p>
+              <h3>{t('about.passion')}</h3>
+              <p>{t('about.product')}</p>
             </div>
             <div className="bento-extra">
-              <h3>
-                {tr(
-                  'Have a project in mind?',
-                  'Un projet en tête ?',
-                  'Ein Projekt im Sinn?',
-                  '¿Tienes un proyecto en mente?',
-                  'Har du et projekt i tankerne?',
-                  'Har du ett projekt i åtanke?',
-                )}
-              </h3>
+              <h3>{t('about.inquiry')}</h3>
               <button
                 className="outline-button copy-email"
                 onClick={async () => {
@@ -1325,76 +937,23 @@ export default function Home({
                   }
                 }}
               >
-                {copied
-                  ? tr(
-                      'Email copied',
-                      'E-mail copié',
-                      'E-Mail kopiert',
-                      'Correo copiado',
-                      'E-mail kopieret',
-                      'E-post kopierad',
-                    )
-                  : tr(
-                      'Copy my email address',
-                      'Copier mon adresse e-mail',
-                      'E-Mail-Adresse kopieren',
-                      'Copiar mi correo electrónico',
-                      'Kopiér min e-mailadresse',
-                      'Kopiera min e-postadress',
-                    )}
+                {copied ? t('about.copied') : t('about.copy')}
               </button>
             </div>
           </div>
-          <h3 className="subheading">
-            {tr(
-              'My tech skills',
-              'Mes compétences techniques',
-              'Meine technischen Fähigkeiten',
-              'Mis habilidades técnicas',
-              'Mine tekniske færdigheder',
-              'Mina tekniska färdigheter',
-            )}
-          </h3>
+          <h3 className="subheading">{t('about.skills')}</h3>
           <div className="skills-grid">
             {technologies.map((group) => (
               <article key={group.category}>
                 <h4>
                   {(
                     {
-                      Frontend: tr(
-                        'Frontend',
-                        'Frontend',
-                        'Frontend',
-                        'Frontend',
-                        'Frontend',
-                        'Frontend',
-                      ),
-                      Backend: tr('Backend', 'Backend', 'Backend', 'Backend', 'Backend', 'Backend'),
-                      Data: tr('Data', 'Données', 'Daten', 'Datos', 'Data', 'Data'),
-                      Infrastructure: tr(
-                        'Infrastructure',
-                        'Infrastructure',
-                        'Infrastruktur',
-                        'Infraestructura',
-                        'Infrastruktur',
-                        'Infrastruktur',
-                      ),
-                      Tooling: tr(
-                        'Tooling',
-                        'Outils',
-                        'Werkzeuge',
-                        'Herramientas',
-                        'Værktøjer',
-                        'Verktyg',
-                      ),
-                      'Testing & Quality': tr(
-                        'Testing & Quality',
-                        'Tests et qualité',
-                        'Tests und Qualität',
-                        'Pruebas y calidad',
-                        'Test og kvalitet',
-                        'Testning och kvalitet',
-                      ),
+                      Frontend: t('about.frontend'),
+                      Backend: t('about.backend'),
+                      Data: t('about.data'),
+                      Infrastructure: t('about.infrastructure'),
+                      Tooling: t('about.tooling'),
+                      'Testing & Quality': t('about.quality'),
                     } as Record<string, string>
                   )[group.category] || group.category}
                 </h4>
@@ -1406,16 +965,7 @@ export default function Home({
               </article>
             ))}
             <article>
-              <h4>
-                {tr(
-                  'AI & Automation',
-                  'IA et automatisation',
-                  'KI & Automatisierung',
-                  'IA y automatización',
-                  'AI og automatisering',
-                  'AI och automatisering',
-                )}
-              </h4>
+              <h4>{t('about.automation')}</h4>
               <div className="skill-tags">
                 {[
                   'LLM integration',
@@ -1437,19 +987,10 @@ export default function Home({
         <section className="reference-section section-wrap" id="experience">
           <div className="section-heading">
             <h2>
-              My work <em>experience</em>
+              {t('experience.heading')} <em>{t('experience.emphasis')}</em>
             </h2>
           </div>
-          <p className="experience-intro">
-            {tr(
-              'Selected professional roles across product engineering, financial technology and technical leadership.',
-              'Parcours professionnel en ingénierie produit, technologie financière et direction technique.',
-              'Berufserfahrung in Produktentwicklung, Finanztechnologie und technischer Leitung.',
-              'Experiencia profesional en ingeniería de producto, tecnología financiera y liderazgo técnico.',
-              'Udvalgte roller inden for produktudvikling, finansiel teknologi og teknisk ledelse.',
-              'Utvalda roller inom produktutveckling, finansiell teknik och tekniskt ledarskap.',
-            )}
-          </p>
+          <p className="experience-intro">{t('experience.intro')}</p>
           <div className="experience-list">
             {experience.map((job) => (
               <article key={job.company} className="experience-entry">
@@ -1510,7 +1051,7 @@ export default function Home({
                     </ul>
                   )}
                   {job.tags.length > 0 && (
-                    <ul className="experience-tags" aria-label="Technologies and skills">
+                    <ul className="experience-tags" aria-label={t('experience.skills')}>
                       {job.tags.map((tag) => (
                         <li key={tag}>{tag}</li>
                       ))}
@@ -1527,39 +1068,21 @@ export default function Home({
               including AI-assisted document workflows for Skattebasserne, developer tooling and
               self-hosted applications.
             </p>
-            <a href="#projects">Explore selected projects</a>
+            <a href="#projects">{t('experience.explore')}</a>
           </div>
         </section>
 
         <section className="reference-section section-wrap" id="education">
           <div className="section-heading">
             <h2>
-              My <em>education</em>
+              {t('education.heading')} <em>{t('education.emphasis')}</em>
             </h2>
           </div>
           <article className="education-card">
             <div className="education-symbol">🎓</div>
             <div>
-              <h3>
-                {tr(
-                  "Bachelor's degree in Computer Science",
-                  'Licence en informatique',
-                  'Bachelor in Informatik',
-                  'Grado en informática',
-                  'Bachelorgrad i datalogi',
-                  'Kandidatexamen i datavetenskap',
-                )}
-              </h3>
-              <p>
-                {tr(
-                  'Foundation in algorithms, software development, data structures, databases and computer systems.',
-                  'Bases en algorithmique, développement logiciel, structures de données, bases de données et systèmes informatiques.',
-                  'Grundlagen in Algorithmen, Softwareentwicklung, Datenstrukturen, Datenbanken und Computersystemen.',
-                  'Fundamentos de algoritmos, desarrollo de software, estructuras de datos, bases de datos y sistemas informáticos.',
-                  'Grundlag i algoritmer, softwareudvikling, datastrukturer, databaser og computersystemer.',
-                  'Grund inom algoritmer, mjukvaruutveckling, datastrukturer, databaser och datorsystem.',
-                )}
-              </p>
+              <h3>{t('education.degree')}</h3>
+              <p>{t('education.foundation')}</p>
             </div>
           </article>
           <article className="education-card" style={{ marginTop: 16 }}>
@@ -1567,39 +1090,14 @@ export default function Home({
               📚
             </div>
             <div>
-              <h3>
-                {tr(
-                  'Independent study & lifelong learning',
-                  'Études autonomes et formation continue',
-                  'Selbststudium und lebenslanges Lernen',
-                  'Estudio independiente y aprendizaje continuo',
-                  'Selvstudium og livslang læring',
-                  'Självstudier och livslångt lärande',
-                )}
-              </h3>
-              <p>
-                {tr(
-                  'A substantial part of my technical education comes from self-directed study, open university course materials, technical tutorials and practical experimentation.',
-                  'Une grande partie de ma formation technique repose sur l’étude autonome, les cours universitaires ouverts, les tutoriels et l’expérimentation pratique.',
-                  'Ein wesentlicher Teil meiner technischen Ausbildung beruht auf Selbststudium, offenen Hochschulkursen, Tutorials und praktischen Experimenten.',
-                  'Gran parte de mi formación técnica procede del estudio autónomo, cursos universitarios abiertos, tutoriales y experimentación práctica.',
-                  'En stor del af min tekniske uddannelse stammer fra selvstudier, åbent universitetsmateriale, tekniske vejledninger og praktiske eksperimenter.',
-                  'En stor del av min tekniska utbildning kommer från självstudier, öppet universitetsmaterial, tekniska handledningar och praktiska experiment.',
-                )}
-              </p>
+              <h3>{t('education.independent')}</h3>
+              <p>{t('education.study')}</p>
               <p className="education-resources">
                 <a href="https://ocw.mit.edu/" target="_blank" rel="noopener noreferrer">
                   MIT OpenCourseWare
                 </a>
                 <a href="https://pll.harvard.edu/" target="_blank" rel="noopener noreferrer">
-                  {tr(
-                    'Harvard open learning resources',
-                    'Ressources ouvertes de Harvard',
-                    'Offene Lernressourcen von Harvard',
-                    'Recursos abiertos de Harvard',
-                    'Harvards åbne læringsressourcer',
-                    'Harvards öppna lärresurser',
-                  )}
+                  {t('education.harvard')}
                 </a>
               </p>
             </div>
@@ -1609,18 +1107,9 @@ export default function Home({
         <section className="reference-section section-wrap" id="projects">
           <div className="section-heading">
             <h2>
-              Featured <em>projects</em>
+              {t('projects.heading')} <em>{t('projects.emphasis')}</em>
             </h2>
-            <p>
-              {tr(
-                'Selected products, engineering contributions and experiments.',
-                'Produits, contributions techniques et expérimentations.',
-                'Ausgewählte Produkte, technische Beiträge und Experimente.',
-                'Productos, contribuciones técnicas y experimentos.',
-                'Udvalgte produkter, tekniske bidrag og eksperimenter.',
-                'Utvalda produkter, tekniska bidrag och experiment.',
-              )}
-            </p>
+            <p>{t('projects.intro')}</p>
           </div>
           <div className="reference-project-grid">
             {selectedWork.slice(0, 5).map((project, index) => (
@@ -1644,29 +1133,13 @@ export default function Home({
                       `/projects/${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
                     }
                   >
-                    {tr(
-                      'View details',
-                      'Voir les détails',
-                      'Details ansehen',
-                      'Ver detalles',
-                      'Se detaljer',
-                      'Visa detaljer',
-                    )}
+                    {t('projects.details')}
                   </Link>
                 </div>
               </article>
             ))}
           </div>
-          <h3 className="subheading">
-            {tr(
-              'A small selection of recent projects',
-              'Une sélection de projets récents',
-              'Eine Auswahl aktueller Projekte',
-              'Una selección de proyectos recientes',
-              'Et lille udvalg af nyere projekter',
-              'Ett litet urval av aktuella projekt',
-            )}
-          </h3>
+          <h3 className="subheading">{t('projects.recent')}</h3>
           <div className="more-projects">
             {selectedWork.slice(5).map((p) => (
               <Link
@@ -1695,22 +1168,13 @@ export default function Home({
           </div>
         </section>
 
-        <AIEngineering tr={tr} />
-        <PortfolioExtras tr={tr} />
-        <GithubActivity tr={tr} />
+        <AIEngineering />
+        <PortfolioExtras />
+        <GithubActivity />
 
         <section className="reference-section section-wrap" id="milestones">
           <div className="section-heading milestone-heading">
-            <h2>
-              {tr(
-                'A Decade In. Just Getting Started.',
-                'Dix ans déjà. Et ce n’est que le début.',
-                'Zehn Jahre dabei. Und das ist erst der Anfang.',
-                'Una década. Y esto apenas comienza.',
-                'Ti år inde. Og det er kun begyndelsen.',
-                'Tio år in. Och det är bara början.',
-              )}
-            </h2>
+            <h2>{t('milestones.title')}</h2>
           </div>
           <div className="milestone-list">
             {[...milestones].reverse().map((item) => (
@@ -1732,35 +1196,15 @@ export default function Home({
 
         <section className="reference-section section-wrap" id="engineering-notes">
           <div className="section-heading">
-            <h2>
-              {tr(
-                'Engineering notes',
-                'Notes techniques',
-                'Engineering-Notizen',
-                'Notas de ingeniería',
-                'Tekniske noter',
-                'Tekniska anteckningar',
-              )}
-            </h2>
-            <p>
-              {tr(
-                'Practical perspectives on building and operating software.',
-                'Perspectives pratiques sur le développement logiciel.',
-                'Praktische Perspektiven auf Softwareentwicklung.',
-                'Perspectivas prácticas sobre desarrollo de software.',
-                'Praktiske perspektiver på softwareudvikling.',
-                'Praktiska perspektiv på mjukvaruutveckling.',
-              )}
-            </p>
+            <h2>{t('notes.title')}</h2>
+            <p>{t('notes.intro')}</p>
           </div>
           <div className="portfolio-engagements">
             {['Background Job Design', 'Beyond Checkout', 'Workflow Automation'].map((title, i) => (
               <article key={title}>
                 <h3>{title}</h3>
                 <p>{['Architecture', 'Payments', 'Product engineering'][i]}</p>
-                <Link href={'/notes#note-' + (i + 1)}>
-                  {tr('Read note', 'Lire', 'Lesen', 'Leer', 'Læs', 'Läs')}
-                </Link>
+                <Link href={'/notes#note-' + (i + 1)}>{t('notes.read')}</Link>
               </article>
             ))}
           </div>
@@ -1769,26 +1213,8 @@ export default function Home({
         <section className="reference-contact" id="contact">
           <div className="section-wrap contact-layout">
             <div className="contact-heading">
-              <h2>
-                {tr(
-                  'Ready to take your digital presence to the next level?',
-                  'Prêt à faire passer votre présence numérique au niveau supérieur ?',
-                  'Bereit, Ihre digitale Präsenz auf die nächste Stufe zu bringen?',
-                  '¿Listo para llevar tu presencia digital al siguiente nivel?',
-                  'Klar til at løfte din digitale tilstedeværelse?',
-                  'Redo att ta din digitala närvaro till nästa nivå?',
-                )}
-              </h2>
-              <p>
-                {tr(
-                  'Reach out to me today and let’s discuss how I can help you achieve your goals.',
-                  'Contactez-moi et discutons de vos objectifs.',
-                  'Kontaktieren Sie mich und lassen Sie uns über Ihre Ziele sprechen.',
-                  'Contáctame y hablemos de cómo alcanzar tus objetivos.',
-                  'Kontakt mig, så vi kan tale om, hvordan jeg kan hjælpe dig med at nå dine mål.',
-                  'Kontakta mig så pratar vi om hur jag kan hjälpa dig att nå dina mål.',
-                )}
-              </p>
+              <h2>{t('contact.title')}</h2>
+              <p>{t('contact.intro')}</p>
             </div>
             <form
               className="contact-panel"
@@ -1834,83 +1260,42 @@ export default function Home({
                     </svg>
                   </div>
                   <div role="status">
-                    <h3>
-                      {tr(
-                        'Message sent!',
-                        'Message envoyé !',
-                        'Nachricht gesendet!',
-                        '¡Mensaje enviado!',
-                        'Besked sendt!',
-                        'Meddelande skickat!',
-                      )}
-                    </h3>
-                    <p>
-                      {tr(
-                        'Thank you for reaching out. I’ll get back to you as soon as I can.',
-                        'Merci pour votre message. Je vous répondrai dès que possible.',
-                        'Vielen Dank für Ihre Nachricht. Ich melde mich so bald wie möglich.',
-                        'Gracias por escribir. Te responderé lo antes posible.',
-                        'Tak for din besked. Jeg vender tilbage hurtigst muligt.',
-                        'Tack för ditt meddelande. Jag återkommer så snart jag kan.',
-                      )}
-                    </p>
+                    <h3>{t('contact.sent')}</h3>
+                    <p>{t('contact.thanks')}</p>
                   </div>
                   <button type="button" className="outline-button" onClick={() => setStatus('')}>
-                    {tr(
-                      'Send another message',
-                      'Envoyer un autre message',
-                      'Weitere Nachricht senden',
-                      'Enviar otro mensaje',
-                      'Send en ny besked',
-                      'Skicka ett nytt meddelande',
-                    )}
+                    {t('contact.again')}
                   </button>
                 </div>
               ) : (
                 <>
                   <label>
-                    {tr('Your name', 'Votre nom', 'Ihr Name', 'Tu nombre', 'Dit navn', 'Ditt namn')}
-                    <input name="name" required maxLength={120} placeholder="Your name" />
+                    {t('contact.name')}
+                    <input
+                      name="name"
+                      required
+                      maxLength={120}
+                      placeholder={t('contact.nameHint')}
+                    />
                   </label>
                   <label>
-                    {tr(
-                      'Your email',
-                      'Votre e-mail',
-                      'Ihre E-Mail',
-                      'Tu correo',
-                      'Din e-mail',
-                      'Din e-post',
-                    )}
+                    {t('contact.email')}
                     <input
                       name="email"
                       type="email"
                       required
                       maxLength={254}
-                      placeholder="Your email address"
+                      placeholder={t('contact.emailHint')}
                     />
                   </label>
                   <label>
-                    {tr(
-                      'Your message',
-                      'Votre message',
-                      'Ihre Nachricht',
-                      'Tu mensaje',
-                      'Din besked',
-                      'Ditt meddelande',
-                    )}
+                    {t('contact.message')}
                     <textarea
                       name="message"
                       required
                       maxLength={5000}
                       rows={6}
-                      placeholder={tr(
-                        'What would you like to say?',
-                        'Votre message',
-                        'Ihre Nachricht',
-                        'Tu mensaje',
-                        'Hvad vil du gerne sige?',
-                        'Vad vill du säga?',
-                      )}
+                      placeholder={t('contact.placeholder')}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                     />
@@ -1918,16 +1303,7 @@ export default function Home({
                   <small className="message-count">{message.length}/5000</small>
                   <input name="website" tabIndex={-1} autoComplete="off" hidden />
                   <button className="primary-button" disabled={busy}>
-                    {busy
-                      ? tr('Sending…', 'Envoi…', 'Senden…', 'Enviando…', 'Sender…', 'Skickar…')
-                      : tr(
-                          'Let’s get in touch',
-                          'Contactez-moi',
-                          'Kontakt aufnehmen',
-                          'Contactemos',
-                          'Lad os komme i kontakt',
-                          'Låt oss höras',
-                        )}{' '}
+                    {busy ? t('contact.sending') : t('contact.send')}{' '}
                     <svg
                       aria-hidden="true"
                       width="18"
@@ -1940,14 +1316,7 @@ export default function Home({
                   </button>
                   {status === 'error' && (
                     <p className="contact-error" role="alert">
-                      {tr(
-                        'Unable to send. Please try again or email me directly.',
-                        'Envoi impossible. Réessayez ou contactez-moi par e-mail.',
-                        'Senden fehlgeschlagen. Bitte erneut versuchen oder direkt per E-Mail kontaktieren.',
-                        'No se pudo enviar. Inténtalo de nuevo o escríbeme directamente.',
-                        'Kunne ikke sende. Prøv igen eller send mig en e-mail.',
-                        'Kunde inte skicka. Försök igen eller mejla mig direkt.',
-                      )}
+                      {t('contact.error')}
                     </p>
                   )}
                 </>
@@ -1959,24 +1328,11 @@ export default function Home({
           </div>
         </section>
       </main>
-      <ScrollToTop
-        drawerOpen={drawerOpen}
-        label={tr(
-          'Back to top',
-          'Retour en haut',
-          'Nach oben',
-          'Volver arriba',
-          'Til toppen',
-          'Till toppen',
-        )}
-      />
+      <ScrollToTop drawerOpen={drawerOpen} label={t('navigation.top')} />
       <footer className="reference-footer">
         <span>© {new Date().getFullYear()} Ronald M. Kasendwa</span>
         <span>
-          Designed with intention. Built with code. ·{' '}
-          <a href="/credits">
-            {tr('Credits', 'Crédits', 'Bildnachweise', 'Créditos', 'Kreditering', 'Bildkrediter')}
-          </a>
+          {t('navigation.signature')} · <a href="/credits">{t('navigation.credits')}</a>
         </span>
         <div className="footer-socials">
           <a href={contact.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer">
