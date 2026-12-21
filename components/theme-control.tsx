@@ -29,19 +29,8 @@ const themes: Array<{
     label: 'Use system theme',
     icon: (
       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-        <rect
-          x="2"
-          y="2.5"
-          width="12"
-          height="8.5"
-          rx="1.5"
-          stroke="currentColor"
-        />
-        <path
-          d="M5.5 13.5h5M8 11v2.5"
-          stroke="currentColor"
-          strokeLinecap="round"
-        />
+        <rect x="2" y="2.5" width="12" height="8.5" rx="1.5" stroke="currentColor" />
+        <path d="M5.5 13.5h5M8 11v2.5" stroke="currentColor" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -78,17 +67,13 @@ export function ThemeControl({
 }: {
   initialPreference?: ThemePreference;
 }) {
-  const [preference, setPreference] =
-    useState<ThemePreference>(initialPreference);
+  const [preference, setPreference] = useState<ThemePreference>(initialPreference);
 
   useEffect(() => {
     const stored =
-      document.documentElement.dataset.themePreference ??
-      localStorage.getItem('theme');
+      document.documentElement.dataset.themePreference ?? localStorage.getItem('theme');
     const initial =
-      stored === 'light' || stored === 'dark' || stored === 'system'
-        ? stored
-        : initialPreference;
+      stored === 'light' || stored === 'dark' || stored === 'system' ? stored : initialPreference;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const handleSystemChange = () => {
       if (document.documentElement.dataset.themePreference === 'system') {

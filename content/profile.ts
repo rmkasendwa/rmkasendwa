@@ -148,46 +148,31 @@ export const selectedWork: Project[] = [
     name: 'Skattebasserne',
     category: 'AI Platform',
     image: '/images/projects/skattebasserne-placeholder.webp',
-    imageAlt:
-      'Browser-style preview of the Skattebasserne AI tax guidance workflow.',
+    imageAlt: 'Browser-style preview of the Skattebasserne AI tax guidance workflow.',
     featured: true,
     description:
       'An AI-assisted tax guidance platform for Danish homeowners navigating a high-stakes, regulation-heavy process. It had to make complex advice feel clear and dependable without sacrificing trust or accuracy at critical decision points.',
     contribution:
       'I led the product engineering work across the experience and platform layers, shaping the AI-assisted workflow, refining the interaction model, and building a dependable foundation for content, data flow, and user guidance.',
-    technologies: [
-      'TypeScript',
-      'Node.js',
-      'PostgreSQL',
-      'AI workflows',
-      'Next.js',
-    ],
+    technologies: ['TypeScript', 'Node.js', 'PostgreSQL', 'AI workflows', 'Next.js'],
   },
   {
     name: 'Locals',
     category: 'Creator Platform',
     image: '/images/projects/locals-placeholder.webp',
-    imageAlt:
-      'Browser-style preview of a creator publishing and community platform.',
+    imageAlt: 'Browser-style preview of a creator publishing and community platform.',
     featured: true,
     description:
       'A creator platform for publishing, community building, subscriptions, and direct audience relationships. It serves creators who need a reliable place to distribute content and turn engagement into recurring revenue.',
     contribution:
       'I contributed across the product surface and underlying services, helping translate a broad creator vision into a coherent experience while keeping the architecture maintainable as the platform grew.',
-    technologies: [
-      'React',
-      'Next.js',
-      'TypeScript',
-      'Subscriptions',
-      'Realtime',
-    ],
+    technologies: ['React', 'Next.js', 'TypeScript', 'Subscriptions', 'Realtime'],
   },
   {
     name: 'awamo360',
     category: 'Core Banking',
     image: '/images/projects/awamo360-placeholder.webp',
-    imageAlt:
-      'Compact product screenshot preview for a core banking operations platform.',
+    imageAlt: 'Compact product screenshot preview for a core banking operations platform.',
     description:
       'A core banking platform supporting loans, savings, fixed deposits, shares, and the operational tooling behind financial services. It serves financial institutions that need dependable workflows in a regulated environment.',
     contribution:
@@ -255,35 +240,26 @@ export const selectedWork: Project[] = [
       'A production payment platform that streamlines payment processing and operational workflows for merchants and businesses. It supports day-to-day financial operations with a focus on reliability, authorization handling, and predictable service behavior.',
     contribution:
       'I contributed across frontend and backend development, implementing scheduled payment workflows, business process automation, authorization logic, API integrations, and production-ready improvements that increased operational efficiency and reliability.',
-    technologies: [
-      'TypeScript',
-      'Node.js',
-      'Payments',
-      'API integrations',
-      'Automation',
-    ],
+    technologies: ['TypeScript', 'Node.js', 'Payments', 'API integrations', 'Automation'],
   },
 ];
 
 export const openSourceTools: OpenSourceTool[] = [
   {
     name: 'airtable-client',
-    description:
-      'A lightweight TypeScript SDK for Airtable workflows and data access.',
+    description: 'A lightweight TypeScript SDK for Airtable workflows and data access.',
     type: 'SDK',
     link: '',
   },
   {
     name: 'mui-extensions / @infinite-debugger/react-mui',
-    description:
-      'A compact set of MUI-focused extensions for faster UI composition.',
+    description: 'A compact set of MUI-focused extensions for faster UI composition.',
     type: 'Component library',
     link: '',
   },
   {
     name: '@infinite-debugger/swagger-to-ts',
-    description:
-      'A utility for turning Swagger schemas into TypeScript interfaces.',
+    description: 'A utility for turning Swagger schemas into TypeScript interfaces.',
     type: 'Utility',
     link: '',
   },
@@ -301,8 +277,7 @@ export const openSourceTools: OpenSourceTool[] = [
   },
   {
     name: 'cropit contribution',
-    description:
-      'A thoughtful contribution to a project focused on better image cropping flows.',
+    description: 'A thoughtful contribution to a project focused on better image cropping flows.',
     type: 'Contribution',
     link: '',
   },
@@ -348,41 +323,25 @@ export const technologies: TechnologyGroup[] = [
   },
   {
     category: 'Tooling',
-    items: [
-      'Git',
-      'GitHub Actions',
-      'pnpm',
-      'npm',
-      'React Query',
-      'OpenAPI',
-      'Swagger',
-    ],
+    items: ['Git', 'GitHub Actions', 'pnpm', 'npm', 'React Query', 'OpenAPI', 'Swagger'],
   },
   {
     category: 'Testing & Quality',
-    items: ['Jest', 'Playwright', 'Unit Testing', 'Integration Testing', 'End-to-End Testing', 'Code Review'],
+    items: [
+      'Jest',
+      'Playwright',
+      'Unit Testing',
+      'Integration Testing',
+      'End-to-End Testing',
+      'Code Review',
+    ],
   },
 ];
 
 export const approach: ApproachStep[] = [
-  [
-    'Understand',
-    'Find the real user problem before prescribing a technical answer.',
-  ],
-  [
-    'Define',
-    'Align product goals, business constraints, and engineering reality.',
-  ],
-  [
-    'Build',
-    'Deliver the smallest complete version that creates meaningful value.',
-  ],
-  [
-    'Operate',
-    'Make quality, deployment, and observability part of the product.',
-  ],
-  [
-    'Evolve',
-    'Use evidence from production to decide what the product needs next.',
-  ],
+  ['Understand', 'Find the real user problem before prescribing a technical answer.'],
+  ['Define', 'Align product goals, business constraints, and engineering reality.'],
+  ['Build', 'Deliver the smallest complete version that creates meaningful value.'],
+  ['Operate', 'Make quality, deployment, and observability part of the product.'],
+  ['Evolve', 'Use evidence from production to decide what the product needs next.'],
 ];

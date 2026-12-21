@@ -30,25 +30,38 @@ const decisions = [
 export default function SonavraCaseStudy() {
   return (
     <main className="case-study page-shell">
-      <Link className="case-study-back" href="/#projects"><NavigationArrow/> Back to selected work</Link>
+      <Link className="case-study-back" href="/#projects">
+        <NavigationArrow /> Back to selected work
+      </Link>
       <p className="eyebrow">Independent product · Open source</p>
-      <h1>Sonavra<span className="case-study-period">.</span></h1>
+      <h1>
+        Sonavra<span className="case-study-period">.</span>
+      </h1>
       <p className="case-study-lead">
-        A self-hosted transcription workspace designed around privacy, resilient processing,
-        and control over the infrastructure.
+        A self-hosted transcription workspace designed around privacy, resilient processing, and
+        control over the infrastructure.
       </p>
       <div className="case-study-meta">
-        <div><span>Role</span><strong>Product engineering · Architecture · Implementation</strong></div>
-        <div><span>Stack</span><strong>Next.js · TypeScript · PostgreSQL · Whisper · Docker</strong></div>
-        <div><span>Status</span><strong>Active development</strong></div>
+        <div>
+          <span>Role</span>
+          <strong>Product engineering · Architecture · Implementation</strong>
+        </div>
+        <div>
+          <span>Stack</span>
+          <strong>Next.js · TypeScript · PostgreSQL · Whisper · Docker</strong>
+        </div>
+        <div>
+          <span>Status</span>
+          <strong>Active development</strong>
+        </div>
       </div>
       <section className="case-study-section">
         <p className="eyebrow">The challenge</p>
         <h2>Transcription should not require surrendering control of the workflow.</h2>
         <p>
           Uploading audio is the easy part. A dependable transcription product must handle
-          long-running processing, failures, private storage, speaker-aware output, and
-          the operational reality of running everything on your own infrastructure.
+          long-running processing, failures, private storage, speaker-aware output, and the
+          operational reality of running everything on your own infrastructure.
         </p>
       </section>
       <section className="case-study-section">
@@ -69,15 +82,22 @@ export default function SonavraCaseStudy() {
         <h2>Product thinking, from interface to infrastructure.</h2>
         <p>
           Sonavra brings together user experience, API design, data modeling, asynchronous
-          processing, object storage, local tooling, and deployment. It is an evolving
-          engineering project, not a claim of production scale or commercial adoption.
+          processing, object storage, local tooling, and deployment. It is an evolving engineering
+          project, not a claim of production scale or commercial adoption.
         </p>
-        <a className="case-study-link" href="https://github.com/Infinite-Debugger/sonavra" target="_blank" rel="noopener noreferrer">
+        <a
+          className="case-study-link"
+          href="https://github.com/Infinite-Debugger/sonavra"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Explore the source on GitHub
         </a>
       </section>
       <footer className="case-study-footer">
-        <Link className="detail-nav-link" href="/#projects"><NavigationArrow/> All selected work</Link>
+        <Link className="detail-nav-link" href="/#projects">
+          <NavigationArrow /> All selected work
+        </Link>
         <a href="mailto:kasendwaronald@gmail.com">Discuss a project</a>
       </footer>
     </main>

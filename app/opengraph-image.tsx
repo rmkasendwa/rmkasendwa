@@ -65,9 +65,7 @@ export default function OpenGraphImage() {
             gap: 16,
           }}
         >
-          <span
-            style={{ fontSize: 27, fontWeight: 700, letterSpacing: '-0.06em' }}
-          >
+          <span style={{ fontSize: 27, fontWeight: 700, letterSpacing: '-0.06em' }}>
             RMK<span style={{ color: '#81bfa2' }}>.</span>
           </span>
           <span
@@ -158,12 +156,8 @@ export default function OpenGraphImage() {
           fontSize: 16,
         }}
       >
-        <span>
-          Product thinking · Software engineering · Cloud infrastructure
-        </span>
-        <span style={{ color: '#f4f2ec', fontWeight: 600 }}>
-          rmkasendwa.com
-        </span>
+        <span>Product thinking · Software engineering · Cloud infrastructure</span>
+        <span style={{ color: '#f4f2ec', fontWeight: 600 }}>rmkasendwa.com</span>
       </div>
     </div>,
     size,
