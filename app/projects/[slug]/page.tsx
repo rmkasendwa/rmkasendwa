@@ -29,27 +29,31 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       </Link>
       <p className="project-category-line">{t(project.category)}</p>
       <h1>{project.name}</h1>
-      <p className="case-lead">{project.description}</p>
+      <p className="case-lead">{t(project.description)}</p>
       <div className="case-preview">
-        <ProjectMockup name={project.name} label={t('projects.image', { name: project.name })} />
+        <ProjectMockup
+          translate={t}
+          name={project.name}
+          label={t('projects.image', { name: project.name })}
+        />
         <small>{t('projects.preview')}</small>
       </div>
       {insight && (
         <section>
           <h2>{t('projects.context')}</h2>
-          <p>{insight.context}</p>
+          <p>{t(insight.context)}</p>
         </section>
       )}
       <section>
         <h2>{t('projects.contribution')}</h2>
-        <p>{project.contribution}</p>
+        <p>{t(project.contribution)}</p>
       </section>
       {insight && (
         <section>
           <h2>{t('projects.focus')}</h2>
           <div className="case-focus">
             {insight.focus.map((item) => (
-              <article key={item}>{item}</article>
+              <article key={item}>{t(item)}</article>
             ))}
           </div>
         </section>

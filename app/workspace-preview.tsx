@@ -1,4 +1,6 @@
+import type { translator } from '@/i18n/translate';
 export default function DistinctWorkspace({
+  translate,
   kind,
   name,
   accent,
@@ -8,6 +10,7 @@ export default function DistinctWorkspace({
   bg,
   line,
 }: {
+  translate: ReturnType<typeof translator>;
   kind: string;
   name: string;
   accent: string;
@@ -53,16 +56,20 @@ export default function DistinctWorkspace({
     return (
       <g>
         {heading(
-          swagger ? 'OpenAPI to TypeScript' : api ? 'API request explorer' : 'Utility library',
-          'Developer workspace · illustrative example',
+          swagger
+            ? translate('preview.openapiToTypeScript')
+            : api
+              ? translate('preview.apiRequestExplorer')
+              : translate('preview.utilityLibrary'),
+          translate('preview.developerWorkspaceIllustrativeExample'),
         )}
         {rect(43, 140, 325, 285)}
         {rect(380, 140, 327, 285)}
         <text x="57" y="165" fontSize="12" fill={muted}>
-          {swagger ? 'schema.yaml' : api ? 'Request · GET' : 'collections.ts'}
+          {swagger ? 'schema.yaml' : api ? translate('preview.requestGET') : 'collections.ts'}
         </text>
         <text x="395" y="165" fontSize="12" fill={muted}>
-          {swagger ? 'generated.ts' : api ? 'Response · 200 OK' : 'example.test.ts'}
+          {swagger ? 'generated.ts' : api ? translate('preview.responseOK') : 'example.test.ts'}
         </text>
         {code(
           swagger
@@ -117,7 +124,7 @@ export default function DistinctWorkspace({
           195,
         )}
         <text x="395" y="405" fill="#72d8a8" fontSize="12">
-          ✓ Example output
+          {translate('preview.ExampleOutput')}
         </text>
       </g>
     );
@@ -126,7 +133,7 @@ export default function DistinctWorkspace({
   if (kind === 'editor')
     return (
       <g>
-        {heading('Crop image', 'Adjust framing and export')}
+        {heading(translate('preview.cropImage'), translate('preview.adjustFramingAndExport'))}
         {rect(43, 140, 465, 282, '#27394a')}
         <svg x="55" y="151" width="441" height="260" viewBox="0 0 441 260">
           <rect width="441" height="260" fill="#9dc6d6" />
@@ -146,13 +153,13 @@ export default function DistinctWorkspace({
         </svg>
         {rect(522, 140, 185, 282)}
         <text x="538" y="166" fontSize="13" fill={ink}>
-          Crop settings
+          {translate('preview.cropSettings')}
         </text>
         {[
-          'Aspect ratio   4:3',
-          'Zoom             125%',
-          'Rotation         0°',
-          'Output          PNG',
+          translate('preview.aspectRatio'),
+          translate('preview.zoom'),
+          translate('preview.rotation'),
+          translate('preview.outputPNG'),
         ].map((t, i) => (
           <g key={t}>
             <text x="538" y={200 + i * 43} fontSize="12" fill={muted}>
@@ -163,7 +170,7 @@ export default function DistinctWorkspace({
         ))}
         <rect x="538" y="378" width="152" height="28" rx="5" fill={accent} />
         <text x="614" y="396" textAnchor="middle" fontSize="12" fill="white">
-          Export image
+          {translate('preview.exportImage')}
         </text>
       </g>
     );
@@ -172,8 +179,12 @@ export default function DistinctWorkspace({
     return (
       <g>
         {heading(
-          kind === 'world' ? 'Interactive world map' : 'Trading sessions',
-          kind === 'world' ? 'Regional data · SVG layers' : 'Market hours · UTC',
+          kind === 'world'
+            ? translate('preview.interactiveWorldMap')
+            : translate('preview.tradingSessions'),
+          kind === 'world'
+            ? translate('preview.regionalDataSVGLayers')
+            : translate('preview.marketHoursUTC'),
         )}
         {rect(43, 140, 664, 282)}
         {kind === 'world' ? (
@@ -216,7 +227,7 @@ export default function DistinctWorkspace({
                 <path d={`M${155 + i * 42} 184V390`} stroke={line} />
               </g>
             ))}
-            {['Sydney', 'Tokyo', 'London', 'New York'].map((t, i) => (
+            {['Sydney', 'Tokyo', translate('preview.london'), 'New York'].map((t, i) => (
               <g key={t}>
                 <text x="58" y={213 + i * 48} fontSize="12" fill={ink}>
                   {t}
@@ -236,8 +247,8 @@ export default function DistinctWorkspace({
         )}
         <text x="58" y="407" fontSize="11" fill={muted}>
           {kind === 'world'
-            ? '● Sample regional values · Natural Earth outlines'
-            : 'Session overlap · illustrative schedule'}
+            ? translate('preview.SampleRegionalValues')
+            : translate('preview.sessionOverlapIllustrativeSchedule')}
         </text>
       </g>
     );
@@ -245,18 +256,31 @@ export default function DistinctWorkspace({
   if (kind === 'components')
     return (
       <g>
-        {heading('Component playground', 'Material UI · reusable interface patterns')}
+        {heading(
+          translate('preview.componentPlayground'),
+          translate('preview.materialUIReusableInterface'),
+        )}
         {rect(43, 140, 200, 282)}
-        {['Buttons', 'Inputs', 'Data grid', 'Dialogs', 'Navigation'].map((t, i) => (
+        {[
+          translate('preview.buttons'),
+          translate('preview.inputs'),
+          translate('preview.dataGrid'),
+          translate('preview.dialogs'),
+          translate('preview.navigation'),
+        ].map((t, i) => (
           <text key={t} x="60" y={175 + i * 43} fontSize="13" fill={i === 0 ? accent : ink}>
             {t}
           </text>
         ))}
         {rect(255, 140, 452, 282)}
         <text x="275" y="170" fontSize="14" fill={ink}>
-          Button variants
+          {translate('preview.buttonVariants')}
         </text>
-        {['Contained', 'Outlined', 'Text'].map((t, i) => (
+        {[
+          translate('preview.contained'),
+          translate('preview.outlined'),
+          translate('preview.text'),
+        ].map((t, i) => (
           <g key={t}>
             <rect
               x={275 + i * 132}
@@ -279,19 +303,19 @@ export default function DistinctWorkspace({
           </g>
         ))}
         <text x="275" y="250" fontSize="14" fill={ink}>
-          Form controls
+          {translate('preview.formControls')}
         </text>
         {rect(275, 265, 405, 36, bg)}
         <text x="288" y="288" fontSize="12" fill={muted}>
-          Email address
+          {translate('preview.emailAddress')}
         </text>
         <rect x="275" y="320" width="42" height="22" rx="11" fill={accent} />
         <circle cx="305" cy="331" r="8" fill="white" />
         <text x="330" y="335" fontSize="12" fill={ink}>
-          Enabled
+          {translate('preview.enabled')}
         </text>
         <text x="275" y="390" fontSize="12" fill={muted}>
-          Accessible component states
+          {translate('preview.accessibleComponentStates')}
         </text>
       </g>
     );
@@ -299,11 +323,11 @@ export default function DistinctWorkspace({
   if (kind === 'ticks')
     return (
       <g>
-        {heading('Live tick stream', 'Market feed · sample events')}
+        {heading(translate('preview.liveTickStream'), translate('preview.marketFeedSampleEvents'))}
         {rect(43, 140, 420, 282)}
         {rect(475, 140, 232, 282)}
         <text x="58" y="165" fontSize="12" fill={ink}>
-          Price movement
+          {translate('preview.priceMovement')}
         </text>
         {Array.from({ length: 28 }, (_, i) => {
           const y = 290 - i * 3 + Math.sin(i * 1.7) * 27;
@@ -322,7 +346,7 @@ export default function DistinctWorkspace({
           );
         })}
         <text x="490" y="165" fontSize="12" fill={ink}>
-          Time &amp; sales
+          {translate('preview.timeAmpSales')}
         </text>
         {Array.from({ length: 10 }, (_, i) => (
           <g key={i}>
@@ -341,21 +365,37 @@ export default function DistinctWorkspace({
     );
 
   const titles: Record<string, string> = {
-    passes: 'Digital passes',
-    matches: 'Recommended business matches',
-    payments: 'Merchant transactions',
-    registry: 'Project registry',
+    passes: translate('preview.digitalPasses'),
+    matches: translate('preview.recommendedBusinessMatches'),
+    payments: translate('preview.merchantTransactions'),
+    registry: translate('preview.projectRegistry'),
   };
   const entries: Record<string, string[]> = {
-    passes: ['Conference access', 'Visitor pass', 'Member card'],
-    matches: ['Logistics partner', 'Renewable energy supplier', 'Technology services'],
-    payments: ['Merchant settlement', 'Scheduled transfer', 'Card payment'],
-    registry: ['Digital infrastructure', 'Service integration', 'Regional connectivity'],
+    passes: [
+      translate('preview.conferenceAccess'),
+      translate('preview.visitorPass'),
+      translate('preview.memberCard'),
+    ],
+    matches: [
+      translate('preview.logisticsPartner'),
+      translate('preview.renewableEnergySupplier'),
+      translate('preview.technologyServices'),
+    ],
+    payments: [
+      translate('preview.merchantSettlement'),
+      translate('preview.scheduledTransfer'),
+      translate('preview.cardPayment'),
+    ],
+    registry: [
+      translate('preview.digitalInfrastructure'),
+      translate('preview.serviceIntegration'),
+      translate('preview.regionalConnectivity'),
+    ],
   };
 
   return (
     <g>
-      {heading(titles[kind] || name, 'Illustrative workspace · sample records')}
+      {heading(titles[kind] || name, translate('preview.illustrativeWorkspaceSampleRecords'))}
       {kind === 'passes' ? (
         entries.passes.map((t, i) => (
           <g key={t}>
@@ -379,7 +419,7 @@ export default function DistinctWorkspace({
               ) : null,
             )}
             <text x={60 + i * 225} y="370" fontSize="11" fill="white">
-              Sample pass
+              {translate('preview.samplePass')}
             </text>
           </g>
         ))
@@ -395,10 +435,11 @@ export default function DistinctWorkspace({
               {t}
             </text>
             <text x="122" y={198 + i * 90} fontSize="11" fill={muted}>
-              Business opportunity · sample profile
+              {translate('preview.businessOpportunitySampleProfile')}
             </text>
             <text x="650" y={186 + i * 90} textAnchor="end" fontSize="14" fill={accent}>
-              {96 - i * 5}% match
+              {96 - i * 5}
+              {translate('preview.Match')}
             </text>
           </g>
         ))
@@ -406,17 +447,19 @@ export default function DistinctWorkspace({
         <g>
           {rect(43, 140, 664, 282)}
           <text x="60" y="166" fontSize="12" fill={muted}>
-            {kind === 'payments' ? 'TRANSACTION' : 'PROJECT'}
+            {kind === 'payments' ? translate('preview.transaction') : translate('preview.project')}
           </text>
           <text x="460" y="166" fontSize="12" fill={muted}>
-            {kind === 'payments' ? 'AMOUNT' : 'PROGRESS'}
+            {kind === 'payments' ? translate('preview.amount') : translate('preview.progress')}
           </text>
           <text x="610" y="166" fontSize="12" fill={muted}>
-            STATUS
+            {translate('preview.status')}
           </text>
           {[
             ...(entries[kind] || []),
-            kind === 'payments' ? 'Utility payment' : 'Reporting upgrade',
+            kind === 'payments'
+              ? translate('preview.utilityPayment')
+              : translate('preview.reportingUpgrade'),
           ].map((t, i) => (
             <g key={t}>
               <path d={`M58 ${181 + i * 56}H692`} stroke={line} />
@@ -441,7 +484,11 @@ export default function DistinctWorkspace({
                 </g>
               )}
               <text x="610" y={205 + i * 56} fontSize="11" fill={accent}>
-                {i === 1 ? 'Pending' : kind === 'payments' ? 'Settled' : 'Active'}
+                {i === 1
+                  ? translate('preview.pending')
+                  : kind === 'payments'
+                    ? translate('preview.settled')
+                    : translate('preview.active')}
               </text>
             </g>
           ))}

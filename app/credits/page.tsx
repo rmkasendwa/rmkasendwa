@@ -14,15 +14,15 @@ export default async function Credits() {
       <h1>{t('navigation.assets')}</h1>
       <h2>{t('navigation.planet')}</h2>
       <p>
-        3D model by cmzw.{' '}
+        {t('credits.author')}{' '}
         <a href="https://sketchfab.com/3d-models/stylized-planet-789725db86f547fc9163b00f302c3e70">
           {t('navigation.model')}
         </a>
-        , licensed under{' '}
+        {t('credits.license')}{' '}
         <a href="https://creativecommons.org/licenses/by/4.0/">
           Creative Commons Attribution 4.0 International
         </a>
-        . The model is displayed with custom lighting, scale and rotation.
+        {t('credits.rendering')}
       </p>
     </main>
   );

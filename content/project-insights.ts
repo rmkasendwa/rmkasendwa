@@ -1,80 +1,44 @@
-export const projectInsights: Record<string, { context: string; focus: string[] }> = {
+import type { Key } from '@/i18n/translate';
+type InsightKey = Extract<Key, `insights.${string}`>;
+export const projectInsights: Record<string, { context: InsightKey; focus: InsightKey[] }> = {
   Skattebasserne: {
-    context:
-      'Tax guidance needs to make complex information understandable while preserving trust at consequential decision points.',
-    focus: [
-      'Document and guidance workflows',
-      'Content and data flow',
-      'Clear user interactions around AI-assisted guidance',
-    ],
+    context: 'insights.taxContext',
+    focus: ['insights.taxFocus1', 'insights.taxFocus2', 'insights.taxFocus3'],
   },
   Locals: {
-    context:
-      'Creators need a coherent experience across publishing, community engagement and recurring subscriptions.',
-    focus: [
-      'Account and onboarding flows',
-      'Two-factor authentication',
-      'API integration and monorepo tooling',
-    ],
+    context: 'insights.localsContext',
+    focus: ['insights.localsFocus1', 'insights.localsFocus2', 'insights.localsFocus3'],
   },
   awamo360: {
-    context:
-      'Financial institutions depend on consistent operational workflows across multiple financial products.',
-    focus: [
-      'Loans, savings, deposits and shares',
-      'Transaction workflows',
-      'Automated testing and release validation',
-    ],
+    context: 'insights.awamoContext',
+    focus: ['insights.awamoFocus1', 'insights.awamoFocus2', 'insights.awamoFocus3'],
   },
   'Formula.Monks Topology': {
-    context:
-      'Recurring operational work needs configurable automation rather than hard-coded handoffs.',
-    focus: [
-      'REST APIs and authentication',
-      'Configurable automation engine',
-      'Operational data flows and deployment',
-    ],
+    context: 'insights.topologyContext',
+    focus: ['insights.topologyFocus1', 'insights.topologyFocus2', 'insights.topologyFocus3'],
   },
   'Traccar SaaS': {
-    context:
-      'Fleet operators need clear visibility into vehicle activity and day-to-day operations.',
-    focus: [
-      'Tracking and operational visibility',
-      'Management workflows',
-      'Maintainability and production reliability',
-    ],
+    context: 'insights.traccarContext',
+    focus: ['insights.traccarFocus1', 'insights.traccarFocus2', 'insights.traccarFocus3'],
   },
   'Sliding Tiles': {
-    context:
-      'A multiplayer puzzle needs responsive interaction without making the game difficult to understand.',
-    focus: ['Real-time multiplayer interaction', 'WebSocket communication', 'Self-hosted delivery'],
+    context: 'insights.tilesContext',
+    focus: ['insights.tilesFocus1', 'insights.tilesFocus2', 'insights.tilesFocus3'],
   },
   'Airtable Client': {
-    context:
-      'Typed access to Airtable reduces integration friction for developers building internal tools.',
-    focus: ['SDK interface design', 'TypeScript abstractions', 'Predictable API access'],
+    context: 'insights.airtableContext',
+    focus: ['insights.airtableFocus1', 'insights.airtableFocus2', 'insights.airtableFocus3'],
   },
   'Dubai Chamber Match': {
-    context:
-      'Business matching requires structured information and workflows that reflect institutional requirements.',
-    focus: ['Business rules', 'User-facing workflows', 'Backend integration'],
+    context: 'insights.dubaiContext',
+    focus: ['insights.dubaiFocus1', 'insights.dubaiFocus2', 'insights.dubaiFocus3'],
   },
   PIMIS: {
-    context:
-      'Public-sector information management calls for dependable, maintainable operational systems.',
-    focus: [
-      'Structured information management',
-      'Institutional workflows',
-      'Engineering foundations',
-    ],
+    context: 'insights.pimisContext',
+    focus: ['insights.pimisFocus1', 'insights.pimisFocus2', 'insights.pimisFocus3'],
   },
   'PayWay Express': {
-    context:
-      'Merchant payment operations require predictable authorization and dependable transaction workflows.',
-    focus: [
-      'Scheduled payments',
-      'Authorization and API integrations',
-      'Business process automation and production support',
-    ],
+    context: 'insights.paywayContext',
+    focus: ['insights.paywayFocus1', 'insights.paywayFocus2', 'insights.paywayFocus3'],
   },
 };

@@ -1,6 +1,8 @@
+import { requestLanguage } from '@/i18n/server';
+import { translator } from '@/i18n/translate';
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Ronald M. Kasendwa — Product Engineer';
+export const alt = 'Ronald M. Kasendwa';
 
 export const size = {
   width: 1200,
@@ -9,7 +11,8 @@ export const size = {
 
 export const contentType = 'image/png';
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const t = translator((await requestLanguage()).initialLocale);
   return new ImageResponse(
     <div
       style={{
@@ -86,7 +89,7 @@ export default function OpenGraphImage() {
               textTransform: 'uppercase',
             }}
           >
-            Kampala · Uganda
+            {t('social.tagline')}
           </span>
         </div>
 
@@ -111,7 +114,7 @@ export default function OpenGraphImage() {
               background: '#81bfa2',
             }}
           />
-          Product Engineer
+          {t('social.profession')}
         </div>
       </div>
 
@@ -146,7 +149,7 @@ export default function OpenGraphImage() {
             lineHeight: 0.97,
           }}
         >
-          Turning ideas into products that last.
+          {t('social.slogan')}
         </div>
       </div>
 
@@ -162,7 +165,7 @@ export default function OpenGraphImage() {
           fontSize: 16,
         }}
       >
-        <span>Product thinking · Software engineering · Cloud infrastructure</span>
+        <span>{t('social.skills')}</span>
         <span style={{ color: '#f4f2ec', fontWeight: 600 }}>rmkasendwa.com</span>
       </div>
     </div>,

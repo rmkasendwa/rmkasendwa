@@ -17,10 +17,12 @@ export default function Milestones() {
             </div>
             <div className="milestone-card">
               <div className="milestone-card-heading">
-                <h3>{item.title}</h3>
-                <span className="milestone-year">{item.year}</span>
+                <h3>{t(item.title)}</h3>
+                <span className="milestone-year">
+                  {'yearKey' in item ? t(item.yearKey) : item.year}
+                </span>
               </div>
-              <p>{item.copy}</p>
+              <p>{t(item.copy)}</p>
             </div>
           </article>
         ))}
