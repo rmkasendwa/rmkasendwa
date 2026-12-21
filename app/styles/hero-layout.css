@@ -1,0 +1,112 @@
+/* Executive hero: one-line name on desktop, natural wrapping on smaller screens. */
+.reference-hero {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 64px);
+}
+.reference-hero .hero-copy {
+  min-width: 0;
+  container-type: inline-size;
+}
+.reference-hero .reference-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid var(--rp-border);
+  border-radius: 999px;
+  letter-spacing: 0.045em;
+  font-size: 0.72rem;
+  margin-bottom: 28px;
+}
+.reference-hero h1 {
+  font-size: clamp(2rem, 8.5cqi, 4.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.reference-hero .hero-title {
+  margin: 18px 0 16px;
+  font-size: clamp(1.1rem, 3.5cqi, 1.65rem);
+}
+.reference-hero .hero-summary {
+  max-width: 600px;
+}
+.reference-hero .portrait-wrap img {
+  box-shadow:
+    0 0 0 1px var(--rp-border),
+    0 24px 70px #0004,
+    0 0 65px #9175ff20;
+}
+@media (max-width: 900px) {
+  .reference-hero {
+    grid-template-columns: 1fr;
+  }
+  .reference-hero h1 {
+    font-size: clamp(2rem, 8.5cqi, 4.4rem);
+    white-space: normal;
+  }
+}
+.education-card .education-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: 18px;
+}
+.education-resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rp-purple);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.education-resources a:hover {
+  text-decoration-thickness: 2px;
+}
+.education-resources a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.education-resources svg {
+  flex: none;
+}
+/* Keep full-bleed decoration within the available viewport, excluding the scrollbar. */
+body {
+  container-type: inline-size;
+}
+html {
+  overflow-x: clip;
+}
+.section-wrap {
+  min-width: 0;
+  max-inline-size: 1220px;
+}
+.contact-layout.section-wrap {
+  max-inline-size: 1260px;
+}
+.company-marquee {
+  min-width: 0;
+  max-inline-size: 100%;
+}
+.reference-hero > *,
+.contact-layout > *,
+.about-layout > * {
+  min-width: 0;
+}
+.language-flag-icon {
+  display: block;
+  width: 22px;
+  height: 15px;
+  flex: none;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--rp-border);
+}
+/* Match the root canvas exposed by native elastic overscroll to the active theme. */
+html {
+  background-color: var(--rp-bg);
+}

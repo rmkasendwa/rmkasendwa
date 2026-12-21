@@ -1,0 +1,242 @@
+/* Journey: alternating cards on a shared chronological spine. */
+@media (min-width: 900px) {
+  #milestones .milestone-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 76px;
+    row-gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    position: relative;
+    align-items: start;
+  }
+  #milestones .milestone-list::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 31px;
+    bottom: 31px;
+    width: 1px;
+    background: var(--rp-border);
+    transform: translateX(-50%);
+  }
+  #milestones .milestone-list article {
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  #milestones .milestone-list article:nth-child(odd) .milestone-marker {
+    left: auto;
+    right: -53px;
+  }
+  #milestones .milestone-list article:nth-child(even) .milestone-marker {
+    left: -53px;
+    right: auto;
+  }
+  #milestones .milestone-list article:nth-child(even) .milestone-marker {
+    top: 116px;
+  }
+  #milestones .milestone-list article:nth-child(even) .milestone-card {
+    margin-top: 100px;
+  }
+  #milestones .milestone-card {
+    flex: 1;
+    position: relative;
+  }
+  #milestones .milestone-card::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    width: 23px;
+    height: 1px;
+    background: var(--rp-border);
+  }
+  #milestones article:nth-child(odd) .milestone-card::before {
+    right: -24px;
+  }
+  #milestones article:nth-child(even) .milestone-card::before {
+    left: -24px;
+  }
+  #milestones article:nth-child(odd):hover .milestone-card {
+    transform: translateX(-3px);
+  }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  #milestones article:nth-child(odd):hover .milestone-card {
+    transform: none;
+  }
+}
+/* Equal marker intervals; each card occupies one alternating grid row. */
+@media (min-width: 900px) {
+  #milestones .milestone-list {
+    row-gap: 0;
+    grid-auto-rows: minmax(128px, 1fr);
+    align-items: start;
+  }
+  #milestones .milestone-list::before {
+    display: none;
+  }
+  #milestones .milestone-list article {
+    display: block;
+    align-self: stretch;
+    min-height: 128px;
+  }
+  #milestones .milestone-list article:nth-child(odd) {
+    grid-column: 1;
+  }
+  #milestones .milestone-list article:nth-child(even) {
+    grid-column: 2;
+  }
+  #milestones .milestone-list article:nth-child(even) .milestone-card {
+    margin-top: 0;
+  }
+  #milestones .milestone-list article:nth-child(even) .milestone-marker {
+    top: 16px;
+  }
+  #milestones .milestone-list article:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 31px;
+    height: 100%;
+    width: 1px;
+    background: var(--rp-border);
+    pointer-events: none;
+  }
+  #milestones .milestone-list article:nth-child(odd)::after {
+    right: -38px;
+  }
+  #milestones .milestone-list article:nth-child(even)::after {
+    left: -38px;
+  }
+  #milestones .milestone-marker {
+    z-index: 1;
+  }
+  #milestones .milestone-card {
+    margin-bottom: 12px;
+  }
+}
+@media (min-width: 900px) {
+  #milestones .milestone-list article:nth-child(1) {
+    grid-row: 1;
+  }
+  #milestones .milestone-list article:nth-child(2) {
+    grid-row: 2;
+  }
+  #milestones .milestone-list article:nth-child(3) {
+    grid-row: 3;
+  }
+  #milestones .milestone-list article:nth-child(4) {
+    grid-row: 4;
+  }
+  #milestones .milestone-list article:nth-child(5) {
+    grid-row: 5;
+  }
+  #milestones .milestone-list article:nth-child(6) {
+    grid-row: 6;
+  }
+  #milestones .milestone-list article:nth-child(7) {
+    grid-row: 7;
+  }
+  #milestones .milestone-list article:nth-child(8) {
+    grid-row: 8;
+  }
+  #milestones .milestone-list article:nth-child(9) {
+    grid-row: 9;
+  }
+  #milestones .milestone-list article:nth-child(10) {
+    grid-row: 10;
+  }
+  #milestones .milestone-list article:nth-child(11) {
+    grid-row: 11;
+  }
+  #milestones .milestone-list article:nth-child(12) {
+    grid-row: 12;
+  }
+  #milestones .milestone-list article:nth-child(13) {
+    grid-row: 13;
+  }
+  #milestones .milestone-list article:nth-child(14) {
+    grid-row: 14;
+  }
+  #milestones .milestone-list article:nth-child(15) {
+    grid-row: 15;
+  }
+  #milestones .milestone-list article:nth-child(16) {
+    grid-row: 16;
+  }
+  #milestones .milestone-list article:nth-child(17) {
+    grid-row: 17;
+  }
+  #milestones .milestone-list article:nth-child(18) {
+    grid-row: 18;
+  }
+  #milestones .milestone-list article:nth-child(19) {
+    grid-row: 19;
+  }
+  #milestones .milestone-list article:nth-child(20) {
+    grid-row: 20;
+  }
+  #milestones .milestone-list article:nth-child(21) {
+    grid-row: 21;
+  }
+  #milestones .milestone-list article:nth-child(22) {
+    grid-row: 22;
+  }
+  #milestones .milestone-list article:nth-child(23) {
+    grid-row: 23;
+  }
+  #milestones .milestone-list article:nth-child(24) {
+    grid-row: 24;
+  }
+  #milestones .milestone-list article:nth-child(25) {
+    grid-row: 25;
+  }
+  #milestones .milestone-list article:nth-child(26) {
+    grid-row: 26;
+  }
+  #milestones .milestone-list article:nth-child(27) {
+    grid-row: 27;
+  }
+  #milestones .milestone-list article:nth-child(28) {
+    grid-row: 28;
+  }
+  #milestones .milestone-list article:nth-child(29) {
+    grid-row: 29;
+  }
+  #milestones .milestone-list article:nth-child(30) {
+    grid-row: 30;
+  }
+  #milestones .milestone-list article:nth-child(31) {
+    grid-row: 31;
+  }
+  #milestones .milestone-list article:nth-child(32) {
+    grid-row: 32;
+  }
+  #milestones .milestone-list article:nth-child(33) {
+    grid-row: 33;
+  }
+  #milestones .milestone-list article:nth-child(34) {
+    grid-row: 34;
+  }
+  #milestones .milestone-list article:nth-child(35) {
+    grid-row: 35;
+  }
+  #milestones .milestone-list article:nth-child(36) {
+    grid-row: 36;
+  }
+  #milestones .milestone-list article:nth-child(37) {
+    grid-row: 37;
+  }
+  #milestones .milestone-list article:nth-child(38) {
+    grid-row: 38;
+  }
+  #milestones .milestone-list article:nth-child(39) {
+    grid-row: 39;
+  }
+  #milestones .milestone-list article:nth-child(40) {
+    grid-row: 40;
+  }
+}

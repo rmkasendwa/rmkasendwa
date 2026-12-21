@@ -1,0 +1,11 @@
+/* Reference-inspired portfolio: self-authored visual system, no copied assets */
+:root {
+  --rp-bg: #080b16;
+  --rp-panel: #10172a;
+  --rp-panel2: #151e34;
+  --rp-text: #edf2ff;
+  --rp-muted: #9ba8c3;
+  --rp-purple: #9175ff;
+  --rp-cyan: #61dfe8;
+  --rp-border: rgba(174, 190, 235, 0.16);
+}
