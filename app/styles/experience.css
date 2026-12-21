@@ -1,0 +1,59 @@
+.experience-list {
+  border-top: 1px solid var(--rp-border);
+}
+.experience-entry {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 22px;
+  border-bottom: 1px solid var(--rp-border);
+  padding: 32px 16px;
+}
+.experience-period,
+.milestone-year {
+  font-size: 0.83rem;
+  color: var(--rp-cyan);
+}
+.experience-entry h3 {
+  font-size: 1.38rem;
+  margin: 0 0 8px;
+}
+.experience-entry h4 {
+  color: var(--rp-purple);
+  margin: 0;
+  font-weight: 650;
+}
+.experience-entry p {
+  line-height: 1.75;
+  color: var(--rp-muted);
+  max-width: 750px;
+}
+.education-card {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  padding: 38px;
+  background: var(--rp-panel);
+  border: 1px solid var(--rp-border);
+  border-radius: 20px;
+}
+.education-symbol {
+  font-size: 2rem;
+  line-height: 1;
+  flex: 0 0 2.5rem;
+  text-align: center;
+  margin-top: 0;
+}
+.education-card h3 {
+  font-size: 1.4rem;
+  margin: 0 0 12px;
+}
+.education-card p {
+  margin: 0;
+  color: var(--rp-muted);
+  line-height: 1.7;
+}
+.reference-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}

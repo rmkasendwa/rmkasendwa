@@ -1,0 +1,18 @@
+export default {
+  invalid: 'Bitte eine gültige E-Mail-Adresse eingeben.',
+  required: 'Bitte füllen Sie dieses Feld aus.',
+  title: 'Bereit, Ihre digitale Präsenz auf die nächste Stufe zu bringen?',
+  intro: 'Kontaktieren Sie mich und lassen Sie uns über Ihre Ziele sprechen.',
+  sent: 'Nachricht gesendet!',
+  thanks: 'Vielen Dank für Ihre Nachricht. Ich melde mich so bald wie möglich.',
+  again: 'Weitere Nachricht senden',
+  name: 'Ihr Name',
+  email: 'Ihre E-Mail',
+  message: 'Ihre Nachricht',
+  placeholder: 'Ihre Nachricht',
+  sending: 'Senden…',
+  send: 'Kontakt aufnehmen',
+  error: 'Senden fehlgeschlagen. Bitte erneut versuchen oder direkt per E-Mail kontaktieren.',
+  nameHint: 'Dein Name',
+  emailHint: 'Deine E-Mail-Adresse',
+} satisfies typeof import('../en/contact').default;

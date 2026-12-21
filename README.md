@@ -41,3 +41,38 @@ I enjoy building products that are fast, scalable, and enjoyable to use.
 Simplicity • Maintainability • Automation • Continuous Improvement
 
 </div>
+
+## Portfolio development
+
+Use Node.js 22.9 or newer. Install the locked dependencies with `npm ci`, then run
+`npm run dev`. Use `npm run build` followed by `npm start` for production testing.
+The contact and activity endpoints require their deployment secrets for live data.
+Keep local credentials out of Git.
+
+| Command                               | Purpose                                                       |
+| ------------------------------------- | ------------------------------------------------------------- |
+| `npm run format`                      | Apply Prettier to tracked source formats                      |
+| `npm run format:check`                | Check formatting without writing files                        |
+| `npm run typecheck` or `npm run lint` | Check TypeScript without emitting output                      |
+| `npm run i18n:check`                  | Compare all locale keys, values and placeholders with English |
+| `npm test`                            | Run the catalog checks and language behavior tests            |
+| `npm run build`                       | Produce the Next.js production build                          |
+
+Pull requests and pushes to main run formatting, type checks, tests and the production build.
+
+### Where to make changes
+
+- Compose the homepage in `app/reference-home.tsx`. Section views live in
+  `components/sections`, shared navigation in `components`, hooks in `hooks`
+  and editorial data in `content`. Existing AI, product and activity views live in `app`.
+- Keep the import sequence in `app/reference.css` intact when editing `app/styles`.
+  Later files include responsive and theme overrides that depend on earlier rules.
+- Add UI copy to the relevant TypeScript module in `i18n/messages/en` and mirror
+  the keys and placeholders in every locale. Use `useTranslation()` in client views
+  or `translator((await requestLanguage()).initialLocale)` on the server.
+  Use `t('projects.image', { name })` for interpolation. Keep JSX markup in the view.
+- For a new language, register its code in `i18n/config.ts`, add a matching catalog
+  in `i18n/messages`, register it in `i18n/translate.ts` and add its display name and flag.
+- The server reads the `portfolio-language` cookie before Accept-Language. The client
+  restores a legacy localStorage choice when the cookie is absent. Automatic mode
+  clears both stores and follows the browser's ordered languages. English is the fallback.

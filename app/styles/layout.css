@@ -1,0 +1,106 @@
+.reference-header {
+  position: sticky;
+  top: 24px;
+  z-index: 50;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 24px auto 0;
+  padding: 16px 24px;
+  border: 1px solid var(--rp-border);
+  border-radius: 16px;
+  background: var(--rp-panel);
+  box-shadow: 0 12px 36px #0002;
+  gap: 22px;
+}
+.reference-brand,
+.header-controls .header-contact {
+  display: none;
+}
+.reference-header nav {
+  display: flex;
+  gap: 22px;
+}
+.header-controls {
+  border-left: 1px solid var(--rp-border);
+  padding-left: 16px;
+}
+.reference-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 620px;
+}
+.reference-hero:before {
+  content: '';
+  position: absolute;
+  inset: -80px calc((100% - 100cqw) / 2) 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 35%, #23218d44, transparent 55%),
+    radial-gradient(ellipse at 85% 10%, #6d247733, transparent 55%),
+    linear-gradient(#818cf80b 1px, transparent 1px),
+    linear-gradient(90deg, #818cf80b 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    72px 72px,
+    72px 72px;
+  mask-image: linear-gradient(black 70%, transparent);
+}
+.portrait-wrap img {
+  border-radius: 32px;
+  border: 8px solid var(--rp-panel);
+  box-shadow:
+    0 0 0 1px var(--rp-border),
+    0 24px 70px #0004;
+}
+.about-layout {
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+}
+.about-portrait {
+  float: left;
+  width: 115px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin: 0 20px 12px 0;
+}
+.about-highlight {
+  overflow: hidden;
+}
+.code-card {
+  margin: 20px 0;
+  background: #080b19;
+  border: 1px solid #34364d;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #c9d5fa;
+}
+.code-card pre {
+  padding: 18px;
+  font-size: clamp(10px, 1.1vw, 14px);
+  line-height: 1.8;
+  overflow: auto;
+}
+.code-card code span {
+  color: #c6a5ff;
+}
+.tech-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.tech-cloud span {
+  border: 1px solid var(--rp-border);
+  border-radius: 9px;
+  padding: 7px 12px;
+  background: var(--rp-panel2);
+  font-size: 0.8rem;
+}
+.reference-project {
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 360px;
+}

@@ -1,0 +1,16 @@
+export default {
+  market: 'Marknadsdata och handelsanalys.',
+  sonavra: 'Egenhostad ljudtranskribering.',
+  globe: 'Visualisering av handelssessioner.',
+  fullTime: 'Ingenjörsarbete på heltid',
+  team: 'Bli en del av ett produktteam.',
+  development: 'Produktutveckling',
+  idea: 'Omvandla en idé till underhållbar mjukvara.',
+  consulting: 'Teknisk rådgivning',
+  architecture: 'Lösa arkitektur- och integrationsutmaningar.',
+  title: 'Byggda från grunden.',
+  intro: 'Mina egna produkter och experiment.',
+  explore: 'Utforska',
+  build: 'Låt oss bygga något.',
+  contact: 'Kontakta mig',
+} satisfies typeof import('../en/products').default;

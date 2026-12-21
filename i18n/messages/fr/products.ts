@@ -1,0 +1,16 @@
+export default {
+  market: 'Recherche sur les données de marché.',
+  sonavra: 'Transcription audio auto-hébergée.',
+  globe: 'Visualisation des sessions de trading.',
+  fullTime: 'Ingénierie à temps plein',
+  team: 'Rejoindre une équipe produit et contribuer durablement.',
+  development: 'Développement produit',
+  idea: 'Transformer une idée en logiciel utile et maintenable.',
+  consulting: 'Conseil technique',
+  architecture: 'Résoudre les défis d’architecture et d’intégration.',
+  title: 'Créés de toutes pièces.',
+  intro: 'Mes produits et expérimentations indépendants.',
+  explore: 'Découvrir',
+  build: 'Construisons ensemble.',
+  contact: 'Contactez-moi',
+} satisfies typeof import('../en/products').default;

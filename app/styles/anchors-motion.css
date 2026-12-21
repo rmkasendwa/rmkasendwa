@@ -1,0 +1,50 @@
+/* Keep reveal preparation paint-only and avoid continuous gradient repaints. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-pending]:not(:focus-within) {
+    opacity: 0;
+  }
+}
+#experience .experience-entry {
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--rp-panel) 65%, transparent);
+}
+#experience .experience-entry::before {
+  filter: none;
+  opacity: 0.35;
+}
+#experience .experience-entry::after {
+  opacity: 1;
+}
+@media print {
+  [data-reveal-pending] {
+    opacity: 1 !important;
+  }
+}
+/* Theme-aware secondary action in the contact success state. */
+.contact-panel .contact-confirmation button.outline-button {
+  appearance: none;
+  background: transparent;
+  color: var(--rp-text);
+  border: 1px solid var(--rp-purple);
+  border-radius: 999px;
+  padding: 13px 24px;
+  font: inherit;
+  font-weight: 600;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+@media (hover: hover) {
+  .contact-panel .contact-confirmation button.outline-button:hover {
+    background: color-mix(in srgb, var(--rp-purple) 12%, var(--rp-panel));
+  }
+}
+.contact-panel .contact-confirmation button.outline-button:focus-visible {
+  outline: 2px solid var(--rp-purple);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-panel .contact-confirmation button.outline-button {
+    transition: none;
+  }
+}

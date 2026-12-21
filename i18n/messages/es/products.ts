@@ -1,0 +1,16 @@
+export default {
+  market: 'Investigación de datos de mercado.',
+  sonavra: 'Transcripción de audio autoalojada.',
+  globe: 'Visualización de sesiones de trading.',
+  fullTime: 'Ingeniería a tiempo completo',
+  team: 'Integrarme en un equipo de producto.',
+  development: 'Desarrollo de productos',
+  idea: 'Convertir una idea en software mantenible.',
+  consulting: 'Consultoría técnica',
+  architecture: 'Resolver retos de arquitectura e integración.',
+  title: 'Construidos desde cero.',
+  intro: 'Mis productos y experimentos independientes.',
+  explore: 'Explorar',
+  build: 'Construyamos algo.',
+  contact: 'Contactar',
+} satisfies typeof import('../en/products').default;

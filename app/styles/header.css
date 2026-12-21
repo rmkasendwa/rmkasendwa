@@ -1,0 +1,42 @@
+.reference-header {
+  height: 84px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8, 11, 22, 0.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--rp-border);
+  padding: 0 max(32px, calc((100vw - 1220px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+.reference-brand {
+  font-size: 1.18rem;
+  font-weight: 850;
+  white-space: nowrap;
+}
+.reference-brand span {
+  color: var(--rp-purple);
+}
+.reference-header nav {
+  display: flex;
+  gap: clamp(10px, 1.8vw, 26px);
+  align-items: center;
+}
+.reference-header nav a {
+  font-size: 0.78rem;
+  color: #bac5db;
+}
+.reference-header nav a:hover {
+  color: white;
+}
+.header-contact {
+  border: 1px solid var(--rp-purple);
+  color: #e0d8ff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
