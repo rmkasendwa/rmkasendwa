@@ -12,7 +12,9 @@
     "lint": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "i18n:check": "tsx --test tests/catalogs.test.ts",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "next": "^16.2.9",
