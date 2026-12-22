@@ -148,7 +148,8 @@ html[data-theme='light'] .milestone-marker span {
   position: absolute;
   top: calc(100% + 8px);
   inset-inline-end: 0;
-  width: 190px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   border: 1px solid var(--rp-border);
   border-radius: 10px;
   overflow: hidden;
@@ -170,6 +171,12 @@ html[data-theme='light'] .milestone-marker span {
   font-weight: 600;
   text-align: start;
   cursor: pointer;
+}
+
+.language-options button > span:last-child {
+  min-inline-size: 1.25em;
+  margin-inline-start: auto;
+  text-align: center;
 }
 
 .language-options button:hover,
