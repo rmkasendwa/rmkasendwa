@@ -1,3 +1,4 @@
+import type { translator } from '@/i18n/translate';
 import DistinctWorkspace from './workspace-preview';
 
 const accents: Record<string, string> = {
@@ -26,7 +27,15 @@ const accents: Record<string, string> = {
   'cropit contribution': '#b35f83',
 };
 
-export default function ProjectMockup({ name, label }: { name: string; label: string }) {
+export default function ProjectMockup({
+  name,
+  label,
+  translate,
+}: {
+  name: string;
+  label: string;
+  translate: ReturnType<typeof translator>;
+}) {
   const images: Record<string, string> = {
     Sonavra: 'sonavra',
     Skattebasserne: 'skattebasserne',
@@ -55,14 +64,23 @@ export default function ProjectMockup({ name, label }: { name: string; label: st
       </div>
     );
 
-  return <IllustrativeDashboard label={label} name={name} accent={accents[name] ?? '#6855ce'} />;
+  return (
+    <IllustrativeDashboard
+      translate={translate}
+      label={label}
+      name={name}
+      accent={accents[name] ?? '#6855ce'}
+    />
+  );
 }
 
 function IllustrativeDashboard({
+  translate,
   name,
   accent,
   label,
 }: {
+  translate: ReturnType<typeof translator>;
   name: string;
   label: string;
   accent: string;
@@ -132,6 +150,7 @@ function IllustrativeDashboard({
           'registry',
         ].includes(kind) ? (
           <DistinctWorkspace
+            translate={translate}
             kind={kind}
             name={name}
             accent={accent}
@@ -143,7 +162,7 @@ function IllustrativeDashboard({
           />
         ) : null}
         <text x="375" y="473" textAnchor="middle" fontSize="10" fill="#aab9ce">
-          Illustrative preview · sample data
+          {translate('preview.sample')}
         </text>
       </svg>
     </div>

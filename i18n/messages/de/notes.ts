@@ -6,7 +6,7 @@ export default {
   checkout: 'Nach dem Checkout',
   jobs: 'Hintergrundaufgaben gestalten',
   related: 'Zugehöriges Projekt',
-  title: 'Engineering-Notizen',
+  title: 'Technische Notizen',
   intro: 'Praktische Perspektiven auf Softwareentwicklung.',
   read: 'Lesen',
 } satisfies typeof import('../en/notes').default;

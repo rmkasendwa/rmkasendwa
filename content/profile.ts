@@ -11,12 +11,14 @@ export interface Capability {
   copy: string;
 }
 
+export type Technology = string | { label: Extract<Key, `technology.${string}`> };
+
 export interface Project {
   name: string;
   category: Extract<Key, `projects.category${string}`>;
-  description: string;
-  contribution: string;
-  technologies: string[];
+  description: Extract<Key, `work.${string}`>;
+  contribution: Extract<Key, `work.${string}`>;
+  technologies: Technology[];
   image?: string;
   imageAlt?: string;
   href?: string;
@@ -25,14 +27,14 @@ export interface Project {
 
 export interface OpenSourceTool {
   name: string;
-  description: string;
+  description: Extract<Key, `tools.${string}`>;
   type: string;
   link: string;
 }
 
 export interface TechnologyGroup {
   category: Extract<Key, `about.${string}`>;
-  items: string[];
+  items: Technology[];
 }
 
 export type ApproachStep = [string, string];
@@ -138,10 +140,8 @@ export const selectedWork: Project[] = [
   {
     name: 'Sonavra',
     category: 'projects.categoryAudio',
-    description:
-      'A self-hosted transcription workspace built around private object storage, durable background processing, and an independently operated speech-to-text pipeline.',
-    contribution:
-      'I am designing and building the full product: upload flows, persistent job processing, storage integration, transcription orchestration, and the developer experience for running the stack locally.',
+    description: 'work.sonavraDescription',
+    contribution: 'work.sonavraContribution',
     technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Whisper', 'Docker'],
     href: '/work/sonavra',
   },
@@ -150,11 +150,14 @@ export const selectedWork: Project[] = [
     name: 'Rumble Unified Payment Flow',
     href: '/work/unified-payments',
     category: 'projects.categoryPayments',
-    description:
-      'A unified checkout experience spanning plan selection, billing details, promotional codes, saved cards, new cards, and digital wallets.',
-    contribution:
-      'I developed key frontend payment components and integration work, including payment status, card details, payment method selection, and Apple Pay and Google Pay routing.',
-    technologies: ['React', 'TypeScript', 'Payments', 'Component systems'],
+    description: 'work.rumbleDescription',
+    contribution: 'work.rumbleContribution',
+    technologies: [
+      'React',
+      'TypeScript',
+      { label: 'technology.payments' },
+      { label: 'technology.components' },
+    ],
   },
 
   {
@@ -163,11 +166,9 @@ export const selectedWork: Project[] = [
     image: '/images/projects/skattebasserne-placeholder.webp',
     imageAlt: 'Browser-style preview of the Skattebasserne AI tax guidance workflow.',
     featured: true,
-    description:
-      'An AI-assisted tax guidance platform for Danish homeowners navigating a high-stakes, regulation-heavy process. It had to make complex advice feel clear and dependable without sacrificing trust or accuracy at critical decision points.',
-    contribution:
-      'I led the product engineering work across the experience and platform layers, shaping the AI-assisted workflow, refining the interaction model, and building a dependable foundation for content, data flow, and user guidance.',
-    technologies: ['TypeScript', 'Node.js', 'PostgreSQL', 'AI workflows', 'Next.js'],
+    description: 'work.taxDescription',
+    contribution: 'work.taxContribution',
+    technologies: ['TypeScript', 'Node.js', 'PostgreSQL', { label: 'technology.ai' }, 'Next.js'],
   },
 
   {
@@ -176,11 +177,15 @@ export const selectedWork: Project[] = [
     image: '/images/projects/locals-placeholder.webp',
     imageAlt: 'Browser-style preview of a creator publishing and community platform.',
     featured: true,
-    description:
-      'A creator platform for publishing, community building, subscriptions, and direct audience relationships. It serves creators who need a reliable place to distribute content and turn engagement into recurring revenue.',
-    contribution:
-      'I contributed across the product surface and underlying services, helping translate a broad creator vision into a coherent experience while keeping the architecture maintainable as the platform grew.',
-    technologies: ['React', 'Next.js', 'TypeScript', 'Subscriptions', 'Realtime'],
+    description: 'work.localsDescription',
+    contribution: 'work.localsContribution',
+    technologies: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      { label: 'technology.subscriptions' },
+      { label: 'technology.live' },
+    ],
   },
 
   {
@@ -188,123 +193,133 @@ export const selectedWork: Project[] = [
     category: 'projects.categoryBanking',
     image: '/images/projects/awamo360-placeholder.webp',
     imageAlt: 'Compact product screenshot preview for a core banking operations platform.',
-    description:
-      'A core banking platform supporting loans, savings, fixed deposits, shares, and the operational tooling behind financial services. It serves financial institutions that need dependable workflows in a regulated environment.',
-    contribution:
-      'I worked across frontend and backend layers to support high-impact financial processes, improve operational visibility, and build features that were robust enough for production use under real-world constraints.',
-    technologies: ['React', 'NestJS', 'AWS', 'Financial workflows'],
+    description: 'work.awamoDescription',
+    contribution: 'work.awamoContribution',
+    technologies: ['React', 'NestJS', 'AWS', { label: 'technology.banking' }],
   },
 
   {
     name: 'Formula.Monks Topology',
     category: 'projects.categoryAutomation',
-    description:
-      'An automation platform for coordinating work across teams, processes, and operational systems. It helps organizations reduce handoff friction and make recurring tasks easier to manage and observe.',
-    contribution:
-      'I helped turn operational requirements into a product foundation that balanced usability with architectural discipline, allowing the platform to support real workflows without becoming brittle.',
+    description: 'work.topologyDescription',
+    contribution: 'work.topologyContribution',
     technologies: ['React', 'TsED', 'Airtable', 'MongoDB', 'TypeScript'],
   },
 
   {
     name: 'Traccar SaaS',
     category: 'projects.categoryFleet',
-    description:
-      'A fleet management platform that gives operators visibility into vehicle activity, tracking, and operational oversight. It serves businesses that need dependable monitoring and straightforward reporting in day-to-day operations.',
-    contribution:
-      'I built and maintained product features that improved the management experience and strengthened the platform’s reliability in production, with attention to maintainability and operational clarity.',
-    technologies: ['Node.js', 'TypeScript', 'PostgreSQL', 'Tracking', 'SaaS'],
+    description: 'work.traccarDescription',
+    contribution: 'work.traccarContribution',
+    technologies: ['Node.js', 'TypeScript', 'PostgreSQL', { label: 'technology.tracking' }, 'SaaS'],
   },
 
   {
     name: 'Sliding Tiles',
     category: 'projects.categoryConsumer',
-    description:
-      'A consumer puzzle game designed for quick, social play and repeat sessions. It serves players who want a simple experience that still feels polished, responsive, and enjoyable over time.',
-    contribution:
-      'I shaped the end-to-end product experience and implemented the real-time systems that made multiplayer interaction feel immediate, stable, and easy to support.',
-    technologies: ['React', 'WebSockets', 'Real-time', 'Self-hosted'],
+    description: 'work.tilesDescription',
+    contribution: 'work.tilesContribution',
+    technologies: [
+      'React',
+      'WebSockets',
+      { label: 'technology.live' },
+      { label: 'technology.hosting' },
+    ],
   },
 
   {
     name: 'Airtable Client',
     category: 'projects.categoryDeveloper',
-    description:
-      'A developer-facing client for working with Airtable data in a predictable and typed way. It serves engineers who want a lighter integration path for internal tools and automation work.',
-    contribution:
-      'I owned the SDK design and implementation, focusing on clarity of use, maintainable abstractions, and a surface that developers could rely on without unnecessary ceremony.',
-    technologies: ['TypeScript', 'SDK', 'Developer tooling', 'API client'],
+    description: 'work.airtableDescription',
+    contribution: 'work.airtableContribution',
+    technologies: [
+      'TypeScript',
+      'SDK',
+      { label: 'technology.tooling' },
+      { label: 'technology.api' },
+    ],
   },
 
   {
     name: 'Dubai Chamber Match',
     category: 'projects.categoryEnterprise',
-    description:
-      'An enterprise platform for connecting businesses with relevant opportunities, services, and institutional relationships. It supports a structured matching process that needs strong data handling and careful workflow design.',
-    contribution:
-      'I contributed to the product implementation and architecture, helping connect business rules, interfaces, and backend logic into a system that was dependable for real use.',
-    technologies: ['React', 'Node.js', 'Enterprise', 'Workflow'],
+    description: 'work.dubaiDescription',
+    contribution: 'work.dubaiContribution',
+    technologies: [
+      'React',
+      'Node.js',
+      { label: 'technology.enterprise' },
+      { label: 'technology.workflow' },
+    ],
   },
 
   {
     name: 'PIMIS',
     category: 'projects.categoryGovernment',
-    description:
-      'A government platform for the National Information Technology Authority Uganda, built to support structured information management and operational workflows. It serves public-sector stakeholders who need dependable, auditable systems rather than experimental tooling.',
-    contribution:
-      'I worked on the implementation and engineering foundations of a platform that had to balance usability, reliability, and long-term maintainability in a demanding institutional context.',
-    technologies: ['TypeScript', 'Node.js', 'Government', 'Systems'],
+    description: 'work.pimisDescription',
+    contribution: 'work.pimisContribution',
+    technologies: [
+      'TypeScript',
+      'Node.js',
+      { label: 'technology.government' },
+      { label: 'technology.systems' },
+    ],
   },
 
   {
     name: 'PayWay Express',
     category: 'projects.categoryPayment',
-    description:
-      'A production payment platform that streamlines payment processing and operational workflows for merchants and businesses. It supports day-to-day financial operations with a focus on reliability, authorization handling, and predictable service behavior.',
-    contribution:
-      'I contributed across frontend and backend development, implementing scheduled payment workflows, business process automation, authorization logic, API integrations, and production-ready improvements that increased operational efficiency and reliability.',
-    technologies: ['TypeScript', 'Node.js', 'Payments', 'API integrations', 'Automation'],
+    description: 'work.paywayDescription',
+    contribution: 'work.paywayContribution',
+    technologies: [
+      'TypeScript',
+      'Node.js',
+      { label: 'technology.payments' },
+      { label: 'technology.integrations' },
+      { label: 'technology.automation' },
+    ],
   },
 ];
 
 export const openSourceTools: OpenSourceTool[] = [
   {
     name: 'airtable-client',
-    description: 'A lightweight TypeScript SDK for Airtable workflows and data access.',
+    description: 'tools.airtableDescription',
     type: 'SDK',
     link: '',
   },
 
   {
     name: 'mui-extensions / @infinite-debugger/react-mui',
-    description: 'A compact set of MUI-focused extensions for faster UI composition.',
+    description: 'tools.muiDescription',
     type: 'Component library',
     link: '',
   },
 
   {
     name: '@infinite-debugger/swagger-to-ts',
-    description: 'A utility for turning Swagger schemas into TypeScript interfaces.',
+    description: 'tools.swaggerDescription',
     type: 'Utility',
     link: '',
   },
 
   {
     name: 'infinite-debugger/rmk-utils',
-    description: 'A handful of practical helpers for everyday developer tasks.',
+    description: 'tools.utilsDescription',
     type: 'Utility',
     link: '',
   },
 
   {
     name: 'SVG Map Extra',
-    description: 'A small utility for making richer SVG-based map experiences.',
+    description: 'tools.mapDescription',
     type: 'Utility',
     link: '',
   },
 
   {
-    name: 'cropit contribution',
-    description: 'A thoughtful contribution to a project focused on better image cropping flows.',
+    name: 'cropit',
+    description: 'tools.cropDescription',
     type: 'Contribution',
     link: '',
   },
@@ -327,7 +342,16 @@ export const technologies: TechnologyGroup[] = [
 
   {
     category: 'about.backend',
-    items: ['Node.js', 'NestJS', 'Express', 'TsED', 'REST APIs', 'GraphQL', 'C# / .NET', 'Java'],
+    items: [
+      'Node.js',
+      'NestJS',
+      'Express',
+      'TsED',
+      { label: 'technology.rest' },
+      'GraphQL',
+      'C# / .NET',
+      'Java',
+    ],
   },
 
   {
@@ -362,10 +386,10 @@ export const technologies: TechnologyGroup[] = [
     items: [
       'Jest',
       'Playwright',
-      'Unit Testing',
-      'Integration Testing',
-      'End-to-End Testing',
-      'Code Review',
+      { label: 'technology.unit' },
+      { label: 'technology.integration' },
+      { label: 'technology.endToEnd' },
+      { label: 'technology.review' },
     ],
   },
 ];

@@ -17,14 +17,16 @@ export default function Experience() {
         {experience.map((job) => (
           <article key={job.company} className="experience-entry">
             <div className="experience-meta">
-              <span className="experience-period">{job.period}</span>
+              <span className="experience-period">
+                {typeof job.period === 'number' ? job.period : t(job.period)}
+              </span>
               {job.type && <small>{t(job.type)}</small>}
             </div>
 
             <div className="experience-body">
               <div className="experience-role-heading">
                 <div>
-                  <h3>{job.role}</h3>
+                  <h3>{t(job.role)}</h3>
                   <h4>{job.company}</h4>
                 </div>
                 {job.logo && (
@@ -65,19 +67,21 @@ export default function Experience() {
                   </div>
                 )}
               </div>
-              <p>{job.description}</p>
+              <p>{t(job.description)}</p>
               {job.contributions.length > 0 && (
                 <ul className="experience-contributions">
                   {job.contributions.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>{t(item)}</li>
                   ))}
                 </ul>
               )}
               {job.tags.length > 0 && (
                 <ul className="experience-tags" aria-label={t('experience.skills')}>
-                  {job.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
+                  {job.tags
+                    .map((tag) => (typeof tag === 'string' ? tag : t(tag.label)))
+                    .map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
                 </ul>
               )}
             </div>

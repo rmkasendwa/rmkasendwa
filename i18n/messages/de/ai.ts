@@ -2,7 +2,7 @@ export default {
   title: 'Engineering im KI-Zeitalter.',
   intro:
     'Ich verbinde bewährte Softwareentwicklung mit moderner KI, um intelligente Produkte zu entwickeln, Abläufe zu automatisieren und die Umsetzung zu beschleunigen.',
-  application: 'KI-Anwendungsentwicklung',
+  application: 'Anwendungen mit KI',
   integration: 'LLM-Integration, RAG, Dokumentenanalyse und strukturierte Ausgaben.',
   workflows: 'Agentenbasierte Workflows',
   agents: 'KI-Agenten, Tool-Integration, Aufgabenorchestrierung und menschliche Prüfung.',

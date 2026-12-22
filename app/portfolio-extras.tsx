@@ -39,7 +39,11 @@ export default function PortfolioExtras() {
           {products.map((p) => (
             <article key={p.name}>
               <div className="portfolio-spotlight-preview">
-                <ProjectMockup name={p.name} label={t('projects.image', { name: p.name })} />
+                <ProjectMockup
+                  translate={t}
+                  name={p.name}
+                  label={t('projects.image', { name: p.name })}
+                />
               </div>
               <div className="portfolio-extra-copy">
                 <h3>{p.name}</h3>

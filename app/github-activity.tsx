@@ -55,7 +55,7 @@ export default function GithubActivity() {
             {[
               [activity.calendar.totalContributions, t('activity.contributions')],
               [activity.repositories, t('activity.repositories')],
-              [activity.pullRequests, 'Pull requests'],
+              [activity.pullRequests, t('social.requests')],
             ].map(([value, label]) => (
               <div key={label}>
                 <strong>{value}</strong>

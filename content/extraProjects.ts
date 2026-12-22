@@ -1,31 +1,31 @@
 export const extraProjects = [
   {
     name: 'Axios API Adapter',
-    detail: 'An adapter project for Axios-based API integrations.',
+    detail: 'tools.axiosDetail',
     href: 'https://github.com/rmkasendwa/axios-api-adapter',
   },
 
   {
     name: 'Market Intel',
-    detail: 'Market data and trading intelligence experiments.',
+    detail: 'tools.marketDetail',
     href: 'https://github.com/rmkasendwa/market-intel',
   },
 
   {
     name: 'TickScope',
-    detail: 'Real-time market tick capture and streaming.',
+    detail: 'tools.ticksDetail',
     href: 'https://github.com/rmkasendwa/tickscope',
   },
 
   {
     name: 'GlobeShift',
-    detail: 'Trading-session visualization.',
+    detail: 'tools.globeDetail',
     href: 'https://github.com/rmkasendwa/globeshift',
   },
 
   {
     name: 'Passmint',
-    detail: 'Independent software product.',
+    detail: 'tools.passmintDetail',
     href: 'https://github.com/rmkasendwa/passmint',
   },
-];
+] as const;
