@@ -1,13 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import './hero-polish.css';
 import { LanguageProvider, useTranslation, type InitialLanguage } from '@/i18n/provider';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import ScrollToTop from '@/components/scroll-to-top';
 import { useScrollReveal } from './scroll-reveal';
-import GithubActivity from './github-activity';
 import PortfolioExtras from './portfolio-extras';
 import AIEngineering from './ai-engineering';
 import Hero from '@/components/sections/hero';
@@ -19,15 +18,17 @@ import Milestones from '@/components/sections/milestones';
 import Notes from '@/components/sections/notes';
 import Contact from '@/components/sections/contact';
 
-export default function Home(props: InitialLanguage) {
+type PortfolioProps = { activity: ReactNode };
+
+export default function Home({ activity, ...language }: InitialLanguage & PortfolioProps) {
   return (
-    <LanguageProvider {...props}>
-      <Portfolio />
+    <LanguageProvider {...language}>
+      <Portfolio activity={activity} />
     </LanguageProvider>
   );
 }
 
-function Portfolio() {
+function Portfolio({ activity }: PortfolioProps) {
   useScrollReveal();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -44,7 +45,7 @@ function Portfolio() {
         <Projects />
         <AIEngineering />
         <PortfolioExtras />
-        <GithubActivity />
+        {activity}
         <Milestones />
         <Notes />
         <Contact />

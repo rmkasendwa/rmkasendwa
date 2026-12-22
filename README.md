@@ -46,7 +46,9 @@ Simplicity • Maintainability • Automation • Continuous Improvement
 
 Use Node.js 22.9 or newer. Install the locked dependencies with `npm ci`, then run
 `npm run dev`. Use `npm run build` followed by `npm start` for production testing.
-The contact and activity endpoints require their deployment secrets for live data.
+The contact endpoint requires its deployment secrets for live delivery.
+GitHub activity is optional. Set `GITHUB_ACTIVITY_TOKEN` on the server to enable it.
+Without a token, the homepage skips the activity request and omits the section.
 Keep local credentials out of Git.
 
 | Command                               | Purpose                                                       |
