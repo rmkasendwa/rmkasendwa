@@ -37,9 +37,9 @@ export default function About() {
             <pre>
               <code>
                 <span>const</span>
-                {
-                  ' engineer = {\n  name: "Ronald",\n  stack: ["TypeScript", "React", "Node.js"],\n  passion: "Building useful products",\n  available: true\n};'
-                }
+                {' engineer = {\n  name: "Ronald",\n  stack: ["TypeScript", "React", "Node.js"],\n  passion: "' +
+                  t('technology.passion') +
+                  '",\n  available: true\n};'}
               </code>
             </pre>
           </div>
@@ -90,9 +90,11 @@ export default function About() {
           <article key={group.category}>
             <h4>{t(group.category)}</h4>
             <div className="skill-tags">
-              {group.items.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
+              {group.items
+                .map((tech) => (typeof tech === 'string' ? tech : t(tech.label)))
+                .map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
             </div>
           </article>
         ))}
@@ -100,10 +102,10 @@ export default function About() {
           <h4>{t('about.automation')}</h4>
           <div className="skill-tags">
             {[
-              'LLM integration',
+              t('technology.llm'),
               'RAG',
               'Whisper',
-              'AI agents',
+              t('technology.agents'),
               'MCP',
               'Codex',
               'Claude',

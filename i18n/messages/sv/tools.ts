@@ -1,15 +1,14 @@
 export default {
   airtableDescription:
-    'En lättviktig TypeScript SDK för arbetsflöden och dataåtkomst till Airtable.',
-  muiDescription: 'En kompakt uppsättning MUI-fokuserade tillägg för snabbare UI-sammansättning.',
-  swaggerDescription: 'Ett verktyg för att förvandla Swagger Timios till typskriptgränssnitt.',
-  utilsDescription: 'En handfull praktiska hjälpare för vardagliga utvecklaruppgifter.',
-  mapDescription: 'Ett litet verktyg för att göra rikare SVG-baserade kartupplevelser.',
-  undefinedDescription:
-    'Ett genomtänkt bidrag till ett projekt som fokuserar på bättre bildbeskärningsflöden.',
-  axiosDetail: 'Ett adapt projekt för Axios-baserade API-integrationer.',
-  marketDetail: 'Marknadsdata och handelsunderrättelseexperiment.',
-  ticksDetail: 'Realtids marknaden fästing fånga och strömma.',
-  globeDetail: 'Visualisering av handel och möten.',
-  passmintDetail: 'Oberoende programvaruprodukt.',
+    'Ett lättviktigt SDK i TypeScript för arbetsflöden och dataåtkomst i Airtable.',
+  muiDescription: 'MUI-tillägg som gör det snabbare att bygga gränssnitt.',
+  swaggerDescription: 'Ett verktyg som omvandlar Swagger-scheman till TypeScript-gränssnitt.',
+  utilsDescription: 'Hjälpfunktioner för vardagliga utvecklingsuppgifter.',
+  mapDescription: 'Ett verktyg för att lägga till fler funktioner i SVG-kartor.',
+  axiosDetail: 'En adapter för API-integrationer med Axios.',
+  marketDetail: 'Experiment med marknadsdata och handelsanalys.',
+  ticksDetail: 'Insamling och strömning av kursrörelser i realtid.',
+  globeDetail: 'Visualisering av börsernas öppettider.',
+  passmintDetail: 'Fristående programvaruprojekt.',
+  cropDescription: 'Ett bidrag som förenklar beskärning av bilder.',
 } satisfies typeof import('../en/tools').default;

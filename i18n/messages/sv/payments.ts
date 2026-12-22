@@ -1,32 +1,34 @@
 export default {
-  metaTitle: 'Enhetligt betalningsflöde – teknisk fallstudie',
-  metaDescription: 'Frontend tekniska bidrag till en enhetlig betalningsupplevelse på Rumble.',
+  metaTitle: 'Sammanhållet betalningsflöde — Fallstudie',
+  metaDescription:
+    'Mitt bidrag till frontendutvecklingen av ett enhetligt betalningsflöde hos Rumble.',
   statusTitle: 'Betalningsstatus',
   statusCopy:
-    'Byggt återanvändbar betalning-status UI för lastning, framgångsrika, och misslyckade utcheckning resultat.',
-  methodsTitle: 'Betalningsmetoder',
+    'Jag utvecklade återanvändbara komponenter som visar om en betalning pågår, har slutförts eller har misslyckats.',
+  methodsTitle: 'Betalsätt',
   methodsCopy:
-    'Utvecklad val av betalningsmetod och kortdetaljer upplevelser, inklusive sparade och nya kort flöden.',
-  walletTitle: 'Integrering av plånbok',
-  walletCopy: 'Arbetade på Apple Pay och Google Pay routing inom betalningsgateway integration.',
-  integrationTitle: 'Integrering',
+    'Jag utvecklade gränssnittet för att välja betalsätt, använda sparade kort och ange nya kortuppgifter.',
+  walletTitle: 'Digitala plånböcker',
+  walletCopy:
+    'Jag arbetade med att styra betalningar från Apple Pay och Google Pay genom betalningsgatewayen.',
+  integrationTitle: 'Integration',
   integrationCopy:
-    'Anslutna komponent-nivå upplevelser i en delad kassan skal och stödde QA integration.',
-  category: 'Professionellt arbete · Frontend Engineering',
-  lead: 'Att skapa fragmenterade betalningsinteraktioner i en sammanhängande kassaupplevelse.',
+    'Jag samlade komponenterna i ett gemensamt gränssnitt och hjälpte testteamet med integrationstesterna.',
+  category: 'Yrkesprojekt · Frontendutveckling',
+  lead: 'Från separata betalningssteg till ett sammanhängande flöde.',
   companyLabel: 'Företag',
   roleLabel: 'Roll',
-  role: 'Framsida produktteknik',
+  role: 'Frontendutveckling av produkten',
   focusLabel: 'Fokus',
   focus: 'React · TypeScript · Betalningar',
   challenge: 'Utmaningen',
-  challengeTitle: 'En betalningsupplevelse, flera rörliga delar.',
+  challengeTitle: 'Ett betalningsflöde med många beroenden.',
   problem:
-    'Checkout samlar planer, faktureringsinformation, sparade och nya betalningsmetoder, plånböcker, statushantering och integrationsstater. Den tekniska utmaningen är att få dessa bitar att kännas konsekvent och pålitlig för den person som betalar.',
+    'Abonnemang, faktureringsuppgifter, sparade och nya betalsätt samt digitala plånböcker ska fungera tillsammans. Oavsett betalningens status och svaren från anslutna tjänster ska den som betalar uppleva ett enhetligt och tillförlitligt flöde.',
   contributions: 'Mina bidrag',
-  contributionsTitle: 'Bygga bitarna som gör kassan fungerar.',
-  lessons: 'Vad jag lärde mig',
-  lessonsTitle: 'Betalningar kräver noggrann statlig förvaltning och samarbete.',
+  contributionsTitle: 'Komponenterna bakom betalningsflödet.',
+  lessons: 'Mina lärdomar',
+  lessonsTitle: 'Betalningar kräver noggrann hantering av tillstånd och nära samarbete.',
   summary:
-    'Framgångsrika betalningsgränssnitt beror på mer än komponentlack. Integrationsavtal, tydliga belastnings- och feltillstånd, återanvändbara mönster och nära samordning med kvalitetssäkring är av avgörande betydelse. Denna fallstudie beskriver mina ingenjörsbidrag, inte ett påstående om att varje planerad betalningsintegration levereras.',
+    'Ett bra betalningsgränssnitt kräver tydliga överenskommelser om hur systemen samverkar, begripliga laddnings- och felmeddelanden, återanvändbara mönster och nära samarbete med testteamet. Fallstudien beskriver mina bidrag utan att förutsätta att alla planerade integrationer togs i drift.',
 } satisfies typeof import('../en/payments').default;

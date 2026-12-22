@@ -3,7 +3,7 @@ export default {
   metaDescription:
     'Practical perspectives on product engineering, payments and asynchronous processing.',
   jobsIntro:
-    'In Sonavra, uploading audio and processing it are separate operations. A request should not need to stay open while speech recognition runs. Persisting job state makes progress and failure visible independently of the original request.',
+    'In Sonavra, uploading audio and processing it are separate operations. The upload request can finish while speech recognition is still running. Saving job state lets people check progress and see whether a job failed or finished, even if the worker stops.',
   jobsBody:
     'The design questions are practical: how does a worker recover after a restart, what happens when a job is retried, and how can a user distinguish pending work from a failed operation? These questions belong in the initial architecture, not only in production incident reviews.',
   checkoutIntro:

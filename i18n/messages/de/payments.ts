@@ -1,34 +1,34 @@
 export default {
-  metaTitle: 'Unified Payment Flow — Fallstudie zur technischen Entwicklung',
+  metaTitle: 'Einheitlicher Bezahlvorgang — Fallstudie',
   metaDescription:
-    'Frontend Engineering Beiträge zu einer einheitlichen Zahlungserfahrung bei Rumble.',
+    'Mein Beitrag zur Frontend-Entwicklung für den einheitlichen Bezahlvorgang bei Rumble.',
   statusTitle: 'Zahlungsstatus',
   statusCopy:
-    'Errichtet wiederverwendbare Zahlung-Status Benutzeroberfläche für das Laden, erfolgreiche und erfolglose Checkout-Ergebnisse.',
-  methodsTitle: 'Zahlungsmethoden',
+    'Ich entwickelte wiederverwendbare Anzeigen für laufende, erfolgreiche und fehlgeschlagene Zahlungen.',
+  methodsTitle: 'Zahlungsmittel',
   methodsCopy:
-    'Entwickelte Auswahl der Zahlungsmethode und Kartendetails Erfahrungen, einschließlich gespeicherter und neuer Kartenströme.',
-  walletTitle: 'Integration der Brieftasche',
+    'Ich entwickelte die Auswahl des Zahlungsmittels und die Oberflächen für gespeicherte Karten und neue Kartendaten.',
+  walletTitle: 'Digitale Wallets',
   walletCopy:
-    'Funktioniert auf Apple Pay und Google Pay Routing innerhalb der Payment Gateway Integration.',
+    'Ich arbeitete an der Weiterleitung von Apple-Pay- und Google-Pay-Zahlungen über das Zahlungsgateway.',
   integrationTitle: 'Integration',
   integrationCopy:
-    'Vernetzte Komponenten-Level-Erfahrungen in einer gemeinsamen Checkout-Shell und unterstützte QA-Integration.',
-  category: 'Professionelle Arbeit · Frontend Engineering',
-  lead: 'fragmentierte Zahlungsinteraktionen in eine kohärente Kassenerfahrung einfließen lassen.',
+    'Ich führte die Komponenten in einer gemeinsamen Oberfläche zusammen und unterstützte die Qualitätssicherung bei den Integrationstests.',
+  category: 'Berufliches Projekt · Frontend-Entwicklung',
+  lead: 'Aus einzelnen Zahlungsschritten wurde ein zusammenhängender Bezahlvorgang.',
   companyLabel: 'Unternehmen',
-  roleLabel: 'Rolle',
-  role: 'Frontend Produktentwicklung',
-  focusLabel: 'Schwerpunkt',
+  roleLabel: 'Aufgabe',
+  role: 'Frontend-Entwicklung für das Produkt',
+  focusLabel: 'Schwerpunkte',
   focus: 'React · TypeScript · Zahlungen',
   challenge: 'Die Herausforderung',
-  challengeTitle: 'Eine Zahlungserfahrung, mehrere bewegliche Teile.',
+  challengeTitle: 'Ein Bezahlvorgang mit vielen Abhängigkeiten.',
   problem:
-    'Checkout bringt Pläne, Rechnungsinformationen, gespeicherte und neue Zahlungsmethoden, Brieftaschen, Status-Handling und Integrationszustände zusammen. Die technische Herausforderung ist, dass diese Stücke sich konsistent und zuverlässig für die Person, die zahlt.',
+    'Tarife, Rechnungsdaten, neue und gespeicherte Zahlungsmittel sowie digitale Wallets greifen beim Bezahlen ineinander. Unabhängig vom Zahlungsstatus und den Rückmeldungen der angebundenen Dienste muss die Bedienung verlässlich und einheitlich bleiben.',
   contributions: 'Meine Beiträge',
-  contributionsTitle: 'Die Teile bauen, die die Kasse funktionieren lassen.',
-  lessons: 'Was ich gelernt habe',
-  lessonsTitle: 'Zahlungen erfordern ein sorgfältiges staatliches Management und Zusammenarbeit.',
+  contributionsTitle: 'Die Bausteine des Bezahlvorgangs entwickeln.',
+  lessons: 'Meine Erkenntnisse',
+  lessonsTitle: 'Zahlungen erfordern eine präzise Zustandsverwaltung und enge Zusammenarbeit.',
   summary:
-    'Erfolgreiche Bezahlschnittstellen hängen von mehr als Komponentenpolur ab. Integrationsverträge, klare Lade- und Fehlerzustände, wiederverwendbare Muster und eine enge Abstimmung mit QA sind unerlässlich. Diese Fallstudie beschreibt meine technischen Beiträge, nicht die Behauptung, dass jede geplante Zahlungsintegration versendet.',
+    'Für eine gute Zahlungsoberfläche müssen die Schnittstellen klar definiert sein. Wichtig sind auch verständliche Lade- und Fehlermeldungen, wiederverwendbare Muster und die enge Abstimmung mit der Qualitätssicherung. Diese Fallstudie beschreibt meinen Beitrag. Sie lässt offen, welche der geplanten Integrationen tatsächlich veröffentlicht wurden.',
 } satisfies typeof import('../en/payments').default;

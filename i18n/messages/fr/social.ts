@@ -1,8 +1,8 @@
 export default {
   tagline: 'Kampala · Ouganda',
   profession: 'Ingénieur produit',
-  slogan: 'Transformer les idées en produits qui durent.',
-  skills: 'Réflexion des produits · Ingénierie logicielle · Infrastructures en nuage',
+  slogan: 'Des idées aux produits qui durent.',
+  skills: 'Conception produit · Développement logiciel · Cloud',
   location: 'Kampala, Ouganda',
-  requests: 'Demandes de fusion',
+  requests: 'Pull requests',
 } satisfies typeof import('../en/social').default;

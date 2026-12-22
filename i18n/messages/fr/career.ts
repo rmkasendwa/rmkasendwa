@@ -2,25 +2,25 @@ export default {
   localsRole: 'Ingénieur frontend senior',
   localsPeriod: 'janv. 2024 – sept. 2026',
   localsDescription:
-    'Produits conçus pour les créateurs, à travers abonnements, publication, authentification et paiements.',
+    'J’ai développé des outils de publication, d’abonnement, d’authentification et de paiement pour les créateurs.',
   localsContributions1:
-    "Chez Locals, a développé des expériences d'authentification à bord et à deux facteurs, ainsi que l'intégration de l'API et l'outillage monorepo.",
+    'Chez Locals, j’ai travaillé sur la gestion des comptes, l’accueil des nouveaux utilisateurs, l’authentification à deux facteurs, l’intégration d’API et les outils du monorepo.',
   localsContributions2:
-    "Chez Rumble, des composants de caisse unifiés réutilisables, couvrant la facturation, les plans, les promotions, les cartes et l'état de paiement; ont collaboré avec le moteur et l'AQ sur l'intégration.",
+    'Chez Rumble, j’ai créé des composants de paiement réutilisables pour la facturation, les offres, les promotions, les cartes et le suivi des paiements. J’ai assuré leur intégration avec les équipes backend et qualité.',
   tensoraRole: 'Ingénieur full-stack',
   tensoraDescription:
-    'Développement de produits fondés sur les données pour le réseau Bittensor et le staking.',
+    'J’ai développé des produits d’analyse de données pour le réseau Bittensor et les opérations de staking.',
   tensoraContributions1:
-    "Développé des API backend et des pipelines d'indexation sur les ensembles de données ClickHouse.",
+    'J’ai développé des API backend et des traitements d’indexation pour les données de ClickHouse.',
   tensoraContributions2:
-    'Infrastructure AWS fournie utilisant Pulumi, ECS/Fargate et balanceurs de charge.',
+    'J’ai déployé l’infrastructure AWS avec Pulumi, ECS/Fargate et des répartiteurs de charge.',
   paywayRole: 'Développeur full-stack',
   paywayDescription:
-    'Développé et pris en charge les flux de paiement et de transaction PayWay Express.',
+    'J’ai développé et maintenu les fonctions de paiement et de traitement des transactions de PayWay Express.',
   paywayContributions1:
-    "Travaillé sur les paiements prévus, la logique d'autorisation et les intégrations API.",
+    'J’ai travaillé sur les paiements programmés, les règles d’autorisation et l’intégration d’API.',
   paywayContributions2:
-    'Enquête sur les problèmes de production et maintien de la fonctionnalité de paiement.',
+    'J’ai analysé des incidents en production et assuré la maintenance des fonctions de paiement.',
   paywayTags1: 'Paiements',
   paywayTags2: 'API REST',
   paywayTags3: 'Automatisation',
@@ -28,42 +28,44 @@ export default {
   topologyPeriod: 'juil. 2023 – juil. 2024',
   topologyDescription:
     'J’ai dirigé le développement full-stack de Topology, une application de gestion des processus opérationnels.',
-  topologyContributions1: 'API REST conçues, authentification et flux de données opérationnelles.',
+  topologyContributions1:
+    'J’ai conçu des API REST, le système d’authentification et les flux de données opérationnelles.',
   topologyContributions2:
-    "Construit un moteur d'automatisation configurable et a contribué à l'architecture, aux essais et aux déploiements.",
+    'J’ai développé un moteur d’automatisation configurable et contribué à l’architecture, aux tests et aux déploiements.',
   screeningRole: 'Évaluateur technique',
   screeningPeriod: 'oct. 2021 – 2024',
   screeningDescription:
-    'Évaluation des candidats aux études techniques par des évaluations techniques pratiques.',
+    'J’ai évalué des candidats à des postes d’ingénieur à l’aide d’exercices techniques pratiques.',
   screeningContributions1:
-    'Examen du code des candidats, des approches de résolution de problèmes et de la viabilité.',
-  screeningTags1: 'Révision du code',
+    'J’ai examiné leur code, sa facilité de maintenance et leur démarche de résolution de problèmes.',
+  screeningTags1: 'Revue de code',
   screeningTags2: 'Évaluation technique',
   awamoRole: 'Développeur web senior',
   awamoPeriod: 'mai 2017 – sept. 2022',
   awamoDescription:
-    "Les applications bancaires de base ont été construites et maintenues pour appuyer les prêts, l'épargne, les dépôts, les actions et les transactions.",
+    'J’ai développé et maintenu des applications bancaires pour les prêts, l’épargne, les dépôts, les parts sociales et les transactions.',
   awamoContributions1:
-    "Des flux de travail financiers ont été fournis dans le Cockpit et le Backoffice d'awamo360.",
+    'J’ai mis en place des processus financiers dans awamo360 Cockpit et Backoffice.',
   awamoContributions2:
-    "Collaboré avec le produit et l'AQ sur les exigences, les essais automatisés, la validation des rejets et le soutien de la production.",
+    'Avec les équipes produit et qualité, j’ai précisé les besoins, automatisé les tests, validé les versions et assuré le support en production.',
   awamoTags4: 'Systèmes financiers',
   xischeRole: 'Développeur frontend senior',
   xischePeriod: 'août – sept. 2021',
-  xischeDescription: 'Engagement à court terme en matière de développement.',
+  xischeDescription: 'Mission courte de développement frontend.',
   infoclanRole: 'Directeur technique',
   infoclanPeriod: 'nov. 2015 – mai 2017',
   infoclanDescription:
-    "Fourniture technique de produits, d'infrastructures et de déploiements sur le Web et sur les réseaux mobiles.",
-  infoclanContributions1: 'Stages et stagiaires en techniques pratiques.',
+    'J’ai piloté la réalisation des applications web et mobiles des clients, de l’infrastructure aux déploiements.',
+  infoclanContributions1:
+    'J’ai accompagné des stagiaires et des apprentis dans l’acquisition de compétences techniques pratiques.',
   infoclanTags1: 'Direction technique',
-  infoclanTags2: 'Développement Web',
+  infoclanTags2: 'Développement web',
   infoclanTags3: 'Infrastructure',
   teachingRole: 'Formateur en graphisme et conception web',
   teachingPeriod: 'juin – août 2015',
   teachingDescription:
-    'Apprenti graphique et web design, développement pratique des compétences techniques de communication.',
+    'En enseignant le graphisme et la conception web, j’ai appris à expliquer clairement les notions techniques.',
   designRole: 'Premiers pas dans le web et le graphisme',
   designDescription:
-    'Conception graphique combinée et technologie web dans le travail numérique orienté vers le client.',
+    'J’ai associé graphisme et développement web pour réaliser des projets numériques pour des clients.',
 } satisfies typeof import('../en/career').default;

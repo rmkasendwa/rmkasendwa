@@ -1,50 +1,50 @@
 export default {
   sonavraDescription:
-    'Un espacio de trabajo auto-anfitrión de transcripción construido en torno al almacenamiento privado de objetos, procesamiento de fondo duradero y una tubería independiente de voz a texto.',
+    'Un entorno de transcripción autoalojado con almacenamiento privado de objetos, tareas en segundo plano que se pueden reanudar y reconocimiento de voz propio.',
   sonavraContribution:
-    'Estoy diseñando y construyendo el producto completo: flujos de carga, procesamiento de trabajo persistente, integración de almacenamiento, orquestación de transcripción, y la experiencia del desarrollador para ejecutar la pila localmente.',
+    'Diseño y desarrollo todo el producto, desde la carga y el almacenamiento de archivos hasta la gestión persistente de tareas, la coordinación de las transcripciones y las herramientas de desarrollo local.',
   rumbleDescription:
-    'Una experiencia unificada de pago que abarca la selección de planes, detalles de facturación, códigos promocionales, tarjetas guardadas, nuevas tarjetas y carteras digitales.',
+    'Un proceso de pago que reúne la selección del plan, los datos de facturación, los códigos promocionales, las tarjetas nuevas y guardadas y las carteras digitales.',
   rumbleContribution:
-    'Desarrollé componentes de pago de primera línea clave y trabajo de integración, incluyendo estado de pago, detalles de la tarjeta, selección del método de pago y enrutamiento de Apple Pay y Google Pay.',
+    'Desarrollé componentes frontend para el estado del pago, los datos de la tarjeta y la selección del método de pago. También trabajé en el enrutamiento de Apple Pay y Google Pay.',
   taxDescription:
-    'Una plataforma de orientación fiscal asistida por IA para propietarios de viviendas daneses que navegan por un proceso de alto riesgo y regulación. Tuvo que hacer que el asesoramiento complejo se sintiera claro y confiable sin sacrificar la confianza o la exactitud en los puntos críticos de decisión.',
+    'Una plataforma de orientación fiscal con IA para propietarios de viviendas en Dinamarca. Explica normas complejas y ofrece indicaciones claras y precisas en decisiones de gran impacto.',
   taxContribution:
-    'Dirigí el trabajo de ingeniería de productos a través de las capas de experiencia y plataforma, moldeando el flujo de trabajo asistido por IA, perfeccionando el modelo de interacción y construyendo una base confiable para el contenido, flujo de datos y orientación del usuario.',
+    'Dirigí el desarrollo de la interfaz y la plataforma. Diseñé el flujo asistido por IA, afiné las interacciones y organicé los contenidos y el intercambio de datos para orientar a los usuarios.',
   localsDescription:
-    'Una plataforma creadora para publicar, construir comunidades, suscripciones y relaciones directas con la audiencia. Sirve a creadores que necesitan un lugar confiable para distribuir contenido y convertir el compromiso en ingresos recurrentes.',
+    'Una plataforma donde los creadores publican contenido, forman comunidades y se relacionan directamente con su audiencia. Las suscripciones les permiten obtener ingresos recurrentes.',
   localsContribution:
-    'Contribuí a través de la superficie del producto y los servicios subyacentes, ayudando a traducir una visión amplia del creador en una experiencia coherente mientras mantenía la arquitectura mantenible a medida que la plataforma crecía.',
+    'Contribuí a la interfaz y a los servicios internos para ofrecer una experiencia coherente a los creadores y mantener una arquitectura fácil de modificar a medida que crecía la plataforma.',
   awamoDescription:
-    'Una plataforma bancaria básica que apoya los préstamos, ahorros, depósitos fijos, acciones y las herramientas operacionales detrás de los servicios financieros. Sirve a instituciones financieras que necesitan flujos de trabajo fiables en un entorno regulado.',
+    'Un sistema bancario central para gestionar préstamos, ahorros, depósitos a plazo y participaciones. Facilita operaciones fiables en entidades financieras sujetas a regulación.',
   awamoContribution:
-    'Trabajé en capas frontales y de backend para apoyar procesos financieros de alto impacto, mejorar la visibilidad operativa y crear características lo suficientemente robustas para el uso de la producción bajo limitaciones reales.',
+    'Trabajé en el frontend y el backend de procesos financieros críticos para mejorar el seguimiento de las operaciones y asegurar la fiabilidad de las funciones en producción.',
   topologyDescription:
-    'Una plataforma de automatización para coordinar el trabajo entre equipos, procesos y sistemas operativos. Ayuda a las organizaciones a reducir la fricción de la entrega y hacer que las tareas recurrentes sean más fáciles de manejar y observar.',
+    'Una plataforma que automatiza y coordina el trabajo entre equipos y sistemas. Simplifica el traspaso de tareas y facilita la gestión y el seguimiento de procesos recurrentes.',
   topologyContribution:
-    'Ayudé a convertir los requisitos operativos en una base de productos que equilibraba la usabilidad con la disciplina arquitectónica, permitiendo que la plataforma admitiera flujos de trabajo reales sin llegar a ser quebradiza.',
+    'Convertí requisitos operativos en funciones fáciles de usar y contribuí a una arquitectura capaz de adaptarse a los cambios en los procesos sin perder estabilidad.',
   traccarDescription:
-    'Una plataforma de gestión de flotas que da visibilidad a los operadores en la actividad del vehículo, el seguimiento y la supervisión operacional. Sirve a las empresas que necesitan un seguimiento fiable y una presentación de informes sencilla en las operaciones cotidianas.',
+    'Una plataforma de gestión de flotas para localizar vehículos, supervisar su actividad y generar informes diarios de forma sencilla.',
   traccarContribution:
-    'Construí y mantuve características de producto que mejoraron la experiencia de gestión y reforzaron la fiabilidad de la plataforma en la producción, con atención a la mantenibilidad y claridad operativa.',
+    'Desarrollé y mantuve funciones que facilitaron la gestión y reforzaron la fiabilidad en producción, con especial atención al mantenimiento y a la claridad de las operaciones.',
   tilesDescription:
-    'Un juego de puzzle de consumo diseñado para las sesiones rápidas, de juego social y de repetición. Sirve a los jugadores que quieren una experiencia sencilla que todavía se siente pulida, sensible y agradable con el tiempo.',
+    'Un juego de puzles para compartir partidas breves, con controles sencillos y ágiles que invitan a volver a jugar.',
   tilesContribution:
-    'He dado forma a la experiencia de producto de extremo a extremo e implementado los sistemas en tiempo real que hicieron que la interacción multijugador se sintiera inmediata, estable y fácil de soportar.',
+    'Diseñé la experiencia de juego completa e implementé los sistemas en tiempo real para que el modo multijugador fuera ágil, estable y fácil de mantener.',
   airtableDescription:
-    'Un cliente orientado al desarrollador para trabajar con datos de Airtable de una manera predecible y mecanografiada. Sirve a ingenieros que quieren una ruta de integración más ligera para herramientas internas y trabajo de automatización.',
+    'Un cliente ligero que ofrece acceso tipado y predecible a los datos de Airtable para integrar herramientas internas y automatizar tareas.',
   airtableContribution:
-    'Yo era dueño del diseño y la implementación del SDK, centrándose en la claridad de uso, abstracciones mantenibles y una superficie en la que los desarrolladores podían confiar sin ceremonia innecesaria.',
+    'Me encargué del diseño y la implementación del SDK. Prioricé una API clara y fiable, abstracciones fáciles de mantener y poco código de integración.',
   dubaiDescription:
-    'Una plataforma empresarial para conectar negocios con oportunidades, servicios y relaciones institucionales relevantes. Soporta un proceso de emparejamiento estructurado que necesita un manejo de datos sólido y un diseño cuidadoso del flujo de trabajo.',
+    'Una plataforma empresarial que conecta a las empresas con oportunidades, servicios y contactos institucionales mediante un proceso estructurado de selección de coincidencias.',
   dubaiContribution:
-    'Contribuí a la implementación y arquitectura del producto, ayudando a conectar las reglas de negocio, la lógica de rúbrica y backend en un sistema que era confiable para uso real.',
+    'Participé en la arquitectura y el desarrollo para integrar reglas de negocio, interfaces y lógica de backend en un sistema fiable para el uso diario.',
   pimisDescription:
-    'Una plataforma gubernamental para la Autoridad Nacional de Tecnología de la Información de Uganda, construida para apoyar la gestión estructurada de la información y los flujos de trabajo operacionales. Se presta a los interesados del sector público que necesitan sistemas fiables y auditables en lugar de herramientas experimentales.',
+    'Una plataforma para la National Information Technology Authority Uganda que permite a las administraciones gestionar información y procesos de forma estructurada, fiable y auditable.',
   pimisContribution:
-    'Trabajé en la implementación y la ingeniería de los cimientos de una plataforma que tuvo que equilibrar la usabilidad, la confiabilidad y la mantenibilidad a largo plazo en un contexto institucional exigente.',
+    'Contribuí al diseño técnico y la implementación de la plataforma para equilibrar facilidad de uso, fiabilidad y mantenimiento a largo plazo en un entorno institucional exigente.',
   paywayDescription:
-    'Una plataforma de pago de producción que simplifica el procesamiento de pagos y los flujos de trabajo operativos para comerciantes y empresas. Apoya las operaciones financieras cotidianas con un enfoque en la confiabilidad, manejo de autorizaciones y comportamiento de servicio predecible.',
+    'Una plataforma de pagos en producción que simplifica el procesamiento diario de transacciones y autorizaciones para comercios y empresas.',
   paywayContribution:
-    'Contribuí a la creación de frontends y backends, implementando flujos de trabajo de pagos programados, automatización de procesos empresariales, lógica de autorización, integraciones de API y mejoras listas para la producción que aumentaron la eficiencia y fiabilidad operativa.',
+    'Trabajé en el frontend y el backend para programar pagos, automatizar procesos, gestionar autorizaciones e integrar API. También mejoré la eficiencia y la fiabilidad en producción.',
 } satisfies typeof import('../en/work').default;

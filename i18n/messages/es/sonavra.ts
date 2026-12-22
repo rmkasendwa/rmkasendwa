@@ -1,35 +1,34 @@
 export default {
   metaTitle: 'Sonavra — Transcripción autoalojada',
   metaDescription:
-    'Un caso de estudio de ingeniería de Sonavra, un espacio de trabajo auto-anfitrión de transcripción de audio con trabajos de fondo duraderos y almacenamiento privado.',
-  pipelineTitle: 'Propio del conducto de transcripción',
+    'Cómo diseñé Sonavra, un entorno de transcripción de audio autoalojado con almacenamiento privado y tareas en segundo plano que se pueden reanudar.',
+  pipelineTitle: 'Controlar el proceso de transcripción',
   pipelineCopy:
-    'El producto está diseñado para ejecutar el reconocimiento del habla sin depender de una tercera parte de la transcripción API. Esto da a los operadores más control sobre la manipulación y el despliegue de datos.',
-  durableTitle: 'Tratar el procesamiento como trabajo duradero',
+    'El reconocimiento de voz funciona sin depender de una API de transcripción externa. Quien aloja el sistema controla cómo se procesan los datos y cómo se despliega la aplicación.',
+  durableTitle: 'Reanudar las tareas interrumpidas',
   durableCopy:
-    'Las cargas y la transcripción son operaciones separadas. Los estados de trabajo persistentes, el comportamiento reintentado y la recuperación de reinicio son centrales para la arquitectura en lugar de un pensamiento posterior.',
-  privateTitle: 'Mantener archivos privados',
+    'La carga del audio y su transcripción son operaciones independientes. Desde el principio, la arquitectura permite guardar el estado de las tareas, reintentar las que fallan y reanudar el trabajo tras un reinicio.',
+  privateTitle: 'Proteger los archivos',
   privateCopy:
-    'El audio pertenece al almacenamiento privado de objetos S3-compatible. Los flujos de carga y recuperación controlados preseleccionados mantienen archivos grandes fuera del manejo ordinario de solicitudes de aplicaciones.',
-  hostingTitle: 'Hacer práctico el auto-acogida',
+    'El audio se guarda en un almacén de objetos privado compatible con S3. Las URL prefirmadas para la carga y el acceso controlado para la descarga evitan que los archivos grandes pasen por el servidor de la aplicación.',
+  hostingTitle: 'Facilitar el autoalojamiento',
   hostingCopy:
-    'El desarrollo local y el embalaje de los envases forman parte del producto. El objetivo es hacer que la pila completa de repro860 y sencillo de operar.',
-  category: 'Producto independiente · Código abierto',
-  lead: 'Un espacio de trabajo de transcripción auto-anfitrión diseñado en torno a la privacidad, el procesamiento resistente y el control sobre la infraestructura.',
+    'El entorno de desarrollo local y los contenedores forman parte del producto. El objetivo es que sea fácil reproducir y operar todo el sistema.',
+  category: 'Proyecto independiente · Código abierto',
+  lead: 'Un entorno de transcripción que puedes alojar en tu propia infraestructura para proteger los datos, recuperarte de interrupciones y controlar el proceso.',
   roleLabel: 'Función',
-  role: 'Ingeniería de productos · Arquitectura · Implementación',
-  stackLabel: 'Stack',
-  statusLabel: 'Situación',
-  status: 'Desarrollo activo',
-  challenge: 'El desafío',
-  challengeTitle:
-    'La transcripción no debe requerir el control de la entrega del flujo de trabajo.',
+  role: 'Desarrollo de producto · Arquitectura · Implementación',
+  stackLabel: 'Tecnologías',
+  statusLabel: 'Estado',
+  status: 'En desarrollo',
+  challenge: 'El reto',
+  challengeTitle: 'Transcribir audio sin perder el control del proceso.',
   problem:
-    'Cargar audio es la parte fácil. Un producto de transcripción confiable debe manejar el procesamiento de larga duración, fallas, almacenamiento privado, salida de altavoz-consciente, y la realidad operativa de ejecutar todo en su propia infraestructura.',
-  decisions: 'Decisiones de ingeniería',
-  decisionsTitle: 'Diseñado para las partes difíciles.',
-  outcome: 'Lo que esto demuestra',
-  outcomeTitle: 'Pensamiento de producto, de interfaz a infraestructura.',
+    'Subir audio es la parte fácil. Un sistema fiable debe gestionar tareas largas y fallos, almacenar los archivos de forma privada, distinguir a los hablantes y poder mantenerse en infraestructura propia.',
+  decisions: 'Decisiones técnicas',
+  decisionsTitle: 'Diseñar pensando en los casos difíciles.',
+  outcome: 'Qué demuestra el proyecto',
+  outcomeTitle: 'Pensar en el producto desde la interfaz hasta la infraestructura.',
   summary:
-    'Sonavra reúne experiencia de usuario, diseño de API, modelado de datos, procesamiento asíncrono, almacenamiento de objetos, herramientas locales e implementación. Se trata de un proyecto de ingeniería en evolución, no de una reclamación de escala de producción o de adopción comercial.',
+    'Sonavra combina experiencia de usuario, diseño de API, modelado de datos, procesamiento asíncrono, almacenamiento de objetos, herramientas locales y despliegue. Es un proyecto en evolución. Aún no se pueden sacar conclusiones sobre su adopción comercial ni su uso a gran escala.',
 } satisfies typeof import('../en/sonavra').default;

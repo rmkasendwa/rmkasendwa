@@ -4,11 +4,10 @@ export default {
   swaggerDescription: 'A utility for turning Swagger schemas into TypeScript interfaces.',
   utilsDescription: 'A handful of practical helpers for everyday developer tasks.',
   mapDescription: 'A small utility for making richer SVG-based map experiences.',
-  undefinedDescription:
-    'A thoughtful contribution to a project focused on better image cropping flows.',
-  axiosDetail: 'An adapter project for Axios-based API integrations.',
-  marketDetail: 'Market data and trading intelligence experiments.',
+  axiosDetail: 'An adapter for integrating APIs with Axios.',
+  marketDetail: 'Experiments with market data and trading analysis.',
   ticksDetail: 'Real-time market tick capture and streaming.',
   globeDetail: 'Trading-session visualization.',
   passmintDetail: 'Independent software product.',
+  cropDescription: 'A contribution that makes cropping images easier.',
 };

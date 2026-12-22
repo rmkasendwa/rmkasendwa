@@ -1,18 +1,17 @@
 export default {
-  metaTitle: 'Tekniska anmärkningar',
-  metaDescription:
-    'Praktiska perspektiv på produktutveckling, betalningar och asynkron bearbetning.',
+  metaTitle: 'Tekniska anteckningar',
+  metaDescription: 'Erfarenheter av produktutveckling, betalningar och asynkron bearbetning.',
   jobsIntro:
-    'I Sonavra, ladda upp ljud och bearbetning det är separata operationer. En begäran bör inte behöva vara öppen medan taligenkänning körs. En varaktig arbetsstat gör framsteg och misslyckanden synliga oberoende av den ursprungliga begäran.',
+    'I Sonavra är uppladdning och bearbetning av ljud två separata steg. Anropet kan avslutas medan taligenkänningen pågår. Med sparad jobbstatus går det att följa förloppet och se om jobbet slutförts eller misslyckats, oberoende av processen som kör det.',
   jobsBody:
-    'Designfrågorna är praktiska: hur återhämtar sig en arbetare efter en omstart, vad händer när ett jobb återställs och hur kan en användare skilja väntande arbete från en misslyckad operation? Dessa frågor hör hemma i den ursprungliga arkitekturen, inte bara i översyner av produktionsincidenter.',
+    'Hur återupptar en bakgrundsprocess arbetet efter en omstart? Vad händer när ett jobb körs på nytt? Hur ser användaren skillnad på ett väntande jobb och ett som misslyckats? Vi behöver besvara frågorna redan när vi utformar systemet, innan problem uppstår i drift.',
   checkoutIntro:
-    'En enhetlig betalningsupplevelse samlar planer, faktureringsuppgifter, kampanjer, betalningsmetoder och betalningsstatus. Gränssnittet måste göra dessa relaterade stater begripliga utan att dölja komplexiteten i de underliggande integrationerna.',
+    'Ett sammanhängande betalningsflöde omfattar abonnemang, faktureringsuppgifter, sparade och nya betalsätt, validering och statusmeddelanden. Utmaningen är att göra flödet enhetligt trots komplexa integrationer.',
   checkoutBody:
-    'Återanvändbara komponenter är värdefulla när de bevarar ett tydligt ansvar. Val av betalningsmetod, validering och återkoppling av status bör ha tydliga gränser så att ändringar i en del av kassan inte i onödan påverkar de andra.',
+    'Återanvändbara komponenter fungerar bäst när ansvaret är tydligt fördelat. Det ska gå att ändra valet av betalsätt, kontrollen av inmatade uppgifter och visningen av status var för sig.',
   workflowIntro:
-    'Konfigurativ automation är användbar när team har återkommande processer som varierar i deras detaljer. Utmaningen är att representera dessa skillnader utan att skapa en abstraktion som är svårare att underhålla än det ursprungliga arbetsflödet.',
+    'När ett team upprepar ett arbetsflöde med små variationer är det värdefullt att kunna konfigurera automatiseringen. Utmaningen är att beskriva skillnaderna utan att göra lösningen mer komplicerad än det ursprungliga arbetsflödet.',
   workflowBody:
-    'Tydlig konfiguration, observerbar körning och förståeliga feltillstånd är användbara designmål. Börja med den verkliga operativa processen och låt upprepade behov motivera ytterligare flexibilitet.',
-  intro: 'Praktiska perspektiv hämtade från de produkter och system jag arbetar med.',
+    'Jag utgår från hur arbetet faktiskt går till. Konfigurationen ska vara tydlig, det ska gå att följa körningen och fel ska vara lätta att förstå. Först när samma behov återkommer är det värt att generalisera lösningen.',
+  intro: 'Lärdomar från de produkter och system jag arbetar med.',
 } satisfies typeof import('../en/articles').default;

@@ -1,8 +1,8 @@
 export default {
   tagline: 'Kampala · Uganda',
   profession: 'Produktingeniør',
-  slogan: 'At gøre idéer til produkter, der holder.',
-  skills: 'Produkttænkning · Softwareteknik · Cloud infrastruktur',
+  slogan: 'Fra idé til produkter, der holder.',
+  skills: 'Produktudvikling · Softwareudvikling · Cloudinfrastruktur',
   location: 'Kampala, Uganda',
-  requests: 'Fletteanmodninger',
+  requests: 'Pull requests',
 } satisfies typeof import('../en/social').default;

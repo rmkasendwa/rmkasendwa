@@ -2,66 +2,67 @@ export default {
   localsRole: 'Senior-Frontend-Entwickler',
   localsPeriod: 'Jan. 2024 – Sept. 2026',
   localsDescription:
-    'Errichtete herstellerorientierte Produkte über Abonnements, Veröffentlichung, Authentifizierung und Zahlungen hinweg.',
+    'Ich entwickelte Werkzeuge für Kreative in den Bereichen Abonnements, Veröffentlichung, Authentifizierung und Zahlungen.',
   localsContributions1:
-    'Bei Locals entwickelte Account-, Onboarding- und Zwei-Faktor-Authentifizierungserfahrungen, neben API-Integration und Monorepo-Tooling.',
+    'Bei Locals arbeitete ich an Kontoverwaltung, Einführung neuer Nutzer, Zwei-Faktor-Authentifizierung, API-Anbindung und Monorepo-Werkzeugen.',
   localsContributions2:
-    'Bei Rumble, gebaut wiederverwendbare einheitliche Checkout-Komponenten für die Abrechnung, Pläne, Aktionen, Karten und Zahlungsstatus; arbeitete mit Backend und QA bei der Integration.',
+    'Bei Rumble entwickelte ich wiederverwendbare Komponenten für Abrechnung, Tarife, Aktionen, Karten und Zahlungsstatus. Bei der Integration arbeitete ich mit Backend und Qualitätssicherung zusammen.',
   tensoraRole: 'Full-Stack-Ingenieur',
-  tensoraDescription: 'Datenbasierte Produkte für das Bittensor-Netzwerk und Staking entwickelt.',
+  tensoraDescription:
+    'Ich entwickelte datenbasierte Anwendungen für das Bittensor-Netzwerk und für Staking.',
   tensoraContributions1:
-    'Entwickelte Backend-APIs und Indexierung von Pipelines über ClickHouse-Datensätze.',
+    'Ich entwickelte Backend-APIs und Pipelines zur Indexierung von Daten in ClickHouse.',
   tensoraContributions2:
-    'Vorgesehene AWS-Infrastruktur mit Pulumi, ECS/Fargate und Load Balancern.',
+    'Mit Pulumi richtete ich die AWS-Infrastruktur mit ECS/Fargate und Load Balancern ein.',
   paywayRole: 'Full-Stack-Entwickler',
   paywayDescription:
-    'Entwickelt und unterstützt PayWay Express Zahlungs- und Transaktions-Workflows.',
+    'Ich entwickelte und betreute die Zahlungs- und Transaktionsabläufe von PayWay Express.',
   paywayContributions1:
-    'Arbeitete an geplanten Zahlungen, Autorisierungslogik und API-Integrationen.',
+    'Ich arbeitete an geplanten Zahlungen, Autorisierungslogik und API-Anbindungen.',
   paywayContributions2:
-    'Untersuchte Produktionsprobleme und aufrechterhaltene Zahlungsfunktionalität.',
+    'Ich untersuchte Störungen im laufenden Betrieb und wartete die Zahlungsfunktionen.',
   paywayTags1: 'Zahlungen',
   paywayTags2: 'REST-APIs',
   paywayTags3: 'Automatisierung',
   topologyRole: 'Softwareentwickler',
   topologyPeriod: 'Juli 2023 – Juli 2024',
   topologyDescription:
-    'Leitete die Full-Stack-Entwicklung von Topology, einer Anwendung für Betriebsabläufe.',
-  topologyContributions1: 'Entwickelte REST APIs, Authentifizierung und operative Datenflüsse.',
+    'Ich leitete die Full-Stack-Entwicklung von Topology, einer Anwendung für Betriebsabläufe.',
+  topologyContributions1:
+    'Ich entwarf REST-APIs, die Authentifizierung und betriebliche Datenflüsse.',
   topologyContributions2:
-    'Errichtete eine konfigurierbare Automatisierungsmaschine und trug zur Architektur, zum Testen und zum Einsatz bei.',
+    'Ich entwickelte eine konfigurierbare Automatisierungsengine und wirkte an Architektur, Tests und Bereitstellung mit.',
   screeningRole: 'Technischer Interviewer',
   screeningPeriod: 'Okt. 2021 – 2024',
-  screeningDescription: 'Bewertete technische Kandidaten durch praktische technische Bewertungen.',
-  screeningContributions1:
-    'Überprüfung des Kandidatencodes, Problemlösungsansätze und Wartungsfreundlichkeit.',
-  screeningTags1: 'Überprüfung des Codes',
+  screeningDescription:
+    'Ich bewertete Bewerber für die Softwareentwicklung anhand praktischer Aufgaben.',
+  screeningContributions1: 'Ich prüfte den Code auf Wartbarkeit und beurteilte die Lösungsansätze.',
+  screeningTags1: 'Code-Review',
   screeningTags2: 'Technische Bewertung',
   awamoRole: 'Senior-Webentwickler',
   awamoPeriod: 'Mai 2017 – Sept. 2022',
   awamoDescription:
-    'Konstruierte und gepflegte Kernbankanwendungen zur Unterstützung von Krediten, Spareinlagen, Einlagen, Aktien und Transaktionen.',
-  awamoContributions1: 'Er lieferte finanzielle Workflows über awamo360 Cockpit und Backoffice.',
+    'Ich entwickelte und wartete Kernbankanwendungen für Kredite, Sparanlagen, Einlagen, Anteile und Transaktionen.',
+  awamoContributions1: 'Ich setzte Finanzprozesse in awamo360 Cockpit und Backoffice um.',
   awamoContributions2:
-    'Zusammenarbeit mit Produkt und QA auf Anforderungen, automatisierte Tests, Freigabevalidierung und Produktionsunterstützung.',
+    'Mit Produktteam und Qualitätssicherung klärte ich Anforderungen, automatisierte Tests, prüfte neue Versionen und unterstützte den Betrieb.',
   awamoTags4: 'Finanzsysteme',
   xischeRole: 'Senior-Frontend-Entwickler',
   xischePeriod: 'Aug. – Sept. 2021',
-  xischeDescription: 'Kurzfristiges Engagement für die Entwicklung.',
+  xischeDescription: 'Kurzfristiger Auftrag in der Frontend-Entwicklung.',
   infoclanRole: 'Technischer Leiter',
   infoclanPeriod: 'Nov. 2015 – Mai 2017',
   infoclanDescription:
-    'Technische Lieferung von Web- und mobilen Produkten, Infrastruktur und Bereitstellungen von Kunden.',
+    'Ich leitete die technische Umsetzung von Web- und Mobilanwendungen für Kunden einschließlich Infrastruktur und Bereitstellung.',
   infoclanContributions1:
-    'Meanierte Auszubildende und Praktikanten in praktischen technischen Fähigkeiten.',
-  infoclanTags1: 'Technische Führung',
+    'Ich vermittelte Auszubildenden und Praktikanten technische Fertigkeiten anhand praktischer Aufgaben.',
+  infoclanTags1: 'Technische Leitung',
   infoclanTags2: 'Webentwicklung',
   infoclanTags3: 'Infrastruktur',
   teachingRole: 'Dozent für Grafik- und Webdesign',
   teachingPeriod: 'Juni – Aug. 2015',
   teachingDescription:
-    'Gelernt Grafik und Web-Design, Entwicklung praktischer technischer Kommunikation Fähigkeiten.',
+    'Ich unterrichtete Grafik- und Webdesign und lernte dabei, technische Zusammenhänge verständlich zu erklären.',
   designRole: 'Einstieg in Webentwicklung und Design',
-  designDescription:
-    'Kombiniertes Grafikdesign und Web-Technologie in kundenorientierter digitaler Arbeit.',
+  designDescription: 'Für digitale Kundenprojekte kombinierte ich Grafikdesign mit Webentwicklung.',
 } satisfies typeof import('../en/career').default;

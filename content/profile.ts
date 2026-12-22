@@ -11,12 +11,14 @@ export interface Capability {
   copy: string;
 }
 
+export type Technology = string | { label: Extract<Key, `technology.${string}`> };
+
 export interface Project {
   name: string;
   category: Extract<Key, `projects.category${string}`>;
   description: Extract<Key, `work.${string}`>;
   contribution: Extract<Key, `work.${string}`>;
-  technologies: string[];
+  technologies: Technology[];
   image?: string;
   imageAlt?: string;
   href?: string;
@@ -32,7 +34,7 @@ export interface OpenSourceTool {
 
 export interface TechnologyGroup {
   category: Extract<Key, `about.${string}`>;
-  items: string[];
+  items: Technology[];
 }
 
 export type ApproachStep = [string, string];
@@ -150,7 +152,12 @@ export const selectedWork: Project[] = [
     category: 'projects.categoryPayments',
     description: 'work.rumbleDescription',
     contribution: 'work.rumbleContribution',
-    technologies: ['React', 'TypeScript', 'Payments', 'Component systems'],
+    technologies: [
+      'React',
+      'TypeScript',
+      { label: 'technology.payments' },
+      { label: 'technology.components' },
+    ],
   },
 
   {
@@ -161,7 +168,7 @@ export const selectedWork: Project[] = [
     featured: true,
     description: 'work.taxDescription',
     contribution: 'work.taxContribution',
-    technologies: ['TypeScript', 'Node.js', 'PostgreSQL', 'AI workflows', 'Next.js'],
+    technologies: ['TypeScript', 'Node.js', 'PostgreSQL', { label: 'technology.ai' }, 'Next.js'],
   },
 
   {
@@ -172,7 +179,13 @@ export const selectedWork: Project[] = [
     featured: true,
     description: 'work.localsDescription',
     contribution: 'work.localsContribution',
-    technologies: ['React', 'Next.js', 'TypeScript', 'Subscriptions', 'Realtime'],
+    technologies: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      { label: 'technology.subscriptions' },
+      { label: 'technology.live' },
+    ],
   },
 
   {
@@ -182,7 +195,7 @@ export const selectedWork: Project[] = [
     imageAlt: 'Compact product screenshot preview for a core banking operations platform.',
     description: 'work.awamoDescription',
     contribution: 'work.awamoContribution',
-    technologies: ['React', 'NestJS', 'AWS', 'Financial workflows'],
+    technologies: ['React', 'NestJS', 'AWS', { label: 'technology.banking' }],
   },
 
   {
@@ -198,7 +211,7 @@ export const selectedWork: Project[] = [
     category: 'projects.categoryFleet',
     description: 'work.traccarDescription',
     contribution: 'work.traccarContribution',
-    technologies: ['Node.js', 'TypeScript', 'PostgreSQL', 'Tracking', 'SaaS'],
+    technologies: ['Node.js', 'TypeScript', 'PostgreSQL', { label: 'technology.tracking' }, 'SaaS'],
   },
 
   {
@@ -206,7 +219,12 @@ export const selectedWork: Project[] = [
     category: 'projects.categoryConsumer',
     description: 'work.tilesDescription',
     contribution: 'work.tilesContribution',
-    technologies: ['React', 'WebSockets', 'Real-time', 'Self-hosted'],
+    technologies: [
+      'React',
+      'WebSockets',
+      { label: 'technology.live' },
+      { label: 'technology.hosting' },
+    ],
   },
 
   {
@@ -214,7 +232,12 @@ export const selectedWork: Project[] = [
     category: 'projects.categoryDeveloper',
     description: 'work.airtableDescription',
     contribution: 'work.airtableContribution',
-    technologies: ['TypeScript', 'SDK', 'Developer tooling', 'API client'],
+    technologies: [
+      'TypeScript',
+      'SDK',
+      { label: 'technology.tooling' },
+      { label: 'technology.api' },
+    ],
   },
 
   {
@@ -222,7 +245,12 @@ export const selectedWork: Project[] = [
     category: 'projects.categoryEnterprise',
     description: 'work.dubaiDescription',
     contribution: 'work.dubaiContribution',
-    technologies: ['React', 'Node.js', 'Enterprise', 'Workflow'],
+    technologies: [
+      'React',
+      'Node.js',
+      { label: 'technology.enterprise' },
+      { label: 'technology.workflow' },
+    ],
   },
 
   {
@@ -230,7 +258,12 @@ export const selectedWork: Project[] = [
     category: 'projects.categoryGovernment',
     description: 'work.pimisDescription',
     contribution: 'work.pimisContribution',
-    technologies: ['TypeScript', 'Node.js', 'Government', 'Systems'],
+    technologies: [
+      'TypeScript',
+      'Node.js',
+      { label: 'technology.government' },
+      { label: 'technology.systems' },
+    ],
   },
 
   {
@@ -238,7 +271,13 @@ export const selectedWork: Project[] = [
     category: 'projects.categoryPayment',
     description: 'work.paywayDescription',
     contribution: 'work.paywayContribution',
-    technologies: ['TypeScript', 'Node.js', 'Payments', 'API integrations', 'Automation'],
+    technologies: [
+      'TypeScript',
+      'Node.js',
+      { label: 'technology.payments' },
+      { label: 'technology.integrations' },
+      { label: 'technology.automation' },
+    ],
   },
 ];
 
@@ -280,7 +319,7 @@ export const openSourceTools: OpenSourceTool[] = [
 
   {
     name: 'cropit contribution',
-    description: 'tools.undefinedDescription',
+    description: 'tools.cropDescription',
     type: 'Contribution',
     link: '',
   },
@@ -303,7 +342,16 @@ export const technologies: TechnologyGroup[] = [
 
   {
     category: 'about.backend',
-    items: ['Node.js', 'NestJS', 'Express', 'TsED', 'REST APIs', 'GraphQL', 'C# / .NET', 'Java'],
+    items: [
+      'Node.js',
+      'NestJS',
+      'Express',
+      'TsED',
+      { label: 'technology.rest' },
+      'GraphQL',
+      'C# / .NET',
+      'Java',
+    ],
   },
 
   {
@@ -338,10 +386,10 @@ export const technologies: TechnologyGroup[] = [
     items: [
       'Jest',
       'Playwright',
-      'Unit Testing',
-      'Integration Testing',
-      'End-to-End Testing',
-      'Code Review',
+      { label: 'technology.unit' },
+      { label: 'technology.integration' },
+      { label: 'technology.endToEnd' },
+      { label: 'technology.review' },
     ],
   },
 ];

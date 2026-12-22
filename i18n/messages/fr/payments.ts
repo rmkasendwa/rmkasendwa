@@ -1,34 +1,35 @@
 export default {
-  metaTitle: 'Flux de paiement unifié — Étude de cas technique',
+  metaTitle: 'Parcours de paiement unifié — Étude de cas',
   metaDescription:
-    "Les contributions d'ingénierie frontale à une expérience de paiement unifiée chez Rumble.",
+    'Ma contribution au développement frontend du parcours de paiement unifié de Rumble.',
   statusTitle: 'État du paiement',
   statusCopy:
-    'UI réutilisable de paiement-statut construit pour le chargement, succès, et résultats de contrôle infructueux.',
-  methodsTitle: 'Modes de paiement',
+    'J’ai créé des composants réutilisables qui indiquent si le paiement est en cours, a abouti ou a échoué.',
+  methodsTitle: 'Moyens de paiement',
   methodsCopy:
-    "Sélection de méthodes de paiement et détails de carte de détails d'expériences, y compris les flux de cartes enregistrés et nouveaux.",
-  walletTitle: 'Intégration du portefeuille',
+    'J’ai développé le sélecteur de moyen de paiement et les écrans permettant d’utiliser une carte enregistrée ou d’en saisir une nouvelle.',
+  walletTitle: 'Portefeuilles numériques',
   walletCopy:
-    "Travaillé sur Apple Pay et Google Pay routage dans l'intégration de passerelle de paiement.",
+    'J’ai travaillé sur l’acheminement des paiements Apple Pay et Google Pay via la passerelle de paiement.',
   integrationTitle: 'Intégration',
   integrationCopy:
-    "Des expériences de niveau composant connecté dans un shell de caisse partagée et soutenu l'intégration QA.",
-  category: 'Travail professionnel · Ingénierie frontale',
-  lead: 'Apporter des interactions de paiement fragmentées dans une expérience de paiement cohérente.',
-  companyLabel: 'Société',
+    'J’ai assemblé les composants dans une interface commune et accompagné l’équipe qualité pendant les tests d’intégration.',
+  category: 'Expérience professionnelle · Développement frontend',
+  lead: 'Réunir les différentes étapes du paiement dans un parcours cohérent.',
+  companyLabel: 'Entreprise',
   roleLabel: 'Rôle',
-  role: 'Ingénierie des produits Frontend',
-  focusLabel: 'Thème',
+  role: 'Développement frontend du produit',
+  focusLabel: 'Domaines',
   focus: 'React · TypeScript · Paiements',
   challenge: 'Le défi',
-  challengeTitle: 'Une expérience de paiement, plusieurs pièces mobiles.',
+  challengeTitle: 'Un seul parcours de paiement, de nombreux éléments à coordonner.',
   problem:
-    "Checkout rassemble les plans, les informations de facturation, les nouvelles méthodes de paiement et les nouvelles méthodes, portefeuilles, traitement de l'état, et états d'intégration. Le défi d'ingénierie est de rendre ces pièces cohérentes et fiables pour la personne qui paie.",
+    'Le paiement réunit le choix de l’offre, les informations de facturation, les moyens de paiement nouveaux ou enregistrés et les portefeuilles numériques. Quels que soient l’état de la transaction et les réponses des services intégrés, la personne qui paie doit pouvoir se fier à l’interface.',
   contributions: 'Mes contributions',
-  contributionsTitle: 'Construire les pièces qui font travailler la caisse.',
-  lessons: "Ce que j'ai appris",
-  lessonsTitle: "Les paiements exigent une gestion et une collaboration prudentes de l'État.",
+  contributionsTitle: 'Construire les composants du parcours de paiement.',
+  lessons: 'Ce que j’ai appris',
+  lessonsTitle:
+    'La fiabilité du paiement repose sur une gestion précise des états et une collaboration étroite.',
   summary:
-    "Les interfaces de paiement réussies dépendent de plus que le polissage des composants. Les contrats d'intégration, les états de chargement et d'erreur clairs, les modèles réutilisables et une coordination étroite avec l'AQ sont essentiels. Cette étude de cas décrit mes contributions d'ingénierie, et non une réclamation selon laquelle chaque intégration de paiement prévue expédiée.",
+    'Chaque composant doit s’intégrer aux autres selon des règles précises. Il faut rendre visibles les chargements et les erreurs, réutiliser les solutions éprouvées et travailler avec l’équipe qualité. Cette étude décrit mes contributions sans présumer que toutes les intégrations prévues ont été mises en production.',
 } satisfies typeof import('../en/payments').default;

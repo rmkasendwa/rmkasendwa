@@ -1,50 +1,50 @@
 export default {
   sonavraDescription:
-    'En selvværd transskription arbejdsområde bygget omkring private objekt opbevaring, holdbar baggrundsbehandling, og en uafhængigt drevet tale-til-tekst rørledning.',
+    'Et selvhostet værktøj til transskription med privat objektlager, baggrundsopgaver, der kan genoptages, og egen talegenkendelse.',
   sonavraContribution:
-    'Jeg designer og opbygger det fulde produkt: upload strømme, vedvarende jobbehandling, lagerintegration, transskription orkestrering, og udvikleroplevelsen til at køre stakken lokalt.',
+    'Jeg designer og udvikler hele produktet fra upload og lagring til styring af baggrundsopgaver og transskription. Jeg laver også værktøjerne til at køre systemet lokalt.',
   rumbleDescription:
-    'En samlet checkout erfaring spænder over udvælgelse af planer, fakturering detaljer, salgsfremmende koder, gemte kort, nye kort og digitale tegnebøger.',
+    'Ét betalingsforløb til valg af abonnement, faktureringsoplysninger, rabatkoder, gemte og nye kort samt digitale tegnebøger.',
   rumbleContribution:
-    'Jeg udviklede nøgle frontend betalingskomponenter og integration arbejde, herunder betalingsstatus, kortoplysninger, betalingsmetode udvælgelse, og Apple Pay og Google Pay routing.',
+    'Jeg udviklede frontendkomponenter til betalingsstatus, kortoplysninger og valg af betalingsmetode og arbejdede med at sende betalinger videre til Apple Pay og Google Pay.',
   taxDescription:
-    'En AI-støttet skattevejledningsplatform for danske boligejere, der navigerer i en høj-stakes, regulerings-tung proces. Den måtte gøre komplekse råd føle sig klare og pålidelige uden at ofre tillid eller nøjagtighed på kritiske beslutningspunkter.',
+    'En platform, der bruger AI til at vejlede danske boligejere om skat. Den skal forklare komplicerede regler og give præcis og troværdig vejledning, når vigtige beslutninger skal træffes.',
   taxContribution:
-    'Jeg ledte produktteknikarbejdet på tværs af erfaring og platformslag, formning af AI-assisteret arbejdsgang, raffinering af interaktionsmodellen og opbygning af et pålideligt fundament for indhold, datastrøm og brugervejledning.',
+    'Jeg ledede udviklingen af brugerfladen og platformen, tilrettelagde det AI-understøttede forløb og forbedrede samspillet mellem indhold, data og vejledning.',
   localsDescription:
-    'En platform til udgivelse, fællesbygning, abonnementer og direkte publikumsforhold. Det tjener skabere, der har brug for et pålideligt sted at distribuere indhold og forvandle engagement til tilbagevendende indtægter.',
+    'En platform, hvor indholdsskabere kan udgive materiale, opbygge fællesskaber og have direkte kontakt med deres publikum. Abonnementer giver mulighed for faste indtægter.',
   localsContribution:
-    'Jeg bidrog på tværs af produktoverflade og underliggende tjenester, hjælpe med at omsætte en bred skaber vision i en sammenhængende oplevelse samtidig med at arkitekturen vedligeholdes som platformen voksede.',
+    'Jeg arbejdede på både brugerfladen og de bagvedliggende tjenester for at skabe en sammenhængende oplevelse og holde arkitekturen nem at vedligeholde, mens platformen voksede.',
   awamoDescription:
-    'En hovedbankplatform, der støtter lån, opsparing, faste indskud, aktier og det operationelle værktøj bag finansielle tjenesteydelser. Den tjener finansielle institutioner, der har brug for pålidelige arbejdsgange i et reguleret miljø.',
+    'Et kernebanksystem til lån, opsparing, tidsindskud og andele. Det understøtter pålidelige arbejdsgange i finansielle institutioner med høje myndighedskrav.',
   awamoContribution:
-    'Jeg arbejdede på tværs af frontend og backend lag for at støtte høj effekt finansielle processer, forbedre operationel synlighed og opbygge funktioner, der var robuste nok til produktion brug under real-world begrænsninger.',
+    'Jeg udviklede frontend og backend til kritiske finansielle processer, gav medarbejderne bedre overblik og sikrede, at funktionerne holdt til daglig drift.',
   topologyDescription:
-    'En automatiseringsplatform til koordinering af arbejde på tværs af teams, processer og driftssystemer. Det hjælper organisationer med at reducere afleverings friktion og gøre tilbagevendende opgaver lettere at administrere og observere.',
+    'En platform, der automatiserer arbejdsgange på tværs af teams og systemer. Den gør det lettere at overdrage opgaver og følge op på tilbagevendende arbejde.',
   topologyContribution:
-    'Jeg hjalp med at gøre operationelle krav til et produktfundament, der afbalancerede brugervenlighed med arkitektonisk disciplin, så platformen kunne understøtte reelle arbejdsgange uden at blive skør.',
+    'Jeg omsatte driftskrav til brugervenlige funktioner og bidrog til en arkitektur, der kunne tilpasses ændrede arbejdsgange uden at gå på kompromis med stabiliteten.',
   traccarDescription:
-    'En flådeforvaltningsplatform, der giver operatørerne synlighed i forbindelse med køretøjsaktivitet, sporing og operationel overvågning. Det tjener virksomheder, der har brug for pålidelig overvågning og enkel rapportering i daglige operationer.',
+    'En platform til flådestyring, der giver overblik over køretøjernes placering og aktivitet og gør den daglige rapportering enkel.',
   traccarContribution:
-    'Jeg byggede og vedligeholdede produktfunktioner, der forbedrede ledelsesoplevelsen og styrkede platformen.s pålidelighed i produktionen med fokus på vedligeholdelse og operationel klarhed.',
+    'Jeg udviklede og vedligeholdt funktioner, der forenklede administrationen og øgede driftsstabiliteten, med fokus på overskuelige arbejdsgange og nem vedligeholdelse.',
   tilesDescription:
-    'Et forbruger puslespil designet til hurtig, social play og gentage sessioner. Det tjener spillere, der ønsker en simpel oplevelse, der stadig føles poleret, lydhør og sjovt over tid.',
+    'Et puslespil til korte runder sammen med andre. Den enkle og hurtige betjening giver lyst til at spille igen.',
   tilesContribution:
-    'Jeg formet end-to-end produktoplevelsen og implementerede real-time systemer, der gjorde multiplayer interaktion føles øjeblikkelig, stabil og let at støtte.',
+    'Jeg designede hele spiloplevelsen og udviklede realtidssystemerne, der gjorde det hurtigt og stabilt at spille sammen og let at vedligeholde løsningen.',
   airtableDescription:
-    'En udvikler-vender klient til at arbejde med Airtable data på en forudsigelig og indtastet måde. Den tjener ingeniører, der ønsker en lettere integrationssti for interne værktøjer og automatiseringsarbejde.',
+    'En let klient, der giver udviklere typesikker adgang til Airtable-data og forenkler integrationen med interne værktøjer og automatiserede processer.',
   airtableContribution:
-    'Jeg ejede SDK design og implementering, med fokus på klarhed i brug, vedligeholdbar abstraktioner, og en overflade, som udviklere kunne stole på uden unødig ceremoni.',
+    'Jeg stod for design og implementering af SDK’et med fokus på en enkel og pålidelig grænseflade, begrænset opsætningskode og nem vedligeholdelse.',
   dubaiDescription:
-    'En virksomhedsplatform til at forbinde virksomheder med relevante muligheder, tjenester og institutionelle relationer. Det understøtter en struktureret matching proces, der har brug for stærk datahåndtering og omhyggelig workflow design.',
+    'En platform, der forbinder virksomheder med relevante forretningsmuligheder, tjenester og institutioner gennem en struktureret proces baseret på virksomhedsdata.',
   dubaiContribution:
-    'Jeg bidrog til produktimplementering og arkitektur, hjælpe med at forbinde forretningsregler, grænseflader og backend logik i et system, der var pålideligt til reel brug.',
+    'Jeg bidrog til arkitekturen og udviklingen ved at samle forretningsregler, brugerflader og backendlogik i et driftssikkert system.',
   pimisDescription:
-    'En regering platform for den nationale informationsteknologimyndighed Uganda, bygget til støtte for struktureret informationsstyring og operationelle arbejdsgange. Den tjener offentlige interessenter, der har brug for pålidelige, revisionbare systemer i stedet for eksperimentelt værktøj.',
+    'En platform til National Information Technology Authority Uganda, hvor offentlige institutioner kan håndtere oplysninger og arbejdsgange på en struktureret og sporbar måde.',
   pimisContribution:
-    'Jeg arbejdede på implementeringen og ingeniørarbejdet på en platform, der skulle afbalancere brugervenlighed, pålidelighed og langsigtet vedligeholdelsesevne i en krævende institutionel sammenhæng.',
+    'Jeg bidrog til det tekniske fundament og udviklingen af platformen med fokus på brugervenlighed, stabilitet og vedligeholdelse på lang sigt.',
   paywayDescription:
-    'En produktionsbetalingsplatform, der strømliner betalingsprocessen og de operationelle arbejdsgange for forhandlere og virksomheder. Det understøtter daglige finansielle operationer med fokus på pålidelighed, tilladelse håndtering og forudsigelig service værehavior.',
+    'En betalingsplatform i drift, som gør det lettere for forretninger og virksomheder at håndtere daglige betalinger og godkendelser på en pålidelig måde.',
   paywayContribution:
-    'Jeg bidrog på tværs af frontend og backend udvikling, gennemførelse af planlagte betaling arbejdsgange, business proces automatisering, godkendelse logik, API integrationer, og produktionsklare forbedringer, der øget operationel effektivitet og pålidelighed.',
+    'Jeg arbejdede med både frontend og backend og udviklede planlagte betalinger, automatisering af arbejdsgange, godkendelseslogik og API-integrationer. Jeg forbedrede også effektiviteten og stabiliteten i drift.',
 } satisfies typeof import('../en/work').default;

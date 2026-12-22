@@ -124,7 +124,7 @@ export default function DistinctWorkspace({
           195,
         )}
         <text x="395" y="405" fill="#72d8a8" fontSize="12">
-          {translate('preview.ExampleOutput')}
+          {translate('preview.exampleOutput')}
         </text>
       </g>
     );
@@ -247,7 +247,7 @@ export default function DistinctWorkspace({
         )}
         <text x="58" y="407" fontSize="11" fill={muted}>
           {kind === 'world'
-            ? translate('preview.SampleRegionalValues')
+            ? translate('preview.sampleRegionalValues')
             : translate('preview.sessionOverlapIllustrativeSchedule')}
         </text>
       </g>
@@ -346,7 +346,7 @@ export default function DistinctWorkspace({
           );
         })}
         <text x="490" y="165" fontSize="12" fill={ink}>
-          {translate('preview.timeAmpSales')}
+          {translate('preview.timeSales')}
         </text>
         {Array.from({ length: 10 }, (_, i) => (
           <g key={i}>
@@ -439,7 +439,7 @@ export default function DistinctWorkspace({
             </text>
             <text x="650" y={186 + i * 90} textAnchor="end" fontSize="14" fill={accent}>
               {96 - i * 5}
-              {translate('preview.Match')}
+              {translate('preview.match')}
             </text>
           </g>
         ))

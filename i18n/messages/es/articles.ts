@@ -1,18 +1,18 @@
 export default {
-  metaTitle: 'Notas de Ingeniería',
+  metaTitle: 'Notas de ingeniería',
   metaDescription:
-    'Perspectivas prácticas sobre ingeniería de productos, pagos y procesamiento asíncrono.',
+    'Experiencias prácticas sobre desarrollo de productos, pagos y procesamiento asíncrono.',
   jobsIntro:
-    'En Sonavra, subir audio y procesarlo son operaciones separadas. Una solicitud no debe tener que permanecer abierta mientras se ejecuta el reconocimiento de voz. El estado de trabajo persistente hace visible el progreso y el fracaso independientemente de la solicitud original.',
+    'En Sonavra, subir el audio y procesarlo son operaciones independientes. La solicitud puede terminar mientras el reconocimiento de voz sigue en curso. Al guardar el estado de cada tarea, se puede consultar su progreso y saber si falló o terminó, aunque se interrumpa el proceso que la ejecuta.',
   jobsBody:
-    'Las preguntas de diseño son prácticas: ¿cómo se recupera un trabajador después de un reinicio, qué sucede cuando se vuelve a juzgar un trabajo y cómo puede un usuario distinguir el trabajo pendiente de una operación fallida? Estas preguntas pertenecen a la arquitectura inicial, no sólo en las revisiones de incidentes de producción.',
+    '¿Cómo se recupera un proceso tras un reinicio? ¿Qué ocurre al reintentar una tarea? ¿Cómo distingue el usuario una tarea pendiente de una fallida? Conviene responder a estas preguntas durante el diseño, antes de que surjan incidentes en producción.',
   checkoutIntro:
-    'Una experiencia unificada de pago reúne planes, detalles de facturación, promociones, métodos de pago y estado de pago. La interfaz necesita hacer comprensibles estos estados relacionados sin ocultar la complejidad de las integraciones subyacentes.',
+    'Un mismo proceso de pago reúne planes, datos de facturación, métodos de pago nuevos y guardados, validaciones y mensajes de estado. El reto es ofrecer una experiencia coherente pese a la complejidad de las integraciones.',
   checkoutBody:
-    'Los componentes reutilizables son valiosos cuando conservan responsabilidades claras. La selección del método de pago, la validación y la retroalimentación del estado deben tener límites explícitos para que los cambios en una parte de la compra no afecten innecesariamente a las otras.',
+    'Los componentes reutilizables funcionan mejor cuando cada uno tiene una responsabilidad clara. La selección del método de pago, la validación de datos y los mensajes de estado deberían poder evolucionar por separado.',
   workflowIntro:
-    'La automatización configurable es útil cuando los equipos tienen procesos recurrentes que varían en sus detalles. El desafío es representar esas diferencias sin crear una abstracción que sea más difícil de mantener que el flujo de trabajo original.',
+    'Cuando un equipo repite un proceso con pequeñas variaciones, resulta útil configurar su automatización. El reto es representar esas diferencias sin crear una abstracción más difícil de gestionar que el proceso original.',
   workflowBody:
-    'Configuración clara, ejecución fácil y estados de falla comprensibles son objetivos de diseño útiles. Comience con el proceso operativo real y deje que las necesidades repetidas justifiquen flexibilidad adicional.',
-  intro: 'Perspectivas prácticas extraídas de los productos y sistemas en los que trabajo.',
+    'Parto del trabajo real del equipo. La configuración debe ser clara, la ejecución fácil de seguir y los fallos comprensibles. Solo generalizo una solución cuando se repite la necesidad.',
+  intro: 'Lecciones que extraigo de los productos y sistemas en los que trabajo.',
 } satisfies typeof import('../en/articles').default;

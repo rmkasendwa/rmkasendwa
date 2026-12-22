@@ -1,33 +1,34 @@
 export default {
-  metaTitle: 'Flujo de pago unificado — Estudio de caso de ingeniería',
+  metaTitle: 'Proceso de pago unificado — Caso práctico',
   metaDescription:
-    'Contribuciones de ingeniería de Frontend a una experiencia de pago unificada en Rumble.',
-  statusTitle: 'Estado de pago',
-  statusCopy: 'Construyeron un pago reutilizable UI para cargar, resultados exitosos y sin éxito.',
+    'Mi contribución al desarrollo frontend del proceso de pago unificado de Rumble.',
+  statusTitle: 'Estado del pago',
+  statusCopy:
+    'Creé componentes reutilizables para mostrar si el pago está en curso, se ha completado o ha fallado.',
   methodsTitle: 'Métodos de pago',
   methodsCopy:
-    'Desarrolló la selección del método de pago y las experiencias de detalles de tarjetas, incluyendo flujos de tarjetas guardados y nuevos.',
-  walletTitle: 'Integración de carteras',
+    'Desarrollé el selector de métodos de pago y las pantallas para usar una tarjeta guardada o introducir los datos de una nueva.',
+  walletTitle: 'Carteras digitales',
   walletCopy:
-    'Trabajó en Apple Pay y Google Pay enrutamiento dentro de la integración de pasarela de pago.',
+    'Trabajé en el enrutamiento de las operaciones de Apple Pay y Google Pay a través de la pasarela de pago.',
   integrationTitle: 'Integración',
   integrationCopy:
-    'Experiencias a nivel de componente conectadas a un shell de compra compartido y la integración de QA compatible.',
-  category: 'Trabajo profesional · Ingeniería de Frontend',
-  lead: 'Llevar interacciones de pago fragmentadas a una experiencia de pago coherente.',
+    'Integré los componentes en una interfaz común y colaboré con el equipo de calidad en las pruebas de integración.',
+  category: 'Proyecto profesional · Desarrollo frontend',
+  lead: 'Reunir los distintos pasos del pago en un proceso coherente.',
   companyLabel: 'Empresa',
   roleLabel: 'Función',
-  role: 'Ingeniería de productos de Frontend',
-  focusLabel: 'Enfoque',
+  role: 'Desarrollo frontend del producto',
+  focusLabel: 'Áreas de trabajo',
   focus: 'React · TypeScript · Pagos',
-  challenge: 'El desafío',
-  challengeTitle: 'Una experiencia de pago, varias piezas móviles.',
+  challenge: 'El reto',
+  challengeTitle: 'Un solo proceso de pago con muchas piezas que coordinar.',
   problem:
-    'Checkout reúne planes, información de facturación, nuevos métodos de pago guardados, carteras, manejo de estado e integración de estados. El desafío de ingeniería es hacer que esas piezas se sientan consistentes y confiables para la persona que paga.',
-  contributions: 'Mis contribuciones',
-  contributionsTitle: 'Construyendo las piezas que hacen que la caja funcione.',
+    'El proceso reúne planes, datos de facturación, métodos de pago nuevos y guardados y carteras digitales. El reto es que quien paga perciba una experiencia uniforme y fiable, sea cual sea el estado de la operación o la respuesta de los servicios integrados.',
+  contributions: 'Mis aportaciones',
+  contributionsTitle: 'Desarrollar los componentes del proceso de pago.',
   lessons: 'Lo que aprendí',
-  lessonsTitle: 'Los pagos exigen una cuidadosa gestión y colaboración estatal.',
+  lessonsTitle: 'Los pagos exigen una gestión rigurosa de los estados y una estrecha colaboración.',
   summary:
-    'El pago exitoso depende de más que el pulido de componentes. Los contratos de integración, los estados claros de carga y error, los patrones reutilizables y la estrecha coordinación con la evaluación de la calidad son esenciales. Este estudio de caso describe mis contribuciones de ingeniería, no una reclamación que cada integración de pago planeado enviado.',
+    'Una buena interfaz de pago requiere acuerdos claros entre los sistemas, indicadores de carga y error comprensibles, patrones reutilizables y coordinación con el equipo de calidad. Este caso describe mis aportaciones y no presupone que todas las integraciones previstas llegaran a producción.',
 } satisfies typeof import('../en/payments').default;

@@ -32,9 +32,12 @@ export default function Projects() {
               <h3>{project.name}</h3>
               <p>{t(project.description)}</p>
               <ul>
-                {project.technologies.slice(0, 4).map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
+                {project.technologies
+                  .slice(0, 4)
+                  .map((tech) => (typeof tech === 'string' ? tech : t(tech.label)))
+                  .map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
               </ul>
 
               <Link

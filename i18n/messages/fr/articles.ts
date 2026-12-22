@@ -1,18 +1,18 @@
 export default {
   metaTitle: 'Notes techniques',
   metaDescription:
-    "Perspectives pratiques en matière d'ingénierie de produits, de paiements et de transformation asynchron.",
+    'Retours d’expérience sur le développement de produits, les paiements et le traitement asynchrone.',
   jobsIntro:
-    "Dans Sonavra, le téléchargement et le traitement audio sont des opérations distinctes. Une demande ne devrait pas avoir à rester ouverte pendant que la reconnaissance de la parole tourne. L'état d'emploi permanent rend visible les progrès et les échecs indépendamment de la demande initiale.",
+    'Dans Sonavra, l’envoi et le traitement d’un fichier audio sont deux opérations distinctes. La requête peut se terminer avant la fin de la reconnaissance vocale. En enregistrant l’état de chaque tâche, on peut suivre sa progression, son échec ou sa fin, même après une interruption du processus.',
   jobsBody:
-    "Les questions de conception sont pratiques : comment un travailleur récupère-t-il après un redémarrage, ce qui se passe quand un travail est réétudié et comment un utilisateur peut-il distinguer le travail en attente d'une opération ratée? Ces questions font partie de l'architecture initiale, pas seulement dans les analyses d'incidents de production.",
+    'Comment un processus de traitement reprend-il après un redémarrage ? Que se passe-t-il en cas de nouvelle tentative ? Comment distinguer une tâche en attente d’une tâche en échec ? Ces questions se posent dès la conception, bien avant le premier incident en production.',
   checkoutIntro:
-    "Une expérience de paiement unifiée rassemble les plans, les détails de facturation, les promotions, les méthodes de paiement et l'état de paiement. L'interface doit rendre ces états liés compréhensibles sans cacher la complexité des intégrations sous-jacentes.",
+    'Un même parcours de paiement réunit les offres, les coordonnées de facturation, les moyens de paiement enregistrés ou nouveaux, la validation et le suivi du paiement. La difficulté est de préserver la cohérence de l’ensemble malgré la complexité des intégrations.',
   checkoutBody:
-    "Les éléments réutilisables sont précieux lorsqu'ils préservent des responsabilités claires. La sélection des méthodes de paiement, la validation et la rétroaction sur l'état doivent avoir des limites explicites afin que les changements apportés à une partie du contrôle n'affectent pas inutilement les autres.",
+    'Les composants réutilisables sont surtout utiles quand chacun a un rôle précis. Il faut pouvoir faire évoluer séparément le choix du moyen de paiement, la validation des données et l’affichage du résultat.',
   workflowIntro:
-    "L'automatisation configurable est utile lorsque les équipes ont des processus récurrents qui varient dans leurs détails. Le défi consiste à représenter ces différences sans créer une abstraction plus difficile à maintenir que le flux de travail initial.",
+    'Quand une équipe répète un processus avec quelques variantes, il est utile de pouvoir en configurer l’automatisation. Le défi est de décrire ces différences sans créer un modèle plus difficile à gérer que le processus lui-même.',
   workflowBody:
-    'Une configuration claire, une exécution observable et des états de défaillance compréhensibles sont des objectifs de conception utiles. Commencez par le processus opérationnel réel et laissez les besoins répétés justifier une flexibilité supplémentaire.',
-  intro: 'Perspectives pratiques tirées des produits et des systèmes sur lesquels je travaille.',
+    'Je pars du travail réel de l’équipe. La configuration doit être lisible, l’exécution observable et les échecs faciles à comprendre. Je ne généralise une solution que lorsque le même besoin se présente plusieurs fois.',
+  intro: 'Ce que m’apprennent les produits et les systèmes sur lesquels je travaille.',
 } satisfies typeof import('../en/articles').default;

@@ -61,9 +61,11 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
       <section>
         <h2>{t('projects.stack')}</h2>
         <div className="skill-tags">
-          {project.technologies.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
+          {project.technologies
+            .map((tech) => (typeof tech === 'string' ? tech : t(tech.label)))
+            .map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
         </div>
       </section>
       {project.href && (

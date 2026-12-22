@@ -8,7 +8,7 @@ export default {
   localsContributions2:
     'At Rumble, built reusable unified checkout components covering billing, plans, promotions, cards and payment status; collaborated with backend and QA on integration.',
   tensoraRole: 'Full-Stack Engineer',
-  tensoraDescription: 'Built data-driven products for Bittensor network and staking workflows.',
+  tensoraDescription: 'I built data products for the Bittensor network and staking operations.',
   tensoraContributions1: 'Developed backend APIs and indexing pipelines over ClickHouse datasets.',
   tensoraContributions2:
     'Provisioned AWS infrastructure using Pulumi, ECS/Fargate and load balancers.',
@@ -22,7 +22,7 @@ export default {
   topologyRole: 'Software Engineer',
   topologyPeriod: 'Jul 2023 – Jul 2024',
   topologyDescription:
-    'Led full-stack development of Topology, an operational workflow application.',
+    'I led full-stack development of Topology, an application for managing operational workflows.',
   topologyContributions1: 'Designed REST APIs, authentication and operational data flows.',
   topologyContributions2:
     'Built a configurable automation engine and contributed to architecture, testing and deployments.',

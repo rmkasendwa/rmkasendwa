@@ -1,3 +1,4 @@
+import technology from './technology';
 import career from './career';
 import journey from './journey';
 import work from './work';
@@ -23,6 +24,7 @@ import products from './products';
 import activity from './activity';
 
 export default {
+  technology,
   career,
   journey,
   work,

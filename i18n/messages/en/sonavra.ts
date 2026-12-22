@@ -5,7 +5,7 @@ export default {
   pipelineTitle: 'Own the transcription pipeline',
   pipelineCopy:
     'The product is designed to run speech recognition without depending on a third-party transcription API. That gives operators more control over data handling and deployment.',
-  durableTitle: 'Treat processing as durable work',
+  durableTitle: 'Resume interrupted jobs',
   durableCopy:
     'Uploads and transcription are separate operations. Persisted job states, retry behavior, and restart recovery are central to the architecture rather than an afterthought.',
   privateTitle: 'Keep files private',
@@ -22,13 +22,13 @@ export default {
   statusLabel: 'Status',
   status: 'Active development',
   challenge: 'The challenge',
-  challengeTitle: 'Transcription should not require surrendering control of the workflow.',
+  challengeTitle: 'Keeping control of the transcription process',
   problem:
     'Uploading audio is the easy part. A dependable transcription product must handle long-running processing, failures, private storage, speaker-aware output, and the operational reality of running everything on your own infrastructure.',
   decisions: 'Engineering decisions',
-  decisionsTitle: 'Designed for the difficult parts.',
+  decisionsTitle: 'Designing for failure and recovery',
   outcome: 'What this demonstrates',
   outcomeTitle: 'Product thinking, from interface to infrastructure.',
   summary:
-    'Sonavra brings together user experience, API design, data modeling, asynchronous processing, object storage, local tooling, and deployment. It is an evolving engineering project, not a claim of production scale or commercial adoption.',
+    'Sonavra combines user experience design, APIs, data modeling, asynchronous processing, object storage, local tooling and deployment. The project is still evolving. Its commercial adoption and performance at scale remain unproven.',
 };

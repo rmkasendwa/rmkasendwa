@@ -1,48 +1,48 @@
 export default {
   printingYear: 'vers 2010–2011',
-  printingTitle: 'Apprendre la valeur du travail acharné',
+  printingTitle: 'Apprendre la valeur du travail',
   printingCopy:
-    "Pendant mon séjour au secondaire, j'ai travaillé dans un atelier d'impression de t-shirts, contribuant à la grande campagne et aux commandes d'impressions de la Commission électorale et produisant ensuite des capsules pour un programme du delta du Nil.",
-  firstBusinessYear: "Après l'école secondaire",
-  firstBusinessTitle: 'Je commence ma première affaire',
+    'Au secondaire, je travaillais dans un atelier d’impression de t-shirts. J’ai participé à de grosses commandes pour des campagnes et la commission électorale, puis à la production de casquettes pour un programme du delta du Nil.',
+  firstBusinessYear: 'Après le secondaire',
+  firstBusinessTitle: 'Créer ma première entreprise',
   firstBusinessCopy:
-    "J'ai passé mes vacances scolaires à gérer une entreprise de soins et d'entretien informatique, transformant les compétences pratiques de dépannage en un service pour les clients.",
-  universityYear: 'Université',
-  universityTitle: 'Construire une entreprise tout en étudiant',
+    'Pendant les vacances, j’ai lancé un service de maintenance informatique. Je pouvais désormais mettre mes compétences en dépannage au service de clients.',
+  universityYear: 'À l’université',
+  universityTitle: 'Entreprendre pendant mes études',
   universityCopy:
-    "J'ai continué à fournir des services de maintenance informatique tout en poursuivant un diplôme en informatique, en conciliant les engagements académiques et les responsabilités de la clientèle.",
-  studyYear: 'Début de carrière et en cours',
-  studyTitle: 'Prendre possession de mon éducation',
+    'J’ai continué à assurer la maintenance des ordinateurs de mes clients tout en préparant ma licence en informatique. Il fallait concilier les cours et mes engagements professionnels.',
+  studyYear: 'Depuis mes débuts',
+  studyTitle: 'Prendre ma formation en main',
   studyCopy:
-    "En plus de l'enseignement formel, j'ai construit une grande partie de ma fondation technique par l'intermédiaire du MIT OpencourseWare, matériel de cours Harvard accessible au public, tutoriels et expérimentation pratique.",
-  designTitle: "Entrer dans l'industrie de la technologie créative",
+    'En parallèle de mes études, j’ai acquis une grande partie de mes bases techniques grâce à MIT OpenCourseWare, aux cours en libre accès de Harvard, aux tutoriels et à mes propres expériences.',
+  designTitle: 'Du dépannage à la création numérique',
   designCopy:
-    "J'ai rejoint KillerDesignz et son aile de développement web, Webmania, qui regroupent le design graphique, la technologie web et les besoins des clients. Cela a marqué ma transition de la maintenance informatique au travail numérique créatif.",
-  teachingTitle: 'Enseignement de la prochaine génération',
+    'J’ai rejoint KillerDesignz et son pôle web, Webmania. En associant graphisme et développement web pour répondre aux besoins des clients, je suis passé de la maintenance informatique à la création numérique.',
+  teachingTitle: 'Transmettre mes connaissances',
   teachingCopy:
-    "Il a travaillé comme professeur de conception graphique et web à l'Université internationale Kampala, développant la capacité d'expliquer clairement les idées techniques.",
-  leadershipTitle: 'Prise de la direction technique',
+    'En enseignant le graphisme et la conception web à Kampala International University, j’ai appris à expliquer clairement des notions techniques.',
+  leadershipTitle: 'Assumer la direction technique',
   leadershipCopy:
-    'A servi comme CTO à Infoclan Ouganda, en étendant mes responsabilités de mise en œuvre à la prise de décisions techniques.',
-  seniorTitle: 'Devenant ingénieur senior',
+    'Comme directeur technique d’Infoclan Uganda, j’ai élargi mes responsabilités à la prise de décisions techniques, en plus de la réalisation des projets.',
+  seniorTitle: 'Devenir développeur senior',
   seniorCopy:
-    "A travaillé comme développeur web senior chez awamo, approfondissant mon expérience avec les produits logiciels et la propriété de l'ingénierie à long terme.",
-  screeningTitle: 'Aider à évaluer les talents en génie',
+    'Chez awamo, mon poste de développeur web senior m’a appris à faire évoluer des produits logiciels et à en assumer la responsabilité technique dans la durée.',
+  screeningTitle: 'Évaluer les compétences techniques',
   screeningCopy:
-    "Contribution comme screener technique pour TheoremOne, apportant le jugement pratique de l'ingénierie à l'évaluation des candidats.",
-  teamsTitle: 'Ingénierie avec des équipes internationales',
+    'Chez TheoremOne, je me suis appuyé sur mon expérience de terrain pour évaluer les candidats à des postes d’ingénieur.',
+  teamsTitle: 'Travailler avec des équipes internationales',
   teamsCopy:
-    'Joignit Formula Monks / TheoremOne, contribuant à des produits logiciels complexes dans des équipes internationales interfonctionnelles.',
-  paymentsTitle: 'Développement des technologies financières',
+    'Chez Formula Monks / TheoremOne, j’ai participé au développement de logiciels complexes au sein d’équipes internationales pluridisciplinaires.',
+  paymentsTitle: 'Développer des services financiers',
   paymentsCopy:
-    "Travaillé sur les intégrations de paiement, l'autorisation et les logiciels face au marchand chez PayWay.",
-  creatorsTitle: "Ingénierie pour l'économie créatrice",
+    'Chez PayWay, j’ai travaillé sur l’intégration des paiements, les autorisations et les logiciels destinés aux commerçants.',
+  creatorsTitle: 'Créer des outils pour les créateurs de contenu',
   creatorsCopy:
-    'Contribution aux locaux et Rumble, y compris les expériences de paiement frontal et travail de caisse unifiée.',
-  aiTitle: "Application de l'IA aux problèmes pratiques",
+    'J’ai contribué à Locals et à Rumble, notamment aux interfaces de paiement et à l’unification du parcours de règlement.',
+  aiTitle: 'Appliquer l’IA à des problèmes concrets',
   aiCopy:
-    "Travaillé sur les flux de travail de documents assistés par l'IA et développé Sonavra, un projet de transcription auto-organisé.",
-  independentTitle: 'Construction de produits indépendants',
+    'J’ai travaillé sur le traitement de documents assisté par IA et développé Sonavra, un outil de transcription auto-hébergé.',
+  independentTitle: 'Développer mes propres produits',
   independentCopy:
-    "Poursuite du développement de projets d'outillage open-source et indépendants, notamment Passmint, Market Intel, TickScope et GlobeShift.",
+    'J’ai poursuivi le développement d’outils open source et de projets indépendants, dont Passmint, Market Intel, TickScope et GlobeShift.',
 } satisfies typeof import('../en/journey').default;

@@ -1,48 +1,48 @@
 export default {
   printingYear: 'ca 2010–2011',
-  printingTitle: 'Lära sig värdet av hårt arbete',
+  printingTitle: 'Att lära sig värdet av hårt arbete',
   printingCopy:
-    'Medan jag fortfarande gick i gymnasiet arbetade jag i en T-shirttryckarverkstad, som bidrog till stora kampanj- och valkommissionstrycksorder och senare producerade mössor för ett Nile Delta-program.',
-  firstBusinessYear: 'Efter gymnasiet',
-  firstBusinessTitle: 'Jag börjar mitt första företag',
+    'Redan under skoltiden arbetade jag på ett tryckeri som tryckte t-shirts. Jag hjälpte till med stora beställningar till kampanjer och valkommissionen och tillverkade senare kepsar för ett program i Nildeltat.',
+  firstBusinessYear: 'Efter skolan',
+  firstBusinessTitle: 'Mitt första företag',
   firstBusinessCopy:
-    'Jag tillbringade min skolsemester med att sköta en datorvårds- och underhållsverksamhet och förvandlade praktiska felsökningsfärdigheter till en tjänst för kunderna.',
-  universityYear: 'Universitet',
-  universityTitle: 'Att bygga ett företag under studietiden',
+    'Under lovet startade jag ett företag inom datorservice. Mina kunskaper i felsökning blev en tjänst som jag kunde erbjuda kunder.',
+  universityYear: 'På universitetet',
+  universityTitle: 'Eget företag vid sidan av studierna',
   universityCopy:
-    'Jag fortsatte att tillhandahålla datorunderhållstjänster samtidigt som jag fortsatte en examen i datavetenskap, och balanserade akademiska åtaganden med kundansvar.',
-  studyYear: 'Tidig karriär & pågående',
-  studyTitle: 'Att ta ansvar för min utbildning',
+    'Jag fortsatte att sköta kundernas datorer medan jag läste datavetenskap och lärde mig att kombinera studierna med mina kunduppdrag.',
+  studyYear: 'Sedan karriärens början',
+  studyTitle: 'Ansvar för mitt eget lärande',
   studyCopy:
-    'Vid sidan av formell utbildning byggde jag mycket av min tekniska grund genom MIT OpenCourseWare, offentligt tillgängligt Harvard kursmaterial, handledning och praktiska experiment.',
-  designTitle: 'Att ta sig in i den kreativa teknikindustrin',
+    'Vid sidan av min utbildning byggde jag upp mycket av min tekniska grund med hjälp av MIT OpenCourseWare, öppet kursmaterial från Harvard, handledningar och egna experiment.',
+  designTitle: 'Från datorservice till digital design',
   designCopy:
-    'Jag gick med i KillerDesignz och dess webbutvecklingsflygel Webmania, som sammanför grafisk design, webbteknik och kundbehov. Detta markerade min övergång från datorunderhåll till kreativt digitalt arbete.',
-  teachingTitle: 'Lära nästa generation',
+    'På KillerDesignz och webbutvecklingsavdelningen Webmania kombinerade jag grafisk design och webbteknik för att lösa kundernas problem. Det blev mitt steg från datorservice till digitalt skapande.',
+  teachingTitle: 'Att föra kunskapen vidare',
   teachingCopy:
-    'Arbetade som grafisk och webbdesigninstruktör vid Kampala International University, och utvecklade förmågan att tydligt förklara tekniska idéer.',
-  leadershipTitle: 'Att ta på sig tekniskt ledarskap',
+    'Jag undervisade i grafisk design och webbdesign vid Kampala International University och lärde mig att förklara teknik på ett tydligt sätt.',
+  leadershipTitle: 'Tekniskt ledarskap',
   leadershipCopy:
-    'Jag tjänstgjorde som CTO i Infoclan Uganda och utökade mitt ansvar från genomförande till tekniskt beslutsfattande.',
-  seniorTitle: 'Att växa upp till en högre ingenjör',
+    'Som teknikchef på Infoclan Uganda fick jag ansvar för de tekniska besluten utöver själva utvecklingsarbetet.',
+  seniorTitle: 'Vägen till senior utvecklare',
   seniorCopy:
-    'Arbetade som senior webbutvecklare på awamo, fördjupar min erfarenhet av mjukvaruprodukter och långsiktig ingenjörsägande.',
-  screeningTitle: 'Hjälpa till att bedöma ingenjörstalanger',
+    'Som senior webbutvecklare på awamo fördjupade jag mina kunskaper i produktutveckling och tog ett långsiktigt tekniskt ansvar för programvaran.',
+  screeningTitle: 'Att bedöma teknisk kompetens',
   screeningCopy:
-    'Bidrade som teknisk screeninger för TheoremOne, vilket ger praktisk ingenjörsbedömning till kandidatbedömning.',
-  teamsTitle: 'Teknik med internationella team',
+    'På TheoremOne använde jag min praktiska erfarenhet av utveckling för att bedöma kandidaternas tekniska färdigheter.',
+  teamsTitle: 'Utveckling i internationella team',
   teamsCopy:
-    'Sammanslagna Formula Monks / TheoremOne, bidrar till komplexa mjukvaruprodukter i tvärfunktionella internationella team.',
-  paymentsTitle: 'Bygga upp finansiell teknik',
+    'På Formula Monks / TheoremOne var jag med och utvecklade komplexa mjukvaruprodukter i internationella team med olika kompetenser.',
+  paymentsTitle: 'Teknik för finansiella tjänster',
   paymentsCopy:
-    'Arbetade med betalningsintegrationer, auktorisation och programvara för handel på PayWay.',
-  creatorsTitle: 'Teknik för skaparekonomin',
+    'På PayWay arbetade jag med betalningsintegrationer, behörigheter och programvara för handlare.',
+  creatorsTitle: 'Verktyg för kreatörer',
   creatorsCopy:
-    'Bidrade till Locals och Rumble, inklusive frontend betalningsupplevelser och enhetligt utcheckningsarbete.',
-  aiTitle: 'Tillämpa AI på praktiska problem',
+    'Jag bidrog till Locals och Rumble, bland annat med gränssnitt för betalningar och ett sammanhållet betalningsflöde.',
+  aiTitle: 'AI i praktiken',
   aiCopy:
-    'Arbetade på AI-assistade dokumentarbetsflöden och utvecklade Sonavra, ett självvärdigt transkriptionsprojekt.',
-  independentTitle: 'Bygga oberoende produkter',
+    'Jag arbetade med AI-stödd dokumenthantering och utvecklade Sonavra, ett verktyg för transkribering i egen drift.',
+  independentTitle: 'Egna produkter',
   independentCopy:
-    'Fortsatt utveckling av verktyg med öppen källkod och oberoende projekt som Passmint, Market Intel, TickScope och GlobeShift.',
+    'Jag fortsatte att utveckla verktyg med öppen källkod och egna projekt som Passmint, Market Intel, TickScope och GlobeShift.',
 } satisfies typeof import('../en/journey').default;

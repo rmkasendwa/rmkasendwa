@@ -2,61 +2,66 @@ export default {
   localsRole: 'Senior frontendutvecklare',
   localsPeriod: 'jan. 2024 – sep. 2026',
   localsDescription:
-    'Byggda produkter som är anpassade till skaparna, med abonnemang, publicering, autentisering och betalningar.',
+    'Jag utvecklade verktyg för kreatörer inom prenumerationer, publicering, autentisering och betalningar.',
   localsContributions1:
-    'På Locals utvecklade konto, onboarding och två-faktors autentiseringsupplevelser, tillsammans med API-integration och monorepoverktyg.',
+    'På Locals arbetade jag med kontohantering, introduktion av nya användare, tvåfaktorsautentisering, API-integration och verktyg för monorepot.',
   localsContributions2:
-    'På Rumble, byggt återanvändbara enhetliga kassakomponenter som omfattar fakturering, planer, kampanjer, kort och betalningsstatus; samarbetat med backend och QA om integration.',
+    'På Rumble utvecklade jag återanvändbara betalningskomponenter för fakturering, abonnemang, kampanjer, kort och betalningsstatus. Jag samarbetade med backend- och testteamen kring integrationen.',
   tensoraRole: 'Fullstackingenjör',
-  tensoraDescription: 'Utvecklade datadrivna produkter för Bittensor-nätverket och staking.',
+  tensoraDescription: 'Jag utvecklade datadrivna produkter för Bittensor-nätverket och staking.',
   tensoraContributions1:
-    'Utvecklade gränssnitt API:er och indexeringspipelines över ClickHouse datasets.',
+    'Jag utvecklade backend-API:er och flöden för indexering av data i ClickHouse.',
   tensoraContributions2:
-    'Tillförlitlig infrastruktur för AWS med hjälp av Pulumi, ECS/Fargate och lastbalansörer.',
+    'Jag satte upp AWS-infrastruktur med Pulumi, ECS/Fargate och lastbalanserare.',
   paywayRole: 'Fullstackutvecklare',
   paywayDescription:
-    'Utvecklade och stödde PayWay Express betalnings- och transaktionsarbetsflöden.',
+    'Jag utvecklade och underhöll betalnings- och transaktionsflöden i PayWay Express.',
   paywayContributions1:
-    'Arbetade på schemalagda betalningar, auktoriseringslogik och API-integrationer.',
-  paywayContributions2: 'Undersökt produktionsproblem och bibehållen betalningsfunktionalitet.',
+    'Jag arbetade med schemalagda betalningar, behörighetsregler och API-integrationer.',
+  paywayContributions2: 'Jag undersökte driftproblem och underhöll betalningsfunktionerna.',
   paywayTags1: 'Betalningar',
-  paywayTags2: 'REST API:er',
+  paywayTags2: 'REST-API:er',
   paywayTags3: 'Automatisering',
   topologyRole: 'Mjukvaruingenjör',
   topologyPeriod: 'juli 2023 – juli 2024',
-  topologyDescription: 'Ledde fullstackutvecklingen av Topology, en applikation för arbetsflöden.',
-  topologyContributions1: 'Designade REST API:er, autentisering och operativa dataflöden.',
+  topologyDescription:
+    'Jag ledde fullstackutvecklingen av Topology, en applikation för hantering av arbetsflöden.',
+  topologyContributions1:
+    'Jag utformade REST-API:er, autentisering och dataflöden för verksamheten.',
   topologyContributions2:
-    'Byggt en kon- och dataautomation motor och bidragit till arkitektur, testning och installation.',
+    'Jag utvecklade en konfigurerbar automatiseringsmotor och bidrog till arkitektur, testning och driftsättning.',
   screeningRole: 'Teknisk intervjuare',
   screeningPeriod: 'okt. 2021 – 2024',
-  screeningDescription: 'Utvärderade ingenjörskandidater genom praktiska tekniska bedömningar.',
-  screeningContributions1: 'Omprövad kandidatkod, problemlösningsmetoder och underhållbarhet.',
-  screeningTags1: 'Översyn av kod',
+  screeningDescription:
+    'Jag bedömde sökande till utvecklartjänster genom praktiska tekniska uppgifter.',
+  screeningContributions1:
+    'Jag granskade kandidaternas kod, deras sätt att lösa problem och hur lätt koden var att underhålla.',
+  screeningTags1: 'Kodgranskning',
   screeningTags2: 'Teknisk bedömning',
   awamoRole: 'Senior webbutvecklare',
   awamoPeriod: 'maj 2017 – sep. 2022',
   awamoDescription:
-    'Byggt och underhållit kärnbanktillämpningar som stödjer lån, sparande, inlåning, aktier och transaktioner.',
-  awamoContributions1: 'Levererade finansiella arbetsflöden över awamo360 Cockpit och Backoffice.',
+    'Jag utvecklade och underhöll kärnbanksystem för lån, sparande, insättningar, andelar och transaktioner.',
+  awamoContributions1: 'Jag införde finansiella arbetsflöden i awamo360 Cockpit och Backoffice.',
   awamoContributions2:
-    'Samarbetade med produkt och QA om krav, automatiserad testning, utgivningsvalidering och produktionsstöd.',
+    'Tillsammans med produkt- och testteamen klargjorde jag krav, automatiserade tester, validerade nya versioner och gav driftstöd.',
   awamoTags4: 'Finansiella system',
   xischeRole: 'Senior frontendutvecklare',
   xischePeriod: 'aug. – sep. 2021',
-  xischeDescription: 'Kortsiktigt engagemang för utveckling av fronten.',
+  xischeDescription: 'Kortare uppdrag inom frontendutveckling.',
   infoclanRole: 'Teknikchef',
   infoclanPeriod: 'nov. 2015 – maj 2017',
   infoclanDescription:
-    'Led teknisk leverans av klient webb och mobila produkter, infrastruktur och distributioner.',
-  infoclanContributions1: 'Mentorade praktikanter och interner i praktiska tekniska färdigheter.',
+    'Jag ledde det tekniska arbetet med webb- och mobilprodukter för kunder, inklusive infrastruktur och driftsättning.',
+  infoclanContributions1:
+    'Jag handledde praktikanter och deltagare i traineeprogram i praktiska tekniska uppgifter.',
   infoclanTags1: 'Tekniskt ledarskap',
   infoclanTags2: 'Webbutveckling',
   infoclanTags3: 'Infrastruktur',
   teachingRole: 'Lärare i grafisk design och webbdesign',
   teachingPeriod: 'juni – aug. 2015',
   teachingDescription:
-    'Lärt sig grafisk och webbdesign, utveckla praktiska tekniska kommunikationsfärdigheter.',
+    'Jag undervisade i grafisk design och webbdesign och lärde mig att förklara teknik på ett tydligt sätt.',
   designRole: 'Tidiga uppdrag inom webb och design',
-  designDescription: 'Kombinerad grafisk design och webbteknik i kundnära digitalt arbete.',
+  designDescription: 'Jag kombinerade grafisk design och webbutveckling i digitala kundprojekt.',
 } satisfies typeof import('../en/career').default;

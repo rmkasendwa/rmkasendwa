@@ -11,9 +11,9 @@ export default {
   walletCopy: 'Worked on Apple Pay and Google Pay routing within the payment gateway integration.',
   integrationTitle: 'Integration',
   integrationCopy:
-    'Connected component-level experiences into a shared checkout shell and supported QA integration.',
+    'I integrated the components into a shared checkout interface and supported the QA team during integration testing.',
   category: 'Professional work · Frontend engineering',
-  lead: 'Bringing fragmented payment interactions into a coherent checkout experience.',
+  lead: 'Bringing separate payment steps into one consistent checkout flow.',
   companyLabel: 'Company',
   roleLabel: 'Role',
   role: 'Frontend product engineering',
@@ -28,5 +28,5 @@ export default {
   lessons: 'What I learned',
   lessonsTitle: 'Payments demand careful state management and collaboration.',
   summary:
-    'Successful payment interfaces depend on more than component polish. Integration contracts, clear loading and error states, reusable patterns, and close coordination with QA are essential. This case study describes my engineering contributions, not a claim that every planned payment integration shipped.',
+    'A reliable checkout depends on clear integration contracts, visible loading and error states, reusable patterns and close coordination with QA. This case study covers my contributions. It does not establish which planned integrations went live.',
 };

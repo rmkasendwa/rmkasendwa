@@ -1,48 +1,48 @@
 export default {
   printingYear: 'ca. 2010–2011',
-  printingTitle: 'Den Wert der harten Arbeit lernen',
+  printingTitle: 'Den Wert harter Arbeit kennenlernen',
   printingCopy:
-    'Noch in der Gymnasium arbeitete ich in einer T-Shirt-Druckwerkstatt, die zu großen Kampagnen und Wahlkommissionen beitrug und später Kappen für ein Nile Delta-Programm produzierte.',
-  firstBusinessYear: 'Nach der Sekundarstufe',
-  firstBusinessTitle: 'Mein erstes Geschäft beginnen',
+    'Schon während der Schulzeit arbeitete ich in einer T-Shirt-Druckerei. Ich half bei Großaufträgen für Kampagnen und die Wahlkommission und fertigte später Kappen für ein Programm im Nildelta.',
+  firstBusinessYear: 'Nach dem Schulabschluss',
+  firstBusinessTitle: 'Mein erstes Unternehmen gründen',
   firstBusinessCopy:
-    'Ich verbrachte meinen Schulurlaub mit einem Computer-Pflege- und Wartungsgeschäft, indem ich praktische Fehlersuche Fähigkeiten in einen Service für Kunden verwandelte.',
-  universityYear: 'Hochschule',
-  universityTitle: 'Ein Unternehmen während des Studiums aufbauen',
+    'In den Ferien bot ich Computerwartung und Reparaturen an. So wurde aus meiner Erfahrung mit der Fehlersuche ein Service für Kunden.',
+  universityYear: 'Während des Studiums',
+  universityTitle: 'Studium und eigenes Geschäft verbinden',
   universityCopy:
-    'Ich fuhr fort, Computerwartungsdienstleistungen zu erbringen, während ich einen Abschluss in Informatik verfolgte, und balancierte akademische Verpflichtungen mit Kundenverantwortung.',
-  studyYear: 'Frühe Karriere & Fortdauer',
-  studyTitle: 'Besitz meiner Ausbildung',
+    'Während meines Informatikstudiums betreute ich weiterhin die Computer meiner Kunden und brachte Lehrveranstaltungen und Kundenaufträge unter einen Hut.',
+  studyYear: 'Seit dem Berufseinstieg',
+  studyTitle: 'Selbstbestimmt lernen',
   studyCopy:
-    'Neben der formalen Ausbildung baute ich einen Großteil meiner technischen Stiftung durch MIT OpenCourseWare, öffentlich verfügbare Harvard-Kursmaterialien, Tutorials und praktische Experimente.',
-  designTitle: 'Einstieg in die Kreativtechnologieindustrie',
+    'Neben meiner formalen Ausbildung erarbeitete ich mir viele technische Grundlagen mit MIT OpenCourseWare, frei zugänglichen Kursen von Harvard, Tutorials und eigenen Versuchen.',
+  designTitle: 'Von der Computerwartung zur digitalen Gestaltung',
   designCopy:
-    'Ich bin zu KillerDesignz und seinem Web Development Flügel, Webmania, zusammengekommen, um Grafikdesign, Web-Technologie und Kundenbedürfnisse zusammenzubringen. Dies markierte meinen Übergang von der Computerwartung in die kreative digitale Arbeit.',
-  teachingTitle: 'Die nächste Generation unterrichten',
+    'Bei KillerDesignz und der Webabteilung Webmania verband ich Grafikdesign und Webentwicklung für Kundenprojekte. Damit wechselte ich von der Computerwartung in die digitale Gestaltung.',
+  teachingTitle: 'Wissen weitergeben',
   teachingCopy:
-    'Arbeitete als Grafik- und Webdesign-Instruktor an der Kampala International University und entwickelte die Fähigkeit, technische Ideen klar zu erklären.',
-  leadershipTitle: 'Technische Führung übernehmen',
+    'An der Kampala International University unterrichtete ich Grafik- und Webdesign und lernte, technische Zusammenhänge klar zu erklären.',
+  leadershipTitle: 'Technische Verantwortung übernehmen',
   leadershipCopy:
-    'Als CTO bei Infoclan Uganda diente, meine Verantwortung von der Umsetzung auf technische Entscheidungsfindung erweitert.',
-  seniorTitle: 'Zu einem leitenden Ingenieur heranwachsen',
+    'Als CTO von Infoclan Uganda war ich neben der Umsetzung auch für technische Entscheidungen verantwortlich.',
+  seniorTitle: 'Der Weg zum Senior-Entwickler',
   seniorCopy:
-    'Arbeitete als Senior Web-Entwickler bei awamo, meine Erfahrung mit Software-Produkte und langfristige Engineering-Eigenschaft vertiefen.',
-  screeningTitle: 'Hilfe bei der Beurteilung von Ingenieurstalenten',
+    'Als Senior-Webentwickler bei awamo vertiefte ich meine Erfahrung in der Produktentwicklung und übernahm langfristig technische Verantwortung für Softwareprodukte.',
+  screeningTitle: 'Technische Fähigkeiten beurteilen',
   screeningCopy:
-    'Als technischer Screener für TheoremOne beteiligt, die praktische technische Beurteilung der Kandidatenbewertung.',
-  teamsTitle: 'Engineering mit internationalen Teams',
+    'Bei TheoremOne nutzte ich meine Erfahrung aus der Softwareentwicklung, um die technischen Fähigkeiten von Bewerbern zu beurteilen.',
+  teamsTitle: 'In internationalen Teams entwickeln',
   teamsCopy:
-    'Verbunden Formel Mönche / TheoremOne, die zu komplexen Software-Produkten in funktionsübergreifenden internationalen Teams beitragen.',
-  paymentsTitle: 'Finanztechnologie aufbauen',
+    'Bei Formula Monks / TheoremOne entwickelte ich in internationalen, fachübergreifenden Teams komplexe Softwareprodukte mit.',
+  paymentsTitle: 'Technik für Finanzdienstleistungen',
   paymentsCopy:
-    'Arbeitete an Zahlungsintegrationen, Autorisierung und Händler-zugewandte Software bei PayWay.',
-  creatorsTitle: 'Engineering für die Schöpferwirtschaft',
+    'Bei PayWay arbeitete ich an Zahlungsintegrationen, Autorisierung und Software für Händler.',
+  creatorsTitle: 'Software für Kreative',
   creatorsCopy:
-    'Contributed to Locals and Rumble, einschließlich Frontend-Zahlungserfahrungen und einheitliche Checkout-Arbeit.',
-  aiTitle: 'Anwendung von KI auf praktische Probleme',
+    'Bei Locals und Rumble arbeitete ich unter anderem an Zahlungsoberflächen und einem einheitlichen Bezahlvorgang.',
+  aiTitle: 'KI in der Praxis einsetzen',
   aiCopy:
-    'Arbeitete an KI-unterstützten Dokumenten-Workflows und entwickelte Sonavra, ein selbstgehostetes Transkriptionsprojekt.',
-  independentTitle: 'Aufbau unabhängiger Produkte',
+    'Ich arbeitete an KI-gestützter Dokumentenverarbeitung und entwickelte Sonavra, eine selbst gehostete Transkriptionslösung.',
+  independentTitle: 'Eigene Produkte entwickeln',
   independentCopy:
-    'Weiterentwicklung von Open-Source-Tooling und unabhängigen Projekten, darunter Passmint, Market Intel, TickScope und GlobeShift.',
+    'Ich entwickelte Open-Source-Werkzeuge und eigene Projekte wie Passmint, Market Intel, TickScope und GlobeShift weiter.',
 } satisfies typeof import('../en/journey').default;

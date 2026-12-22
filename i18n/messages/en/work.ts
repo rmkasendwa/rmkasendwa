@@ -1,50 +1,50 @@
 export default {
   sonavraDescription:
-    'A self-hosted transcription workspace built around private object storage, durable background processing, and an independently operated speech-to-text pipeline.',
+    'A self-hosted transcription workspace with private object storage, resumable background jobs and independent speech recognition.',
   sonavraContribution:
-    'I am designing and building the full product: upload flows, persistent job processing, storage integration, transcription orchestration, and the developer experience for running the stack locally.',
+    'I’m building the entire product, from file uploads and storage to persistent jobs, transcription scheduling and local development tools.',
   rumbleDescription:
-    'A unified checkout experience spanning plan selection, billing details, promotional codes, saved cards, new cards, and digital wallets.',
+    'One checkout flow for selecting a plan, entering billing details, applying promotions and paying with a saved card, a new card or a digital wallet.',
   rumbleContribution:
-    'I developed key frontend payment components and integration work, including payment status, card details, payment method selection, and Apple Pay and Google Pay routing.',
+    'I developed the interfaces for payment status, card details and payment method selection. I also worked on routing payments through Apple Pay and Google Pay.',
   taxDescription:
-    'An AI-assisted tax guidance platform for Danish homeowners navigating a high-stakes, regulation-heavy process. It had to make complex advice feel clear and dependable without sacrificing trust or accuracy at critical decision points.',
+    'An AI-assisted tax guidance service for Danish homeowners. It explains complex rules and helps people make informed decisions where accuracy matters.',
   taxContribution:
-    'I led the product engineering work across the experience and platform layers, shaping the AI-assisted workflow, refining the interaction model, and building a dependable foundation for content, data flow, and user guidance.',
+    'I led development of the interface and platform. I designed the AI-assisted workflow and refined how people interact with the guidance, its content and the underlying data.',
   localsDescription:
-    'A creator platform for publishing, community building, subscriptions, and direct audience relationships. It serves creators who need a reliable place to distribute content and turn engagement into recurring revenue.',
+    'A platform where creators publish content, build communities and connect directly with their audience. Subscriptions help creators earn recurring revenue.',
   localsContribution:
-    'I contributed across the product surface and underlying services, helping translate a broad creator vision into a coherent experience while keeping the architecture maintainable as the platform grew.',
+    'I worked on the interface and underlying services to give creators a consistent experience and keep the architecture maintainable as the platform grew.',
   awamoDescription:
-    'A core banking platform supporting loans, savings, fixed deposits, shares, and the operational tooling behind financial services. It serves financial institutions that need dependable workflows in a regulated environment.',
+    'A core banking platform for loans, savings, fixed deposits and shares. It supports financial institutions operating in a regulated environment.',
   awamoContribution:
-    'I worked across frontend and backend layers to support high-impact financial processes, improve operational visibility, and build features that were robust enough for production use under real-world constraints.',
+    'I worked across the frontend and backend to make critical financial processes easier to monitor and more reliable in day-to-day use.',
   topologyDescription:
-    'An automation platform for coordinating work across teams, processes, and operational systems. It helps organizations reduce handoff friction and make recurring tasks easier to manage and observe.',
+    'An automation platform that coordinates work across teams and systems. It simplifies handoffs and helps teams manage and monitor recurring tasks.',
   topologyContribution:
-    'I helped turn operational requirements into a product foundation that balanced usability with architectural discipline, allowing the platform to support real workflows without becoming brittle.',
+    'I translated operational requirements into features that were easy to use and helped design an architecture that could accommodate changing workflows.',
   traccarDescription:
-    'A fleet management platform that gives operators visibility into vehicle activity, tracking, and operational oversight. It serves businesses that need dependable monitoring and straightforward reporting in day-to-day operations.',
+    'A fleet management platform for tracking vehicle locations, monitoring activity and producing daily reports.',
   traccarContribution:
-    'I built and maintained product features that improved the management experience and strengthened the platform’s reliability in production, with attention to maintainability and operational clarity.',
+    'I built and maintained features that simplified fleet management and improved reliability in production. I focused on making the system easy to operate and maintain.',
   tilesDescription:
-    'A consumer puzzle game designed for quick, social play and repeat sessions. It serves players who want a simple experience that still feels polished, responsive, and enjoyable over time.',
+    'A puzzle game for short, social sessions, with simple, responsive controls that keep players coming back.',
   tilesContribution:
-    'I shaped the end-to-end product experience and implemented the real-time systems that made multiplayer interaction feel immediate, stable, and easy to support.',
+    'I designed the gameplay and built the real-time systems that made multiplayer sessions responsive, stable and easy to support.',
   airtableDescription:
-    'A developer-facing client for working with Airtable data in a predictable and typed way. It serves engineers who want a lighter integration path for internal tools and automation work.',
+    'A lightweight, typed client for accessing Airtable data in internal tools and automated workflows.',
   airtableContribution:
-    'I owned the SDK design and implementation, focusing on clarity of use, maintainable abstractions, and a surface that developers could rely on without unnecessary ceremony.',
+    'I designed and implemented the SDK, keeping the API predictable and the abstractions easy to maintain so developers could integrate it with minimal setup.',
   dubaiDescription:
-    'An enterprise platform for connecting businesses with relevant opportunities, services, and institutional relationships. It supports a structured matching process that needs strong data handling and careful workflow design.',
+    'A platform that uses structured business data to match companies with relevant opportunities, services and institutional contacts.',
   dubaiContribution:
-    'I contributed to the product implementation and architecture, helping connect business rules, interfaces, and backend logic into a system that was dependable for real use.',
+    'I contributed to the architecture and implementation, connecting business rules, user interfaces and backend services into a reliable system.',
   pimisDescription:
-    'A government platform for the National Information Technology Authority Uganda, built to support structured information management and operational workflows. It serves public-sector stakeholders who need dependable, auditable systems rather than experimental tooling.',
+    'A platform for the National Information Technology Authority Uganda that helps public institutions manage information and maintain auditable workflows.',
   pimisContribution:
-    'I worked on the implementation and engineering foundations of a platform that had to balance usability, reliability, and long-term maintainability in a demanding institutional context.',
+    'I helped design and build the platform to meet institutional requirements for usability, reliability and long-term maintenance.',
   paywayDescription:
-    'A production payment platform that streamlines payment processing and operational workflows for merchants and businesses. It supports day-to-day financial operations with a focus on reliability, authorization handling, and predictable service behavior.',
+    'A payment platform that helps merchants and businesses process transactions and manage authorizations reliably in daily operations.',
   paywayContribution:
-    'I contributed across frontend and backend development, implementing scheduled payment workflows, business process automation, authorization logic, API integrations, and production-ready improvements that increased operational efficiency and reliability.',
+    'I worked across the frontend and backend on scheduled payments, process automation, authorization and API integrations. I also improved efficiency and reliability in production.',
 };
