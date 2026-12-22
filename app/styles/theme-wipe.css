@@ -1,0 +1,10 @@
+/* Take the new snapshot with the final colors, before any hover transitions. */
+html[data-theme-wipe] * {
+  transition-duration: 0s !important;
+}
+
+html[data-theme-wipe]::view-transition-old(root),
+html[data-theme-wipe]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
