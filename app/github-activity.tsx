@@ -5,6 +5,8 @@ import { useTranslation } from '@/i18n/provider';
 import { useEffect, useState } from 'react';
 import './github-activity.css';
 
+const countFormat = new Intl.NumberFormat('en-US');
+
 type Day = { date: string; contributionCount: number; contributionLevel: string };
 
 type Activity = {
@@ -52,13 +54,15 @@ export default function GithubActivity() {
         </div>
         <>
           <div className="github-activity-stats">
-            {[
-              [activity.calendar.totalContributions, t('activity.contributions')],
-              [activity.repositories, t('activity.repositories')],
-              [activity.pullRequests, t('social.requests')],
-            ].map(([value, label]) => (
+            {(
+              [
+                [activity.calendar.totalContributions, t('activity.contributions')],
+                [activity.repositories, t('activity.repositories')],
+                [activity.pullRequests, t('social.requests')],
+              ] as const
+            ).map(([value, label]) => (
               <div key={label}>
-                <strong>{value}</strong>
+                <strong>{countFormat.format(value)}</strong>
                 <span>{label}</span>
               </div>
             ))}
@@ -73,8 +77,8 @@ export default function GithubActivity() {
                       key={day.date}
                       style={{ gridRow: new Date(day.date + 'T00:00:00Z').getUTCDay() + 1 }}
                       data-level={day.contributionLevel}
-                      title={day.date + ': ' + day.contributionCount}
-                      aria-label={day.date + ': ' + day.contributionCount}
+                      title={day.date + ': ' + countFormat.format(day.contributionCount)}
+                      aria-label={day.date + ': ' + countFormat.format(day.contributionCount)}
                     />
                   ))}
                 </div>

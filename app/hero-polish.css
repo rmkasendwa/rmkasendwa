@@ -288,8 +288,7 @@ html[data-theme='light'] .reference-header nav a[aria-current='location'] {
 
 .company-wordmark {
   display: block;
-  height: 28px;
-  width: auto;
+  height: auto;
   object-fit: contain;
   filter: none;
   opacity: 1;
@@ -349,8 +348,6 @@ html[data-theme='dark'] .company-wordmark[src*='theoremone.svg'] {
 
 .experience-logo {
   max-width: 150px;
-  max-height: 28px;
-  object-fit: contain;
 }
 
 .experience-contributions {
