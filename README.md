@@ -46,10 +46,25 @@ Simplicity • Maintainability • Automation • Continuous Improvement
 
 Use Node.js 22.9 or newer. Install the locked dependencies with `npm ci`, then run
 `npm run dev`. Use `npm run build` followed by `npm start` for production testing.
-The contact endpoint requires its deployment secrets for live delivery.
-GitHub activity is optional. Set `GITHUB_ACTIVITY_TOKEN` on the server to enable it.
-Without a token, the homepage skips the activity request and omits the section.
-Keep local credentials out of Git.
+
+### Environment setup
+
+The site runs without credentials. To change the port or enable integrations, run
+`cp -n .env.example .env` from the repository root. This preserves an existing `.env`.
+If you already have one, copy any missing entries from [the example](.env.example).
+Restart the server after editing the file.
+
+- `PORT` defaults to `3000` for local development and Docker Compose.
+- Contact delivery requires `RESEND_API_KEY`, a sender address in `CONTACT_FROM_EMAIL`
+  and the recipient inbox in `CONTACT_TO_EMAIL`. Without all three, the contact endpoint
+  returns HTTP 503 for valid submissions.
+- `GITHUB_ACTIVITY_TOKEN` enables the GitHub activity section. Leave it blank to hide
+  the section and skip the request.
+
+Keep real credentials in the ignored `.env` file or your hosting provider’s server
+environment. Only commit placeholders to `.env.example`.
+
+### Validation commands
 
 | Command                               | Purpose                                                       |
 | ------------------------------------- | ------------------------------------------------------------- |
