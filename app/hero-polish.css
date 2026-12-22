@@ -33,12 +33,12 @@
   display: grid;
   gap: 7px;
   padding: 8px 24px;
-  border-left: 1px solid var(--rp-border);
+  border-inline-start: 1px solid var(--rp-border);
 }
 
 .hero-credibility > div:first-child {
-  padding-left: 0;
-  border-left: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
 }
 
 .hero-credibility strong {
@@ -63,7 +63,7 @@
   .hero-credibility > div,
   .hero-credibility > div:first-child {
     padding: 12px 0;
-    border-left: 0;
+    border-inline-start: 0;
     border-bottom: 1px solid var(--rp-border);
   }
 }
@@ -203,7 +203,7 @@ html[data-theme='light'] .reference-header nav a[aria-current='location'] {
   display: flex;
   align-items: center;
   gap: 64px;
-  padding-right: 64px;
+  padding-inline-end: 64px;
   flex: none;
 }
 
@@ -252,7 +252,7 @@ html[data-theme='light'] .reference-header nav a[aria-current='location'] {
 @media (max-width: 600px) {
   .company-marquee-group {
     gap: 40px;
-    padding-right: 40px;
+    padding-inline-end: 40px;
   }
 }
 
@@ -351,7 +351,7 @@ html[data-theme='dark'] .company-wordmark[src*='theoremone.svg'] {
 }
 
 .experience-contributions {
-  padding-left: 1.15rem;
+  padding-inline-start: 1.15rem;
   margin: 14px 0;
   color: var(--rp-muted);
   line-height: 1.65;

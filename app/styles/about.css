@@ -38,7 +38,7 @@
 }
 
 .availability {
-  border-left: 3px solid var(--rp-cyan);
+  border-inline-start: 3px solid var(--rp-cyan);
   padding: 15px 20px;
   background: var(--rp-panel);
   margin-top: 30px;

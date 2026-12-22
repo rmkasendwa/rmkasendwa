@@ -32,13 +32,13 @@
   }
 
   #milestones .milestone-list article:nth-child(odd) .milestone-marker {
-    left: auto;
-    right: -53px;
+    inset-inline-start: auto;
+    inset-inline-end: -53px;
   }
 
   #milestones .milestone-list article:nth-child(even) .milestone-marker {
-    left: -53px;
-    right: auto;
+    inset-inline-start: -53px;
+    inset-inline-end: auto;
   }
 
   #milestones .milestone-list article:nth-child(even) .milestone-marker {
@@ -64,11 +64,11 @@
   }
 
   #milestones article:nth-child(odd) .milestone-card::before {
-    right: -24px;
+    inset-inline-end: -24px;
   }
 
   #milestones article:nth-child(even) .milestone-card::before {
-    left: -24px;
+    inset-inline-start: -24px;
   }
 
   #milestones article:nth-child(odd):hover .milestone-card {
@@ -127,11 +127,11 @@
   }
 
   #milestones .milestone-list article:nth-child(odd)::after {
-    right: -38px;
+    inset-inline-end: -38px;
   }
 
   #milestones .milestone-list article:nth-child(even)::after {
-    left: -38px;
+    inset-inline-start: -38px;
   }
 
   #milestones .milestone-marker {

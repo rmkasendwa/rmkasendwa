@@ -16,8 +16,8 @@
 #milestones .milestone-list {
   max-width: 780px;
   margin: 0 auto;
-  padding-left: 34px;
-  border-left: 1px solid var(--rp-border);
+  padding-inline-start: 34px;
+  border-inline-start: 1px solid var(--rp-border);
 }
 
 #milestones .milestone-list article {
@@ -34,7 +34,7 @@
 
 #milestones .milestone-marker {
   position: absolute;
-  left: -50px;
+  inset-inline-start: -50px;
   top: 16px;
   width: 30px;
   height: 30px;
@@ -110,12 +110,12 @@
 
 @media (max-width: 600px) {
   #milestones .milestone-list {
-    margin-left: 12px;
-    padding-left: 24px;
+    margin-inline-start: 12px;
+    padding-inline-start: 24px;
   }
 
   #milestones .milestone-marker {
-    left: -37px;
+    inset-inline-start: -37px;
     width: 24px;
     height: 24px;
   }

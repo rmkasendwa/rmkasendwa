@@ -24,8 +24,8 @@
 }
 
 .header-controls {
-  border-left: 0;
-  padding-left: 0;
+  border-inline-start: 0;
+  padding-inline-start: 0;
 }
 
 .reference-header nav {

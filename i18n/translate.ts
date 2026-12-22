@@ -4,9 +4,10 @@ import fr from './messages/fr';
 import de from './messages/de';
 import es from './messages/es';
 import da from './messages/da';
+import ar from './messages/ar';
 import sv from './messages/sv';
 
-export const messages = { en, fr, de, es, da, sv } satisfies Record<Locale, typeof en>;
+export const messages = { en, fr, de, es, da, sv, ar } satisfies Record<Locale, typeof en>;
 
 type Schema = typeof en;
 export type Key = { [D in keyof Schema]: `${D}.${keyof Schema[D] & string}` }[keyof Schema];

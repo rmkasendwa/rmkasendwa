@@ -1,7 +1,14 @@
 export default function LanguageFlag({ locale }: { locale: string }) {
   return (
     <svg className="language-flag-icon" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
-      {locale === 'da' ? (
+      {locale === 'ar' ? (
+        <>
+          <rect width="30" height="20" fill="#006858" />
+          <text x="15" y="13" textAnchor="middle" fontSize="16" fill="white">
+            ع
+          </text>
+        </>
+      ) : locale === 'da' ? (
         <>
           <path fill="#c8102e" d="M0 0h30v20H0z" />
           <path stroke="#fff" strokeWidth="3" d="M10 0v20M0 10h30" />

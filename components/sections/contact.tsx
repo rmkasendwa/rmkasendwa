@@ -90,12 +90,19 @@ export default function Contact() {
             <>
               <label>
                 {t('contact.name')}
-                <input name="name" required maxLength={120} placeholder={t('contact.nameHint')} />
+                <input
+                  dir="auto"
+                  name="name"
+                  required
+                  maxLength={120}
+                  placeholder={t('contact.nameHint')}
+                />
               </label>
 
               <label>
                 {t('contact.email')}
                 <input
+                  dir="ltr"
                   name="email"
                   type="email"
                   required
@@ -107,6 +114,7 @@ export default function Contact() {
               <label>
                 {t('contact.message')}
                 <textarea
+                  dir="auto"
                   name="message"
                   required
                   maxLength={5000}

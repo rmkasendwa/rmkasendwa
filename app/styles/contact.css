@@ -70,7 +70,7 @@
 
 .contact-panel .message-count {
   grid-column: 1/-1;
-  text-align: right;
+  text-align: end;
   margin-top: -10px;
 }
 

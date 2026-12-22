@@ -11,6 +11,7 @@ const languages = [
   { id: 'es', name: 'Español' },
   { id: 'da', name: 'Dansk' },
   { id: 'sv', name: 'Svenska' },
+  { id: 'ar', name: 'العربية' },
 ] as const;
 
 function LanguageOptions({ onSelect }: { onSelect?: () => void }) {
@@ -46,7 +47,9 @@ function LanguageOptions({ onSelect }: { onSelect?: () => void }) {
           ) : (
             <LanguageFlag locale={l.id} />
           )}
-          <span>{l.name}</span>
+          <span lang={l.id === 'auto' ? undefined : l.id} dir="auto">
+            {l.name}
+          </span>
           <span aria-hidden="true" className={onSelect ? 'language-check' : undefined}>
             {preference === l.id ? '✓' : ''}
           </span>
