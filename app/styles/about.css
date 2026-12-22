@@ -3,6 +3,7 @@
 }
 
 .section-heading h2 {
+  overflow-wrap: anywhere;
   margin: 17px 0;
   font-size: clamp(2.5rem, 4.6vw, 4.5rem);
   line-height: 1.12;

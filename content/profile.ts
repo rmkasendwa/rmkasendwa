@@ -318,7 +318,7 @@ export const openSourceTools: OpenSourceTool[] = [
   },
 
   {
-    name: 'cropit contribution',
+    name: 'cropit',
     description: 'tools.cropDescription',
     type: 'Contribution',
     link: '',

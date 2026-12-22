@@ -32,6 +32,8 @@
 
 .portfolio-extra-copy h3,
 .portfolio-engagements h3 {
+  hyphens: auto;
+  overflow-wrap: anywhere;
   margin: 0;
   font-size: 1.3rem;
 }
@@ -84,18 +86,16 @@
   }
 
   #engineering-notes .portfolio-engagements h3 {
-    white-space: nowrap;
-    font-size: clamp(0.8rem, 5.4cqi, 1.15rem);
+    font-size: clamp(1rem, 5.4cqi, 1.15rem);
   }
 }
 
 @media (max-width: 900px) {
-  #engineering-notes .portfolio-engagements {
+  .portfolio-engagements {
     grid-template-columns: 1fr;
   }
 
   #engineering-notes .portfolio-engagements h3 {
-    white-space: normal;
     font-size: 1.15rem;
   }
 }

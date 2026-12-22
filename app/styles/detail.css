@@ -167,6 +167,11 @@
     width: calc(100% - 32px);
   }
 
+  .project-case h1 {
+    font-size: min(2.8rem, 11vw);
+    overflow-wrap: anywhere;
+  }
+
   .case-study-meta,
   .case-study-decisions {
     grid-template-columns: 1fr;

@@ -8,5 +8,5 @@ export default {
   consulting: 'Fristående utveckling och rådgivning',
   explore: 'Utforska utvalda projekt',
   heading: 'Min',
-  emphasis: 'arbetslivserfarenhet',
+  emphasis: 'yrkeserfarenhet',
 } satisfies typeof import('../en/experience').default;

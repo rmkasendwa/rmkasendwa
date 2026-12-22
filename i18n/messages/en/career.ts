@@ -1,8 +1,7 @@
 export default {
   localsRole: 'Senior Frontend Engineer',
   localsPeriod: 'Jan 2024 – Sep 2026',
-  localsDescription:
-    'Built creator-facing products across subscriptions, publishing, authentication and payments.',
+  localsDescription: 'I built publishing, subscription, sign-in and payment tools for creators.',
   localsContributions1:
     'At Locals, developed account, onboarding and two-factor authentication experiences, alongside API integration and monorepo tooling.',
   localsContributions2:
