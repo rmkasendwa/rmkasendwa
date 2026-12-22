@@ -12,15 +12,6 @@ test.beforeEach(async ({ page }) => {
 
 test('the wipe starts at the desktop control and the mobile switch', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.evaluate(() => {
-    document.addEventListener('animationstart', (event) => {
-      if (event.animationName === 'theme-wipe') {
-        document.documentElement.dataset.lastWipe = getComputedStyle(
-          document.documentElement,
-        ).getPropertyValue('--wipe-origin');
-      }
-    });
-  });
 
   for (const mobile of [false, true]) {
     if (mobile) {
@@ -42,11 +33,18 @@ test('the wipe starts at the desktop control and the mobile switch', async ({ pa
 
     const origin = await control.evaluate((el) => {
       const box = el.getBoundingClientRect();
-      return `${box.left + box.width / 2}px ${box.top + box.height / 2}px`;
+      return [box.left + box.width / 2, box.top + box.height / 2];
     });
 
     await trigger.press('Enter');
-    await expect(page.locator('html')).toHaveAttribute('data-last-wipe', origin);
+    const firstFrame = await page.waitForFunction(() => {
+      const wipe = document.getAnimations().find((animation) => animation.id === 'theme-wipe');
+      if (wipe?.effect instanceof KeyframeEffect) return wipe.effect.getKeyframes()[0].clipPath;
+    });
+
+    const start = String(await firstFrame.jsonValue()).match(/^polygon\(([\d.]+)px ([\d.]+)px/);
+    expect(Number(start?.[1])).toBeCloseTo(origin[0], 0);
+    expect(Number(start?.[2])).toBeCloseTo(origin[1], 0);
     await expect(page.locator('html')).not.toHaveAttribute('data-theme-wipe', '');
     await expect(page.locator('html')).toHaveAttribute('data-theme', mobile ? 'dark' : 'light');
   }

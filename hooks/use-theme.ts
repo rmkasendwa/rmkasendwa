@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
+import { liquidWipe } from './liquid-wipe';
 
 export function useTheme() {
   const wipe = useRef<ViewTransition | null>(null);
@@ -52,23 +53,33 @@ export function useTheme() {
     const rect = control.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
 
     root.dataset.themeWipe = '';
-    root.style.setProperty('--wipe-origin', `${x}px ${y}px`);
-    root.style.setProperty('--wipe-radius', `${radius}px`);
 
     // Capture the updated switch and palette in the same frame.
     const transition = document.startViewTransition(() => flushSync(applyTheme));
 
     wipe.current = transition;
 
+    // A skipped transition rejects ready, for example when switching twice quickly.
+    void transition.ready.then(
+      () => {
+        if (wipe.current !== transition) return;
+
+        root.animate(liquidWipe(x, y, innerWidth, innerHeight), {
+          id: 'theme-wipe',
+          pseudoElement: '::view-transition-new(root)',
+          duration: 1250,
+          easing: 'cubic-bezier(0.38, 0.08, 0.48, 1)',
+        });
+      },
+      () => {},
+    );
+
     void transition.finished.finally(() => {
       if (wipe.current === transition) {
         wipe.current = null;
         delete root.dataset.themeWipe;
-        root.style.removeProperty('--wipe-origin');
-        root.style.removeProperty('--wipe-radius');
       }
     });
   };

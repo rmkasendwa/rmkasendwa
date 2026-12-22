@@ -8,19 +8,3 @@ html[data-theme-wipe]::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  html[data-theme-wipe]::view-transition-new(root) {
-    animation: theme-wipe 540ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
-}
-
-@keyframes theme-wipe {
-  from {
-    clip-path: circle(0 at var(--wipe-origin));
-  }
-
-  to {
-    clip-path: circle(var(--wipe-radius) at var(--wipe-origin));
-  }
-}
