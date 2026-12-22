@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   detectLocale,
+  direction,
+  supported,
   parseAcceptLanguage,
   resolvePreference,
   resolveLanguage,
@@ -46,5 +48,14 @@ test('missing messages fall back to English and interpolation preserves literal 
     );
   } finally {
     projects.image = original;
+  }
+});
+
+test('Arabic regional preferences use RTL and switching back restores LTR', () => {
+  const locale = resolveLanguage('auto', parseAcceptLanguage('ar-EG,en;q=0.8'));
+  assert.equal(locale, 'ar');
+  assert.equal(direction(locale), 'rtl');
+  for (const language of supported.filter((code) => code !== 'ar')) {
+    assert.equal(direction(resolveLanguage(language, ['ar'])), 'ltr');
   }
 });

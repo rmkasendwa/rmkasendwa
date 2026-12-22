@@ -114,7 +114,7 @@ html[data-theme='light'] .milestone-marker span {
 
 @media (max-width: 680px) {
   .header-controls {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .header-controls .header-contact {
@@ -147,8 +147,9 @@ html[data-theme='light'] .milestone-marker span {
 .language-options {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
-  width: 190px;
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   border: 1px solid var(--rp-border);
   border-radius: 10px;
   overflow: hidden;
@@ -168,8 +169,14 @@ html[data-theme='light'] .milestone-marker span {
   color: var(--rp-text);
   font: inherit;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
+}
+
+.language-options button > span:last-child {
+  min-inline-size: 1.25em;
+  margin-inline-start: auto;
+  text-align: center;
 }
 
 .language-options button:hover,
@@ -186,6 +193,6 @@ html[data-theme='light'] .milestone-marker span {
 }
 
 .language-check {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-weight: 800;
 }

@@ -1,0 +1,35 @@
+:root[dir='rtl'] {
+  --drawer-entry: -100%;
+}
+
+/* Arabic letters join across the baseline and need room for diacritics. */
+:root[dir='rtl'] body * {
+  letter-spacing: normal;
+}
+
+:root[dir='rtl'] :is(h1, h2, h3, h4) {
+  line-height: 1.4;
+}
+
+:root[dir='rtl'] :is(p, li) {
+  line-height: 1.8;
+}
+
+/* Preserve chronological order, marquee motion and drawing coordinates. */
+:root[dir='rtl']
+  :is(
+    .github-calendar-scroll,
+    .company-marquee,
+    .product-art svg,
+    .reference-brand,
+    .drawer-switch,
+    code,
+    pre
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:root[dir='rtl'] :is(.detail-nav-link, .case-study-back, .project-action) svg {
+  scale: -1 1;
+}

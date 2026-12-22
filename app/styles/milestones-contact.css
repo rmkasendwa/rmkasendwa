@@ -1,6 +1,6 @@
 .milestone-list {
-  border-left: 1px solid #4e477d;
-  margin-left: 22px;
+  border-inline-start: 1px solid #4e477d;
+  margin-inline-start: 22px;
 }
 
 .milestone-list article {

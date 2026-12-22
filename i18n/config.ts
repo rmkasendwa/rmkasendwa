@@ -1,9 +1,13 @@
-export const supported = ['en', 'fr', 'de', 'es', 'da', 'sv'] as const;
+export const supported = ['en', 'fr', 'de', 'es', 'da', 'sv', 'ar'] as const;
 
 export type Locale = (typeof supported)[number];
 export type Preference = Locale | 'auto';
 
 export const languageKey = 'portfolio-language';
+
+export function direction(locale: Locale) {
+  return locale === 'ar' ? 'rtl' : 'ltr';
+}
 
 export function isSupportedLocale(value: string | null | undefined): value is Locale {
   return typeof value === 'string' && supported.some((code) => code === value);

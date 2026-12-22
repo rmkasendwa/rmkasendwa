@@ -1,3 +1,4 @@
+import { direction } from '@/i18n/config';
 import { requestLanguage } from '@/i18n/server';
 import { translator } from '@/i18n/translate';
 import type { Metadata, Viewport } from 'next';
@@ -53,8 +54,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#080b16' };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { initialLocale } = await requestLanguage();
+
   return (
-    <html lang={(await requestLanguage()).initialLocale} suppressHydrationWarning>
+    <html lang={initialLocale} dir={direction(initialLocale)} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

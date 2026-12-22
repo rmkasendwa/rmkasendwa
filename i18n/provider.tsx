@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import {
   type Locale,
   type Preference,
+  direction,
   languageKey,
   resolveLanguage,
   resolvePreference,
@@ -100,6 +101,7 @@ export function LanguageProvider({
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.documentElement.dir = direction(locale);
 
     // Streamed metadata can arrive after hydration with the server's earlier language.
     const title = 'Ronald M. Kasendwa | ' + translator(locale)('hero.role');
